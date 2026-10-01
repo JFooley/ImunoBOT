@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dbfocvpal2wic"]
+
+[ext_resource type="Script" uid="uid://cg2n4kyioe4bg" path="res://scripts/Actions/Shot.cs" id="1_f0bff"]
+[ext_resource type="PackedScene" uid="uid://d1e34whjdmr2i" path="res://scenes/entity/projectiles/eosinophils_projectile.tscn" id="2_f0bff"]
+[ext_resource type="Texture2D" uid="uid://clllwlq6nengf" path="res://assets/actions/actions.png" id="3_lxgpw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f0bff"]
+atlas = ExtResource("3_lxgpw")
+region = Rect2(0, 60, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tpqbp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f0bff")
+}],
+"loop": 1,
+"name": &"Icon",
+"speed": 5.0
+}]
+
+[node name="Eosinophils" type="Node" unique_id=1256295475]
+script = ExtResource("1_f0bff")
+projectile = ExtResource("2_f0bff")
+name = "Eosinófilos"
+icon = SubResource("SpriteFrames_tpqbp")
+resource_cost = 0.5
+max_resource = 1.5

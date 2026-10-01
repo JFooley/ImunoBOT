@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bg3r4u2271sxu"]
+
+[ext_resource type="Script" uid="uid://cg2n4kyioe4bg" path="res://scripts/Actions/Shot.cs" id="1_4klqt"]
+[ext_resource type="Texture2D" uid="uid://clllwlq6nengf" path="res://assets/actions/actions.png" id="2_7uroa"]
+[ext_resource type="PackedScene" uid="uid://bml6j0sgvhd5r" path="res://scenes/entity/projectiles/neutrophil_projectile.tscn" id="2_grxwm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nskr1"]
+atlas = ExtResource("2_7uroa")
+region = Rect2(0, 0, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7uroa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nskr1")
+}],
+"loop": 1,
+"name": &"Icon",
+"speed": 1.0
+}]
+
+[node name="Neutrophil" type="Node" unique_id=530035374]
+script = ExtResource("1_4klqt")
+projectile = ExtResource("2_grxwm")
+name = "Neutrófilo"
+description = "Linha de defesa inicial "
+icon = SubResource("SpriteFrames_7uroa")
+resource_cost = 0.15
+max_resource = 0.15
+special = false

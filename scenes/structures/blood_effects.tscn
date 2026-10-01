@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://f2npv2ryy57q"]
+
+[ext_resource type="Texture2D" uid="uid://bafx1jqn8k5vr" path="res://assets/entity/npc/npc_sheet.png" id="1_hv1ap"]
+[ext_resource type="Texture2D" uid="uid://clllwlq6nengf" path="res://assets/actions/actions.png" id="2_vb6nm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5sy4"]
+atlas = ExtResource("1_hv1ap")
+region = Rect2(51, 2, 24, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3c2fn"]
+atlas = ExtResource("1_hv1ap")
+region = Rect2(75, 5, 25, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdm2o"]
+atlas = ExtResource("2_vb6nm")
+region = Rect2(94, 94, 21, 22)
+
+[node name="BloodEffects" type="Node2D" unique_id=72886071]
+
+[node name="Cells1" type="CPUParticles2D" parent="." unique_id=239606818]
+amount = 10
+texture = SubResource("AtlasTexture_u5sy4")
+lifetime = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(50, 5)
+direction = Vector2(0, -1)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 120.0
+angular_velocity_min = -144.83
+angular_velocity_max = 252.41
+
+[node name="Cells2" type="CPUParticles2D" parent="." unique_id=682704765]
+amount = 20
+texture = SubResource("AtlasTexture_3c2fn")
+lifetime = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(50, 5)
+direction = Vector2(0, -1)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 120.0
+angular_velocity_min = -144.83
+angular_velocity_max = 252.41
+
+[node name="Platelets" type="CPUParticles2D" parent="." unique_id=1535680135]
+amount = 5
+texture = SubResource("AtlasTexture_fdm2o")
+lifetime = 9.0
+draw_order = 1
+emission_shape = 3
+emission_rect_extents = Vector2(50, 5)
+direction = Vector2(0, -1)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 120.0
+angular_velocity_min = -144.83
+angular_velocity_max = 252.41

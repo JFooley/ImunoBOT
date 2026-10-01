@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bm33jovtqvm3v"]
+
+[ext_resource type="Script" uid="uid://cg2n4kyioe4bg" path="res://scripts/Actions/Shot.cs" id="1_b1gtn"]
+[ext_resource type="Texture2D" uid="uid://clllwlq6nengf" path="res://assets/actions/actions.png" id="2_j7joo"]
+[ext_resource type="PackedScene" uid="uid://cfqvqclkc1uj4" path="res://scenes/entity/projectiles/macrophage_projectile.tscn" id="2_uywi7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uywi7"]
+atlas = ExtResource("2_j7joo")
+region = Rect2(0, 30, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tpqbp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uywi7")
+}],
+"loop": 1,
+"name": &"Icon",
+"speed": 5.0
+}]
+
+[node name="Macrophage" type="Node" unique_id=1256295475]
+script = ExtResource("1_b1gtn")
+projectile = ExtResource("2_uywi7")
+name = "Macrofago"
+icon = SubResource("SpriteFrames_tpqbp")
+resource_cost = 1.0
+max_resource = 1.0

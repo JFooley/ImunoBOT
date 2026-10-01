@@ -1,0 +1,47 @@
+using System;
+using Godot;
+
+public partial class Health : Node {
+	[Export] public int max_life_points = 1;
+	[Export] public int life_points = 1;
+	[Export] public int shield = 0;
+
+	[Export] public float damage_scale = 1.0f;
+	[Export] public float shield_damage_scale = 1.0f;
+
+	[Export] public bool invincible = false;
+	public bool dead => life_points <= 0 && shield <= 0;
+
+	[Signal] public delegate void DamagedEventHandler();
+	[Signal] public delegate void HealedEventHandler();
+	[Signal] public delegate void DeadEventHandler();
+
+	public void Set(int max_health, int start_health, int shield = 0, float damage_scale = 1.0f, float shield_damage_scale = 1.0f) {
+		this.max_life_points = max_health;
+		this.life_points = start_health;
+		this.shield = shield;
+		this.damage_scale = damage_scale;
+		this.shield_damage_scale = shield_damage_scale;
+	}
+	public bool Damage(float value, float scale = 1.0f, float shield_scale = 1.0f) {
+		if (invincible || dead) return false;
+
+		if (this.shield > 0) {
+			value = value * this.shield_damage_scale * shield_scale;
+			this.shield = (int) Mathf.Max(this.shield - value, 0);
+		} else {
+			value = value * this.damage_scale * scale;
+			this.life_points = (int) Mathf.Max(this.life_points - value, 0);
+		}
+
+		EmitSignal(SignalName.Damaged);
+		if (dead) EmitSignal(SignalName.Dead);
+		return true;
+	}
+	public void Heal(float value = 0, float shield_value = 0) {
+		this.life_points = (int) Mathf.Max(this.life_points + value, this.max_life_points);
+		this.shield = (int) Mathf.Min(shield_value, this.max_life_points - this.life_points);
+		
+		EmitSignal(SignalName.Healed);
+	}
+}

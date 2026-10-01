@@ -1,0 +1,244 @@
+[gd_scene format=3 uid="uid://bq3xs6axlngct"]
+
+[ext_resource type="Script" uid="uid://ccaiym68wi24g" path="res://scripts/Actions/Flagellar.cs" id="1_vwm45"]
+[ext_resource type="Texture2D" uid="uid://cxonul8lttvkg" path="res://assets/actions/flagellar.png" id="2_pdpc6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8npt"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(0, 0, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vwm45"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y8npt")
+}],
+"loop": 0,
+"name": &"Icon",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hfa7"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(150, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_syxbb"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(150, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwg7f"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(180, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7ckq"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(180, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hjot"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(90, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0r5ug"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(90, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rcpv3"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(120, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxjsj"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(120, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsbqw"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(60, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wg2pg"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(60, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mdm0"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(30, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmwb8"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(30, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w6kbl"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(0, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ya2v"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(0, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fjou"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(30, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_02cbc"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(30, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sdgrq"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(60, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2d1ir"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(60, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uoaqr"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(60, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pdpc6"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(60, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sd72a"]
+atlas = ExtResource("2_pdpc6")
+region = Rect2(30, 0, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fdm2o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hfa7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_syxbb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwg7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h7ckq")
+}],
+"loop": 1,
+"name": &"Cooldown",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"Default",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hjot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0r5ug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rcpv3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kxjsj")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dsbqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wg2pg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mdm0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmwb8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w6kbl")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"Off",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ya2v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2fjou")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_02cbc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sdgrq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2d1ir")
+}],
+"loop": 0,
+"name": &"On",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uoaqr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pdpc6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sd72a")
+}],
+"loop": 1,
+"name": &"Running",
+"speed": 25.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_pdpc6"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[node name="Flagellar" type="Node" unique_id=1868890243 node_paths=PackedStringArray("animator", "particles")]
+script = ExtResource("1_vwm45")
+animator = NodePath("AnimatedSprite2D")
+particles = NodePath("AnimatedSprite2D/CPUParticles2D")
+position_offset = Vector2(-10, -3)
+speed = 400.0
+max_fly_time = 0.3
+name = "Motor Flagelar"
+icon = SubResource("SpriteFrames_vwm45")
+resource_cost = 1.5
+max_resource = 1.5
+on_activation = false
+passive = true
+basic = false
+special = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=329682535]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_fdm2o")
+animation = &"Default"
+autoplay = "Default"
+offset = Vector2(-7, 2)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="AnimatedSprite2D" unique_id=767138621]
+position = Vector2(-7, 2)
+emitting = false
+amount = 200
+lifetime = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(4, 1)
+gravity = Vector2(0, 10)
+color_ramp = SubResource("Gradient_pdpc6")

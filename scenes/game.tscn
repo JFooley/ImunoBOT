@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://diy2pkvid4ems"]
+
+[ext_resource type="PackedScene" uid="uid://cruyr2ienr55q" path="res://scenes/entity/imunobot.tscn" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://cd10uhvya3apf" path="res://scenes/map/BaseRoom.tscn" id="2_iywne"]
+[ext_resource type="Script" uid="uid://d3aqfqlbj7bc0" path="res://scripts/RoomManager.cs" id="2_p57ef"]
+[ext_resource type="PackedScene" uid="uid://dqe0tggrgfo0l" path="res://scenes/UI/lifebar.tscn" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://cjix322winbjp" path="res://scenes/UI/action_manager.tscn" id="7_0tnpc"]
+[ext_resource type="Script" uid="uid://bqntfmqb8qebk" path="res://scripts/Camera.cs" id="7_gee14"]
+
+[node name="Main" type="Node2D" unique_id=995213702]
+
+[node name="Entity" type="Node" parent="." unique_id=695101850]
+
+[node name="ImunoBot" parent="Entity" unique_id=322451645 instance=ExtResource("1_yqjtg")]
+position = Vector2(202, -11)
+floor_snap_length = 5.0
+
+[node name="Map" type="Node" parent="." unique_id=1765739398 node_paths=PackedStringArray("player_reference", "camera_reference", "starting_room")]
+script = ExtResource("2_p57ef")
+player_reference = NodePath("../Entity/ImunoBot")
+camera_reference = NodePath("Camera")
+starting_room = NodePath("Room")
+
+[node name="Camera" type="Camera2D" parent="Map" unique_id=503897064 node_paths=PackedStringArray("target")]
+zoom = Vector2(4, 4)
+limit_enabled = false
+position_smoothing_speed = 8.0
+script = ExtResource("7_gee14")
+target = NodePath("../../Entity/ImunoBot")
+lerp_Y = 0.15
+offset_Y = -20.0
+
+[node name="Room" parent="Map" unique_id=1704687195 instance=ExtResource("2_iywne")]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2093292735]
+layer = 10
+scale = Vector2(4, 4)
+transform = Transform2D(4, 0, 0, 4, 0, 0)
+
+[node name="Lifebar" parent="UI" unique_id=1068504159 node_paths=PackedStringArray("player") instance=ExtResource("5_iywne")]
+texture_filter = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 17.0
+offset_top = 20.0
+offset_right = 0.0
+player = NodePath("../../Entity/ImunoBot")
+
+[node name="ActionIcon" parent="UI" unique_id=2077642486 node_paths=PackedStringArray("player") instance=ExtResource("7_0tnpc")]
+texture_filter = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1450.75
+offset_top = 10.75
+offset_right = -1450.75
+offset_bottom = 10.75
+grow_horizontal = 0
+player = NodePath("../../Entity/ImunoBot")

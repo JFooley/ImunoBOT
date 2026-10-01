@@ -1,0 +1,62 @@
+using Godot;
+
+public partial class GroundedMovement : Node {
+    [Export] public float speed = 150;
+    [Export] public float vertical_jump_speed = 400f;
+    [Export] public float horizontal_jump_speed = 150f;
+    [Export] public float terminal_speed = 430f;
+    [Export] public bool gravity = true;
+    public float gravity_scaling = 1f;
+    
+
+    public CharacterBody2D body;
+    public bool was_on_floor;
+
+    [Signal] public delegate void OnGroundEventHandler();
+
+    public override void _Ready() {
+        body = GetParent().GetParent<CharacterBody2D>();
+    }
+    public override void _PhysicsProcess(double delta) {
+        was_on_floor = body.IsOnFloor();
+
+        if (!body.IsOnFloor() && gravity) {
+            body.Velocity += body.GetGravity() * (float) delta * gravity_scaling;
+            
+            if (body.Velocity.Length() > this.terminal_speed) {
+                body.Velocity = body.Velocity.Normalized() * this.terminal_speed * gravity_scaling;
+            }
+        }
+
+        body.MoveAndSlide();
+
+        if (!was_on_floor && body.IsOnFloor()) {
+            EmitSignal(SignalName.OnGround);
+        }
+    }
+
+    public void Move(float direction = 1) {
+        body.Velocity = new Vector2(this.speed * direction, body.Velocity.Y);
+    }
+    public void Stop(bool all = false) {
+        body.Velocity = all ? new Vector2(0, 0) : new Vector2(0, body.Velocity.Y);
+    }
+    public void FrictionStop(float factor = 0.9f, double delta = 1) {
+        body.Velocity = new Vector2(body.Velocity.X * Mathf.Pow(factor, (float) delta), body.Velocity.Y);
+    }
+    public void Jump(bool force = false) {
+        if (body.IsOnFloor() || force) {
+            body.Velocity = new Vector2(body.Velocity.X, -this.vertical_jump_speed);
+        }
+    }
+    public void ForwardJump(float facing = 1, bool force = false) {
+        if (body.IsOnWallOnly() || force) {
+            body.Velocity = new Vector2(horizontal_jump_speed * facing, -this.vertical_jump_speed*0.75f);
+        }
+    }
+    public void CutJump() {
+        if (body.Velocity.Y < 0) {
+            body.Velocity = new Vector2(body.Velocity.X, 0);
+        }
+    }
+}

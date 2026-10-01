@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://bml6j0sgvhd5r"]
+
+[ext_resource type="Script" uid="uid://b010soi5ktv1a" path="res://scripts/Entity/Projectile/ProjectileNeutrophil.cs" id="1_541h7"]
+[ext_resource type="Texture2D" uid="uid://clllwlq6nengf" path="res://assets/actions/actions.png" id="2_lyaiw"]
+[ext_resource type="Script" uid="uid://didas1ja1blfr" path="res://scripts/StateMachine.cs" id="3_pvg2a"]
+[ext_resource type="Script" uid="uid://h53fluuxmotx" path="res://scripts/Movement/FlyingMovement.cs" id="4_oqw1h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_541h7"]
+atlas = ExtResource("2_lyaiw")
+region = Rect2(30, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lyaiw"]
+atlas = ExtResource("2_lyaiw")
+region = Rect2(60, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvg2a"]
+atlas = ExtResource("2_lyaiw")
+region = Rect2(120, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oqw1h"]
+atlas = ExtResource("2_lyaiw")
+region = Rect2(90, 0, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fdm2o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_541h7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lyaiw")
+}],
+"loop": 1,
+"name": &"Fly",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvg2a")
+}],
+"loop": 0,
+"name": &"Hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oqw1h")
+}],
+"loop": 0,
+"name": &"Spawn",
+"speed": 20.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3c2fn"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fdm2o"]
+radius = 5.0
+
+[node name="neutrophil_projectile" type="CharacterBody2D" unique_id=1946167038]
+z_index = 1
+collision_mask = 2
+slide_on_ceiling = false
+wall_min_slide_angle = 0.0
+floor_constant_speed = true
+floor_block_on_wall = false
+floor_max_angle = 0.0
+floor_snap_length = 0.0
+platform_on_leave = 2
+script = ExtResource("1_541h7")
+
+[node name="Animator" type="AnimatedSprite2D" parent="." unique_id=298793088]
+sprite_frames = SubResource("SpriteFrames_fdm2o")
+animation = &"Fly"
+autoplay = "Spawn"
+
+[node name="Collisor" type="CollisionShape2D" parent="." unique_id=656992586]
+shape = SubResource("CircleShape2D_3c2fn")
+disabled = true
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1337340132]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1869857451]
+shape = SubResource("CircleShape2D_fdm2o")
+
+[node name="StateMachine" type="Node" parent="." unique_id=974584557]
+script = ExtResource("3_pvg2a")
+
+[node name="Behaviours" type="Node" parent="." unique_id=1893733216]
+
+[node name="FlyingMovement" type="Node" parent="Behaviours" unique_id=277933401]
+script = ExtResource("4_oqw1h")

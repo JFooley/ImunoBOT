@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ckys7aeu3ssqu"]
+
+[ext_resource type="Script" uid="uid://cg2n4kyioe4bg" path="res://scripts/Actions/Shot.cs" id="1_h84ll"]
+[ext_resource type="PackedScene" uid="uid://cpu8log6a4hxp" path="res://scenes/entity/projectiles/protease_projectile.tscn" id="2_h84ll"]
+[ext_resource type="Texture2D" uid="uid://clllwlq6nengf" path="res://assets/actions/actions.png" id="3_lmgjw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2c8b"]
+atlas = ExtResource("3_lmgjw")
+region = Rect2(0, 150, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tpqbp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2c8b")
+}],
+"loop": 0,
+"name": &"Icon",
+"speed": 5.0
+}]
+
+[node name="Protease" type="Node" unique_id=1256295475]
+script = ExtResource("1_h84ll")
+projectile = ExtResource("2_h84ll")
+name = "Protease"
+icon = SubResource("SpriteFrames_tpqbp")
+resource_cost = 2.0
+max_resource = 2.0
+on_activation = false
+on_release = true
+basic = false

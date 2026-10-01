@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ciksvhcs2o2gv"]
+
+[ext_resource type="Script" uid="uid://cg2n4kyioe4bg" path="res://scripts/Actions/Shot.cs" id="1_qaldu"]
+[ext_resource type="PackedScene" uid="uid://b386ia0oqpi52" path="res://scenes/entity/projectiles/hemostasis_projectile.tscn" id="2_qaldu"]
+[ext_resource type="Texture2D" uid="uid://clllwlq6nengf" path="res://assets/actions/actions.png" id="3_68f0s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qaldu"]
+atlas = ExtResource("3_68f0s")
+region = Rect2(0, 90, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tpqbp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qaldu")
+}],
+"loop": 0,
+"name": &"Icon",
+"speed": 5.0
+}]
+
+[node name="Hemostasis" type="Node" unique_id=1256295475]
+script = ExtResource("1_qaldu")
+projectile = ExtResource("2_qaldu")
+name = "Hemostasia"
+icon = SubResource("SpriteFrames_tpqbp")
+resource_cost = 0.1
+max_resource = 0.1
+on_activation = false
+on_hold = true
+basic = false

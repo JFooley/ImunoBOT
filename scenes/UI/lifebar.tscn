@@ -1,0 +1,344 @@
+[gd_scene format=3 uid="uid://dqe0tggrgfo0l"]
+
+[ext_resource type="Texture2D" uid="uid://bv0475xjxjdyv" path="res://assets/UI/UI.png" id="1_txhv6"]
+[ext_resource type="Script" uid="uid://cq3rgeaa1mac1" path="res://scripts/UI/Lifebar.cs" id="1_txi7d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txi7d"]
+atlas = ExtResource("1_txhv6")
+region = Rect2(150, 30, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_syemq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_txi7d")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 1.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_te0j1"]
+atlas = ExtResource("1_txhv6")
+region = Rect2(0, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k7w2f"]
+atlas = ExtResource("1_txhv6")
+region = Rect2(30, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_orbk1"]
+atlas = ExtResource("1_txhv6")
+region = Rect2(60, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2vl6"]
+atlas = ExtResource("1_txhv6")
+region = Rect2(90, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ee7ln"]
+atlas = ExtResource("1_txhv6")
+region = Rect2(120, 30, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3c2fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_te0j1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k7w2f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_orbk1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2vl6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ee7ln")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbwxu"]
+atlas = ExtResource("1_txhv6")
+region = Rect2(150, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txhv6"]
+atlas = ExtResource("1_txhv6")
+region = Rect2(60, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vdkud"]
+atlas = ExtResource("1_txhv6")
+region = Rect2(0, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1i3rw"]
+atlas = ExtResource("1_txhv6")
+region = Rect2(30, 0, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_osicj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbwxu")
+}],
+"loop": 0,
+"name": &"Disabled",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_txhv6")
+}],
+"loop": 0,
+"name": &"Empty",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vdkud")
+}],
+"loop": 0,
+"name": &"Full",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1i3rw")
+}],
+"loop": 0,
+"name": &"Shield",
+"speed": 1.0
+}]
+
+[node name="Lifebar" type="Control" unique_id=47163052]
+z_index = 10
+layout_mode = 3
+anchor_right = 0.15300001
+anchor_bottom = 0.028
+offset_right = -4.76001
+script = ExtResource("1_txi7d")
+
+[node name="Portrait" type="AnimatedSprite2D" parent="." unique_id=549240945]
+sprite_frames = SubResource("SpriteFrames_syemq")
+autoplay = "default"
+centered = false
+
+[node name="Bot" type="AnimatedSprite2D" parent="Portrait" unique_id=1154283883]
+sprite_frames = SubResource("SpriteFrames_3c2fn")
+autoplay = "default"
+frame_progress = 0.0033683456
+centered = false
+
+[node name="Points" type="Node2D" parent="." unique_id=1615850714]
+
+[node name="LP1" type="AnimatedSprite2D" parent="Points" unique_id=1684923905]
+position = Vector2(23, -7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP2" type="AnimatedSprite2D" parent="Points" unique_id=975267316]
+position = Vector2(23, 7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP3" type="AnimatedSprite2D" parent="Points" unique_id=1400262559]
+position = Vector2(36, -7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP4" type="AnimatedSprite2D" parent="Points" unique_id=1476503871]
+position = Vector2(36, 7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP5" type="AnimatedSprite2D" parent="Points" unique_id=328417342]
+position = Vector2(49, -7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP6" type="AnimatedSprite2D" parent="Points" unique_id=320438751]
+position = Vector2(49, 7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP7" type="AnimatedSprite2D" parent="Points" unique_id=1135474685]
+position = Vector2(62, -7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP8" type="AnimatedSprite2D" parent="Points" unique_id=220491313]
+position = Vector2(62, 7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP9" type="AnimatedSprite2D" parent="Points" unique_id=706395301]
+position = Vector2(75, -7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP10" type="AnimatedSprite2D" parent="Points" unique_id=1257489228]
+position = Vector2(75, 7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP11" type="AnimatedSprite2D" parent="Points" unique_id=1696777620]
+position = Vector2(88, -7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP12" type="AnimatedSprite2D" parent="Points" unique_id=607369201]
+position = Vector2(88, 7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP13" type="AnimatedSprite2D" parent="Points" unique_id=1704115884]
+position = Vector2(101, -7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP14" type="AnimatedSprite2D" parent="Points" unique_id=1512887963]
+position = Vector2(101, 7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP15" type="AnimatedSprite2D" parent="Points" unique_id=904374539]
+position = Vector2(114, -7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP16" type="AnimatedSprite2D" parent="Points" unique_id=316507328]
+position = Vector2(114, 7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP17" type="AnimatedSprite2D" parent="Points" unique_id=797606321]
+position = Vector2(127, -7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP18" type="AnimatedSprite2D" parent="Points" unique_id=1994377049]
+position = Vector2(127, 7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP19" type="AnimatedSprite2D" parent="Points" unique_id=1751777870]
+position = Vector2(140, -7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP20" type="AnimatedSprite2D" parent="Points" unique_id=1956812601]
+position = Vector2(140, 7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP21" type="AnimatedSprite2D" parent="Points" unique_id=1213774958]
+position = Vector2(153, -7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP22" type="AnimatedSprite2D" parent="Points" unique_id=1126325060]
+position = Vector2(153, 7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP23" type="AnimatedSprite2D" parent="Points" unique_id=2088978633]
+position = Vector2(166, -7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP24" type="AnimatedSprite2D" parent="Points" unique_id=1229538225]
+position = Vector2(166, 7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP25" type="AnimatedSprite2D" parent="Points" unique_id=15764556]
+position = Vector2(179, -7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP26" type="AnimatedSprite2D" parent="Points" unique_id=1530414384]
+position = Vector2(179, 7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP27" type="AnimatedSprite2D" parent="Points" unique_id=569675155]
+position = Vector2(192, -7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP28" type="AnimatedSprite2D" parent="Points" unique_id=761075955]
+position = Vector2(192, 7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP29" type="AnimatedSprite2D" parent="Points" unique_id=1203398291]
+position = Vector2(205, -7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false
+
+[node name="LP30" type="AnimatedSprite2D" parent="Points" unique_id=489661522]
+position = Vector2(205, 7)
+sprite_frames = SubResource("SpriteFrames_osicj")
+animation = &"Full"
+autoplay = "Full"
+centered = false

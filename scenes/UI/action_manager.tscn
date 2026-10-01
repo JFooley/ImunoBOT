@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://cjix322winbjp"]
+
+[ext_resource type="Script" uid="uid://dodlhhqh2swui" path="res://scripts/UI/ActionIcons.cs" id="1_m5f6m"]
+[ext_resource type="Texture2D" uid="uid://bv0475xjxjdyv" path="res://assets/UI/UI.png" id="1_xbsvn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txi7d"]
+atlas = ExtResource("1_xbsvn")
+region = Rect2(0, 60, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k7w2f"]
+atlas = ExtResource("1_xbsvn")
+region = Rect2(60, 60, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u840f"]
+atlas = ExtResource("1_xbsvn")
+region = Rect2(131, 71, 38, 38)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_syemq"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"Icon",
+"speed": 5.0
+}]
+
+[node name="ActionManager" type="Control" unique_id=2077642486 node_paths=PackedStringArray("main_bar", "main_action_icon", "alt_bar", "alt_action_icon")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_m5f6m")
+main_bar = NodePath("Main/Bar")
+main_action_icon = NodePath("Main/Icon")
+alt_bar = NodePath("Alt/Bar")
+alt_action_icon = NodePath("Alt/Icon")
+
+[node name="Main" type="Node2D" parent="." unique_id=1437190964]
+position = Vector2(-104, 0)
+
+[node name="Bar" type="TextureProgressBar" parent="Main" unique_id=361430352]
+z_index = 1
+offset_top = 60.0
+offset_right = 60.0
+offset_bottom = 120.0
+rotation = -1.5707964
+value = 100.0
+fill_mode = 4
+radial_initial_angle = 236.0
+radial_fill_degrees = 248.0
+texture_under = SubResource("AtlasTexture_txi7d")
+texture_progress = SubResource("AtlasTexture_k7w2f")
+metadata/_edit_use_anchors_ = true
+
+[node name="Base" type="Sprite2D" parent="Main" unique_id=34122485]
+position = Vector2(11, 11)
+texture = SubResource("AtlasTexture_u840f")
+centered = false
+
+[node name="Icon" type="AnimatedSprite2D" parent="Main" unique_id=262300479]
+z_index = 1
+position = Vector2(30, 30)
+sprite_frames = SubResource("SpriteFrames_syemq")
+animation = &"Icon"
+autoplay = "Icon"
+
+[node name="Alt" type="Node2D" parent="." unique_id=1608196326]
+position = Vector2(-60, 0)
+
+[node name="Bar" type="TextureProgressBar" parent="Alt" unique_id=1182583275]
+z_index = 1
+offset_left = 60.0
+offset_right = 120.0
+offset_bottom = 60.0
+rotation = 1.5707964
+value = 100.0
+fill_mode = 5
+radial_initial_angle = 124.0
+radial_fill_degrees = 248.0
+texture_under = SubResource("AtlasTexture_txi7d")
+texture_progress = SubResource("AtlasTexture_k7w2f")
+metadata/_edit_use_anchors_ = true
+
+[node name="Base" type="Sprite2D" parent="Alt" unique_id=1945826656]
+position = Vector2(11, 11)
+texture = SubResource("AtlasTexture_u840f")
+centered = false
+
+[node name="Icon" type="AnimatedSprite2D" parent="Alt" unique_id=739430343]
+z_index = 1
+position = Vector2(30, 30)
+sprite_frames = SubResource("SpriteFrames_syemq")
+animation = &"Icon"
+autoplay = "Icon"
