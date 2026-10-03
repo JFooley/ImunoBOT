@@ -23,8 +23,10 @@ animations = [{
 script = ExtResource("1_4klqt")
 projectile = ExtResource("2_grxwm")
 name = "Neutrófilo"
+info = "Damage: 1
+Recharge: 0.15s (0.15)"
 description = "Linha de defesa inicial "
 icon = SubResource("SpriteFrames_7uroa")
 resource_cost = 0.15
 max_resource = 0.15
-special = false
+alt = false

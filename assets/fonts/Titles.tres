@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://c7s4d3cotpo1j"]
+
+[ext_resource type="FontFile" uid="uid://g5ldoxuj30kt" path="res://assets/fonts/Title.fnt" id="1_iukkc"]
+
+[resource]
+font = ExtResource("1_iukkc")
+font_color = Color(0.6509804, 0.6509804, 0.25882354, 1)
+outline_color = Color(0.6509804, 0.6509804, 0.25882354, 1)

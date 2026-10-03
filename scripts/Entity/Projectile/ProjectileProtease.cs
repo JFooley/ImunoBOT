@@ -54,7 +54,7 @@ public partial class ProjectileProtease : Projectile {
 
         public override void Enter() {
             projectile.animator.Play("Fly");
-            projectile.movement.SetSpeed(projectile.aim, projectile.speed);
+            projectile.movement.SetVelocity(projectile.aim, projectile.speed);
         }
         public override void OnLogicCollision(Area2D area) {
             if (area.GetParent() is Projectile other_projectile) {

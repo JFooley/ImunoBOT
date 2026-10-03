@@ -22,7 +22,7 @@ public partial class ActionIcons : Control {
         UpdateResource(player.action_manager, player.action_manager.main_action, main_bar);
         UpdateResource(player.action_manager, player.action_manager.alt_action, alt_bar);
 
-        if (Input.IsActionJustPressed("Map")) {
+        if (Input.IsActionJustPressed("Pause")) {
 			this.Visible = !this.Visible;
 		}
     }

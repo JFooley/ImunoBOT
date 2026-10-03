@@ -27,6 +27,28 @@ public partial class ProjectileNK : Projectile {
         state.SetStates(initial_state, states);
     }
 
+    private void RemoveHitTile(TileMapLayer tileMap) {
+        Vector2 localPosition = tileMap.ToLocal(hitbox.GlobalPosition);
+        Vector2I centerTile = tileMap.LocalToMap(localPosition);
+
+        Vector2I[] offsets = {
+            Vector2I.Zero,
+            Vector2I.Up,
+            Vector2I.Down,
+            Vector2I.Left,
+            Vector2I.Right
+        };
+
+        foreach (Vector2I offset in offsets) {
+            Vector2I tilePosition = centerTile + offset;
+
+            if (tileMap.GetCellSourceId(tilePosition) == -1)
+                continue;
+
+            tileMap.EraseCell(tilePosition);
+        }
+    }
+
     private class LymphocyteTPJState : State {
         public ProjectileNK projectile;
         public LymphocyteTPJState(ProjectileNK instance) {
@@ -44,20 +66,10 @@ public partial class ProjectileNK : Projectile {
         public override void OnAnimationFinished() {
             projectile.state.ChangeState("Fly");
         }
-        public override void OnLogicCollision(Area2D area) {
-            if (area.GetParent() is Projectile other_projectile) {
-                if (other_projectile.owner != projectile.owner) {
-                    projectile.state.ChangeState("Hit"); 
-                }
-            } else if (area.GetParent() is Character character) {
-                if (character != projectile.owner) {
-                    projectile.state.ChangeState("Hit"); 
-                }
-            }
-        }
         public override void OnTileCollision(Node2D body) {
-            if (body is not Character) {
+            if (body is TileMapLayer tilemap) {
                 projectile.state.ChangeState("Hit");
+                projectile.RemoveHitTile(tilemap);
             }
         }
     }
@@ -66,28 +78,18 @@ public partial class ProjectileNK : Projectile {
 
         public override void Enter() {
             projectile.animator.Play("Fly");
-            projectile.movement.SetSpeed(projectile.aim, projectile.speed);
+            projectile.movement.SetVelocity(projectile.aim, projectile.speed);
         }
         public override void Update(double delta) {
-            projectile.movement.SetAcceleration(projectile.aim, projectile.acceleration * (float) delta);
+            projectile.movement.AddVelocity(projectile.aim, projectile.acceleration * (float) delta);
         }
         public override void Exit() {
             projectile.movement.Stop();
         }
-        public override void OnLogicCollision(Area2D area) {
-            if (area.GetParent() is Projectile other_projectile) {
-                if (other_projectile.owner != projectile.owner) {
-                    projectile.state.ChangeState("Hit"); 
-                }
-            } else if (area.GetParent() is Character character) {
-                if (character != projectile.owner) {
-                    projectile.state.ChangeState("Hit"); 
-                }
-            }
-        }
         public override void OnTileCollision(Node2D body) {
-            if (body is not Character) {
+            if (body is TileMapLayer tilemap) {
                 projectile.state.ChangeState("Hit");
+                projectile.RemoveHitTile(tilemap);
             }
         }
     }

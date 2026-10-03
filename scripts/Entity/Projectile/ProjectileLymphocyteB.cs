@@ -51,7 +51,7 @@ public partial class ProjectileLymphocyteB : Projectile {
         }
         public override void Update(double delta) {
             projectile.UpdateAngle();
-            projectile.movement.SetSpeed(Vector2.FromAngle(projectile.Rotation), projectile.speed);
+            projectile.movement.SetVelocity(Vector2.FromAngle(projectile.Rotation), projectile.speed);
         }
         public override void Exit() {
             projectile.movement.Stop();
@@ -77,7 +77,7 @@ public partial class ProjectileLymphocyteB : Projectile {
         public Fly(ProjectileLymphocyteB instance) : base(instance) {}
 
         public override void Enter() {
-            projectile.movement.SetSpeed(Vector2.FromAngle(projectile.Rotation), projectile.speed);
+            projectile.movement.SetVelocity(Vector2.FromAngle(projectile.Rotation), projectile.speed);
         }
         public override void Update(double delta) {
             projectile.UpdateAngle();

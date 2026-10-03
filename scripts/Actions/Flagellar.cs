@@ -73,6 +73,7 @@ public partial class Flagellar : Action {
             animator.Rotation = direction.Angle() + (Mathf.Pi/4 * animator.Scale.X) + (player.animator.Scale.X < 0 ? Mathf.Pi : 0);
             particles.Emitting = true;
 
+            player.UpdateFacing();
             player.state.ChangeState("Dash");
         }
     }

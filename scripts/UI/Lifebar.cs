@@ -22,7 +22,7 @@ public partial class Lifebar : Control {
 	}
 
     public override void _Process(double delta) {
-        if (Input.IsActionJustPressed("Map")) {
+        if (Input.IsActionJustPressed("Pause")) {
 			this.Visible = !this.Visible;
 		}
     }

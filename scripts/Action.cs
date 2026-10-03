@@ -1,9 +1,9 @@
-using System.Security.Cryptography.X509Certificates;
 using Godot;
 
 public partial class Action : Node {
     [Export] public string name;
-    [Export] public string description;
+    [Export(PropertyHint.MultilineText)] public string info;
+    [Export(PropertyHint.MultilineText)] public string description;
     [Export] public SpriteFrames icon;
 
     [Export] public float resource_cost;
@@ -15,8 +15,8 @@ public partial class Action : Node {
     [Export] public bool on_release = false;
     [Export] public bool passive = false;
 
-    [Export] public bool basic = true;
-    [Export] public bool special = true;
+    [Export] public bool main = true;
+    [Export] public bool alt = true;
 
     public override void _Process(double delta) {
         this.RechargeResource(delta);

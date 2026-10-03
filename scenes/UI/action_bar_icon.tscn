@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dodlhhqh2swui" path="res://scripts/UI/ActionIcons.cs" id="1_m5f6m"]
 [ext_resource type="Texture2D" uid="uid://bv0475xjxjdyv" path="res://assets/UI/UI.png" id="1_xbsvn"]
+[ext_resource type="FontFile" uid="uid://dlxfqkefdlca6" path="res://assets/fonts/Text.fnt" id="3_pxru3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_txi7d"]
 atlas = ExtResource("1_xbsvn")
@@ -11,7 +12,7 @@ region = Rect2(0, 60, 60, 60)
 atlas = ExtResource("1_xbsvn")
 region = Rect2(60, 60, 60, 60)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_u840f"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdm2o"]
 atlas = ExtResource("1_xbsvn")
 region = Rect2(131, 71, 38, 38)
 
@@ -22,6 +23,12 @@ animations = [{
 "name": &"Icon",
 "speed": 5.0
 }]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ttckx"]
+font = ExtResource("3_pxru3")
+font_size = 8
+font_color = Color(0.9098039, 0.9098039, 0.85882354, 1)
+shadow_color = Color(0.043137256, 0.019607844, 0.22352941, 1)
 
 [node name="ActionManager" type="Control" unique_id=2077642486 node_paths=PackedStringArray("main_bar", "main_action_icon", "alt_bar", "alt_action_icon")]
 layout_mode = 3
@@ -49,10 +56,13 @@ texture_under = SubResource("AtlasTexture_txi7d")
 texture_progress = SubResource("AtlasTexture_k7w2f")
 metadata/_edit_use_anchors_ = true
 
-[node name="Base" type="Sprite2D" parent="Main" unique_id=34122485]
-position = Vector2(11, 11)
-texture = SubResource("AtlasTexture_u840f")
-centered = false
+[node name="Base" type="TextureRect" parent="Main" unique_id=1138382426]
+offset_left = 11.0
+offset_top = 11.0
+offset_right = 49.0
+offset_bottom = 49.0
+texture = SubResource("AtlasTexture_fdm2o")
+stretch_mode = 4
 
 [node name="Icon" type="AnimatedSprite2D" parent="Main" unique_id=262300479]
 z_index = 1
@@ -60,6 +70,18 @@ position = Vector2(30, 30)
 sprite_frames = SubResource("SpriteFrames_syemq")
 animation = &"Icon"
 autoplay = "Icon"
+
+[node name="Label" type="Label" parent="Main" unique_id=1126511514]
+z_index = 2
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 44.0
+offset_bottom = 44.0
+text = "A"
+label_settings = SubResource("LabelSettings_ttckx")
+horizontal_alignment = 2
+vertical_alignment = 2
+language = "en"
 
 [node name="Alt" type="Node2D" parent="." unique_id=1608196326]
 position = Vector2(-60, 0)
@@ -78,10 +100,13 @@ texture_under = SubResource("AtlasTexture_txi7d")
 texture_progress = SubResource("AtlasTexture_k7w2f")
 metadata/_edit_use_anchors_ = true
 
-[node name="Base" type="Sprite2D" parent="Alt" unique_id=1945826656]
-position = Vector2(11, 11)
-texture = SubResource("AtlasTexture_u840f")
-centered = false
+[node name="Base" type="TextureRect" parent="Alt" unique_id=431734341]
+offset_left = 11.0
+offset_top = 11.0
+offset_right = 49.0
+offset_bottom = 49.0
+texture = SubResource("AtlasTexture_fdm2o")
+stretch_mode = 4
 
 [node name="Icon" type="AnimatedSprite2D" parent="Alt" unique_id=739430343]
 z_index = 1
@@ -89,3 +114,15 @@ position = Vector2(30, 30)
 sprite_frames = SubResource("SpriteFrames_syemq")
 animation = &"Icon"
 autoplay = "Icon"
+
+[node name="Label" type="Label" parent="Alt" unique_id=1741128994]
+z_index = 2
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 44.0
+offset_bottom = 44.0
+text = "B"
+label_settings = SubResource("LabelSettings_ttckx")
+horizontal_alignment = 2
+vertical_alignment = 2
+language = "en"

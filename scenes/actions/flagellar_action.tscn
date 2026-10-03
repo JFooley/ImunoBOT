@@ -207,8 +207,8 @@ animations = [{
 "speed": 25.0
 }]
 
-[sub_resource type="Gradient" id="Gradient_pdpc6"]
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+[sub_resource type="Gradient" id="Gradient_8a2fl"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="Flagellar" type="Node" unique_id=1868890243 node_paths=PackedStringArray("animator", "particles")]
 script = ExtResource("1_vwm45")
@@ -218,13 +218,14 @@ position_offset = Vector2(-10, -3)
 speed = 400.0
 max_fly_time = 0.3
 name = "Motor Flagelar"
+info = "Recharge: 1.5s (1.5)"
 icon = SubResource("SpriteFrames_vwm45")
 resource_cost = 1.5
 max_resource = 1.5
 on_activation = false
 passive = true
-basic = false
-special = false
+main = false
+alt = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=329682535]
 z_index = 1
@@ -237,8 +238,8 @@ offset = Vector2(-7, 2)
 position = Vector2(-7, 2)
 emitting = false
 amount = 200
-lifetime = 3.0
+lifetime = 2.0
 emission_shape = 3
 emission_rect_extents = Vector2(4, 1)
 gravity = Vector2(0, 10)
-color_ramp = SubResource("Gradient_pdpc6")
+color_ramp = SubResource("Gradient_8a2fl")

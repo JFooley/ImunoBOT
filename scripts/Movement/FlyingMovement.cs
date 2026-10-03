@@ -16,13 +16,10 @@ public partial class FlyingMovement : Node {
         body.MoveAndSlide();
     }
 
-    public void SetSpeed(Vector2 direction, float value) {
+    public void SetVelocity(Vector2 direction, float value) {
         body.Velocity = direction.Normalized() * value;
     }
-    public void AddSpeed(Vector2 direction, float value) {
-        body.Velocity += direction.Normalized() * value;
-    }
-    public void SetAcceleration(Vector2 direction, float value) {
+    public void AddVelocity(Vector2 direction, float value) {
         body.Velocity += direction.Normalized() * value;
     }
     public void Stop() {

@@ -23,6 +23,9 @@ animations = [{
 script = ExtResource("1_b1gtn")
 projectile = ExtResource("2_uywi7")
 name = "Macrofago"
+info = "Damage: 5
+Recharge: 1s (1)"
 icon = SubResource("SpriteFrames_tpqbp")
 resource_cost = 1.0
 max_resource = 1.0
+alt = false

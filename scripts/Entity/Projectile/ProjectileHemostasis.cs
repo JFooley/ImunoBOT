@@ -63,7 +63,7 @@ public partial class ProjectileHemostasis : Projectile {
         public Fly(ProjectileHemostasis instance) : base(instance) {}
 
         public override void Enter() {
-            projectile.movement.SetSpeed(projectile.aim, projectile.speed);
+            projectile.movement.SetVelocity(projectile.aim, projectile.speed);
             projectile.movement.gravity_enabled = true;
         }
         public override void OnLogicCollision(Area2D area) {

@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://db8gvdq6mlt7u"]
+
+[ext_resource type="FontFile" uid="uid://dlxfqkefdlca6" path="res://assets/fonts/Text.fnt" id="1_ri8cm"]
+
+[resource]
+line_spacing = 1.0
+font = ExtResource("1_ri8cm")
+font_size = 8
+font_color = Color(0.7490196, 0.7490196, 0.3764706, 1)

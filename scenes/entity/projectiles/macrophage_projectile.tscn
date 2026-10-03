@@ -65,6 +65,7 @@ wall_min_slide_angle = 0.0
 floor_constant_speed = true
 platform_on_leave = 2
 script = ExtResource("1_vjl34")
+damage = 5.0
 
 [node name="Animator" type="AnimatedSprite2D" parent="." unique_id=298793088]
 sprite_frames = SubResource("SpriteFrames_fdm2o")

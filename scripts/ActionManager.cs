@@ -14,6 +14,7 @@ public partial class ActionManager : Node {
 
     [Signal] public delegate void MainActionChangedEventHandler(Action action);
     [Signal] public delegate void AltActionChangedEventHandler(Action action);
+    [Signal] public delegate void ActionListChangedEventHandler();
 
     public enum ActionSlot {Main, Alt}
 
@@ -49,7 +50,7 @@ public partial class ActionManager : Node {
         return true;
     }
     private bool CanEquip(Action action, ActionSlot slot) =>
-        slot == ActionSlot.Main ? action.basic : action.special;
+        slot == ActionSlot.Main ? action.main : action.alt;
     private Action GetEquippedAction(ActionSlot slot) {
         int index = slot == ActionSlot.Main ? main_current : alt_current;
         return index >= 0 && index < avaliable.Count ? avaliable[index] : null;

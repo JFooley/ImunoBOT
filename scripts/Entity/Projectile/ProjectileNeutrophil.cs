@@ -65,7 +65,7 @@ public partial class ProjectileNeutrophil : Projectile {
 
         public override void Enter() {
             projectile.animator.Play("Fly");
-            projectile.movement.SetSpeed(projectile.aim, projectile.speed);
+            projectile.movement.SetVelocity(projectile.aim, projectile.speed);
         }
         public override void Exit() {
             projectile.movement.Stop();

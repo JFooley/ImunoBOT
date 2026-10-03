@@ -23,6 +23,9 @@ animations = [{
 script = ExtResource("1_f0bff")
 projectile = ExtResource("2_f0bff")
 name = "Eosinófilos"
+info = "Damage: 1
+Recharge: 0.5s (1.5)"
 icon = SubResource("SpriteFrames_tpqbp")
 resource_cost = 0.5
 max_resource = 1.5
+alt = false
