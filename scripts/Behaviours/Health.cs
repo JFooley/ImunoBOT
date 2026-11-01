@@ -23,6 +23,9 @@ public partial class Health : Node {
 		this.damage_scale = damage_scale;
 		this.shield_damage_scale = shield_damage_scale;
 	}
+	public void Reset() {
+		Heal(max_life_points);
+	}
 	public bool Damage(float value, float scale = 1.0f, float shield_scale = 1.0f) {
 		if (invincible || dead) return false;
 

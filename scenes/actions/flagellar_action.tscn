@@ -210,7 +210,7 @@ animations = [{
 [sub_resource type="Gradient" id="Gradient_8a2fl"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
-[node name="Flagellar" type="Node" unique_id=1868890243 node_paths=PackedStringArray("animator", "particles")]
+[node name="Flagellar" type="Node2D" unique_id=1488821142 node_paths=PackedStringArray("animator", "particles")]
 script = ExtResource("1_vwm45")
 animator = NodePath("AnimatedSprite2D")
 particles = NodePath("AnimatedSprite2D/CPUParticles2D")
@@ -218,7 +218,9 @@ position_offset = Vector2(-10, -3)
 speed = 400.0
 max_fly_time = 0.3
 name = "Motor Flagelar"
-info = "Recharge: 1.5s (1.5)"
+info = "Voa em uma direção
+Recarga: 1.5s (1.5s)"
+description = "Mecanismo molecular capaz de gerar um movimento de rotação. É utilizado por bactérias para girar seus flagelos e impulsionar o corpo do organismo."
 icon = SubResource("SpriteFrames_vwm45")
 resource_cost = 1.5
 max_resource = 1.5

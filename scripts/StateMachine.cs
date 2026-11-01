@@ -28,10 +28,12 @@ public partial class StateMachine : Node {
     public void OnLogicCollision(Area2D area) {
         current_state?.OnLogicCollision(area);
     }
-    public void OnBodyCollision(Node2D body) {
-        current_state?.OnTileCollision(body);
+    public void OnPhysicsCollision(Node2D body) {
+        current_state?.OnPhysicsCollision(body);
     }
-	
+	public void Finish() {
+        current_state?.Finish();
+    }
     public void ChangeState(string state) {
         if (!states.ContainsKey(state)) return;
         current_state?.Exit();
@@ -40,10 +42,25 @@ public partial class StateMachine : Node {
 
         EmitSignal(SignalName.StateChanged);
     }
+    public void ClearState() {
+        current_state?.Exit();
+        current_state = null;
+        EmitSignal(SignalName.StateChanged);
+    }
 }
 
 public class State {
     public bool free = true;
+
+    public static Character FindCharacter(Area2D area) {
+        for (Node node = area; node != null; node = node.GetParent()) {
+            if (node is Character character) {
+                return character;
+            }
+        }
+
+        return null;
+    }
 
     public virtual void Enter() {}
     public virtual void Update(double delta) {}
@@ -54,5 +71,5 @@ public class State {
     public virtual void OnAnimationFinished() {}
     public virtual void OnGround() {}
     public virtual void OnLogicCollision(Area2D area) {}
-    public virtual void OnTileCollision(Node2D body) {}
+    public virtual void OnPhysicsCollision(Node2D body) {}
 }

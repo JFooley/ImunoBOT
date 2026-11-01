@@ -1,30 +1,512 @@
-[gd_scene format=3 uid="uid://0ci72rowegf5"]
+[gd_scene format=3 uid="uid://cqrawa003spho"]
 
-[ext_resource type="Script" uid="uid://cg2n4kyioe4bg" path="res://scripts/Actions/Shot.cs" id="1_b05bw"]
-[ext_resource type="PackedScene" uid="uid://cqrawa003spho" path="res://scenes/entity/projectiles/surfactant_projectile.tscn" id="2_b05bw"]
+[ext_resource type="Script" uid="uid://1fhqygwl00pg" path="res://scripts/Actions/Sufactant.cs" id="1_b05bw"]
+[ext_resource type="Script" uid="uid://didas1ja1blfr" path="res://scripts/StateMachine.cs" id="3_b5hx3"]
 [ext_resource type="Texture2D" uid="uid://clllwlq6nengf" path="res://assets/actions/actions.png" id="3_em8f8"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_b05bw"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6joc"]
 atlas = ExtResource("3_em8f8")
 region = Rect2(0, 120, 30, 30)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_tpqbp"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_d6024"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_b05bw")
+"texture": SubResource("AtlasTexture_m6joc")
 }],
 "loop": 1,
 "name": &"Icon",
 "speed": 5.0
 }]
 
-[node name="Surfactant" type="Node" unique_id=1256295475]
+[sub_resource type="Animation" id="Animation_b05bw"]
+length = 0.001
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visual/Particles:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visual:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Visual:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Visual/LogicCollider:monitoring")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Visual/LogicCollider:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_6hsl8"]
+resource_name = "Swing1"
+length = 0.36666835245657714
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Swing"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/AnimatedSprite2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visual/AnimatedSprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.018000001, 0.040000003, 0.060000002, 0.3, 0.32000002, 0.34, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 3, 2, 1, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visual/Particles:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.09, 0.28800002),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Visual/LogicCollider:monitoring")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.06666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Visual:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.12600002, 0.18, 0.23400001, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(20, -40), Vector2(40, -37.2), Vector2(50, 0), Vector2(25, 40), Vector2(-20, 40)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Visual:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.36),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.7853981633974483, 5.497787143782138]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Visual/LogicCollider:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.06666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_em8f8"]
+resource_name = "Swing2"
+length = 0.36666835245657714
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Swing"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/AnimatedSprite2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visual/AnimatedSprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.018000001, 0.040000003, 0.060000002, 0.3, 0.32000002, 0.34, 0.36),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 3, 2, 1, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visual/Particles:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.09, 0.28800002),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Visual/LogicCollider:monitoring")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.06666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Visual:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.116666675, 0.18, 0.23333333, 0.36666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-20, 40), Vector2(25, 40), Vector2(50, 0), Vector2(40, -37.2), Vector2(20, -40)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Visual:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.36666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [5.497787143782138, 0.7853981633974483]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Visual/LogicCollider:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.06666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_b5hx3"]
+resource_name = "SwingThrust"
+length = 0.45
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Swing"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/AnimatedSprite2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visual/AnimatedSprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.35, 0.38333333, 0.41666666, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 3, 2, 1, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visual/Particles:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.09, 0.36666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Visual/LogicCollider:monitoring")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.06666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Visual:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.15, 0.23333333, 0.31666666, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-20, 0), Vector2(-35, 0), Vector2(-40, 0), Vector2(0, 0), Vector2(70, 0), Vector2(75, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Visual:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.4363323129985824, -0.4363323129985824]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Visual/LogicCollider:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.06666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m6joc"]
+_data = {
+&"RESET": SubResource("Animation_b05bw"),
+&"Swing1": SubResource("Animation_6hsl8"),
+&"Swing2": SubResource("Animation_em8f8"),
+&"SwingThrust": SubResource("Animation_b5hx3")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ypxst"]
+atlas = ExtResource("3_em8f8")
+region = Rect2(90, 120, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bukus"]
+atlas = ExtResource("3_em8f8")
+region = Rect2(60, 120, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rduny"]
+atlas = ExtResource("3_em8f8")
+region = Rect2(30, 120, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fdm2o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ypxst")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bukus")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rduny")
+}],
+"loop": 0,
+"name": &"Swing",
+"speed": 1.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u5sy4"]
+radius = 12.0415945
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6hhgm"]
+atlas = ExtResource("3_em8f8")
+region = Rect2(132, 132, 6, 6)
+
+[sub_resource type="Gradient" id="Gradient_ypxst"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Surfactant" type="Node2D" unique_id=1976294808 node_paths=PackedStringArray("state", "sprite", "animator", "particles", "visual", "logic_collider")]
 script = ExtResource("1_b05bw")
-projectile = ExtResource("2_b05bw")
+state = NodePath("StateMachine")
+sprite = NodePath("Visual/AnimatedSprite2D")
+animator = NodePath("AnimationPlayer")
+particles = NodePath("Visual/Particles")
+visual = NodePath("Visual")
+logic_collider = NodePath("Visual/LogicCollider")
 name = "Tensoativo"
-info = "Recharge: 1s (1)"
-icon = SubResource("SpriteFrames_tpqbp")
-resource_cost = 1.0
-max_resource = 1.0
-main = false
+info = "Dano: 1
+Recarga: 0.3s (0.3s)"
+description = "Detergentes e sabão. Moléculas anfifílicas, com uma parte polar e outra apolar. Interagem com os lipídios da membrana celular, desorganizando sua estrutura e podendo romper a célula. Ligam moléluculas polares (água) a apolares (óleo).
+"
+icon = SubResource("SpriteFrames_d6024")
+resource_cost = 0.3
+max_resource = 0.3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=23401803]
+libraries/ = SubResource("AnimationLibrary_m6joc")
+autoplay = &"RESET"
+next/Swing1 = &"RESET"
+
+[node name="Visual" type="Node2D" parent="." unique_id=824083684]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual" unique_id=298793088]
+visible = false
+sprite_frames = SubResource("SpriteFrames_fdm2o")
+animation = &"Swing"
+
+[node name="LogicCollider" type="Area2D" parent="Visual" unique_id=1337340132]
+visible = false
+collision_mask = 9
+monitoring = false
+
+[node name="LogicCollider" type="CollisionShape2D" parent="Visual/LogicCollider" unique_id=1869857451]
+shape = SubResource("CircleShape2D_u5sy4")
+debug_color = Color(1, 0, 0, 0.2)
+
+[node name="Particles" type="CPUParticles2D" parent="Visual" unique_id=110868836]
+emitting = false
+amount = 100
+texture = SubResource("AtlasTexture_6hhgm")
+lifetime = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(13, 5)
+gravity = Vector2(0, 50)
+color_ramp = SubResource("Gradient_ypxst")
+
+[node name="StateMachine" type="Node" parent="." unique_id=974584557]
+script = ExtResource("3_b5hx3")

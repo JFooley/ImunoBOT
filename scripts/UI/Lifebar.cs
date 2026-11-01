@@ -19,6 +19,8 @@ public partial class Lifebar : Control {
 		info.Connect(Health.SignalName.Healed, Callable.From(this.UpdateValue));
 
 		UpdateValue();
+
+		Visible = true;
 	}
 
     public override void _Process(double delta) {

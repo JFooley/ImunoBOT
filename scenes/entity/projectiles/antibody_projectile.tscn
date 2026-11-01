@@ -1,24 +1,24 @@
 [gd_scene format=3 uid="uid://cvc2s53mngr86"]
 
-[ext_resource type="Script" uid="uid://vomac2gvq75d" path="res://scripts/Entity/Projectile/ProjectileLymphocyteB.cs" id="1_xgisy"]
-[ext_resource type="Texture2D" uid="uid://clllwlq6nengf" path="res://assets/actions/actions.png" id="2_elmig"]
-[ext_resource type="Script" uid="uid://didas1ja1blfr" path="res://scripts/StateMachine.cs" id="3_gk30w"]
-[ext_resource type="Script" uid="uid://h53fluuxmotx" path="res://scripts/Movement/FlyingMovement.cs" id="4_x70hl"]
+[ext_resource type="Script" uid="uid://vomac2gvq75d" path="res://scripts/Entity/Projectile/ProjectileAntibody.cs" id="1_lk3r2"]
+[ext_resource type="Texture2D" uid="uid://clllwlq6nengf" path="res://assets/actions/actions.png" id="2_6hfg0"]
+[ext_resource type="Script" uid="uid://didas1ja1blfr" path="res://scripts/StateMachine.cs" id="3_pmgt6"]
+[ext_resource type="Script" uid="uid://h53fluuxmotx" path="res://scripts/Movement/FlyingMovement.cs" id="4_bpi3x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xgisy"]
-atlas = ExtResource("2_elmig")
+atlas = ExtResource("2_6hfg0")
 region = Rect2(30, 180, 30, 30)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cd83o"]
-atlas = ExtResource("2_elmig")
+atlas = ExtResource("2_6hfg0")
 region = Rect2(60, 180, 30, 30)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_386du"]
-atlas = ExtResource("2_elmig")
+atlas = ExtResource("2_6hfg0")
 region = Rect2(90, 180, 30, 30)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_if0c2"]
-atlas = ExtResource("2_elmig")
+atlas = ExtResource("2_6hfg0")
 region = Rect2(120, 180, 30, 30)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fdm2o"]
@@ -62,7 +62,7 @@ radius = 5.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_fdm2o"]
 radius = 5.0
 
-[node name="lymphocyte_b_projectile" type="CharacterBody2D" unique_id=1946167038]
+[node name="antibody_projectile" type="CharacterBody2D" unique_id=1946167038]
 z_index = 1
 collision_mask = 2
 slide_on_ceiling = false
@@ -72,7 +72,7 @@ floor_block_on_wall = false
 floor_max_angle = 0.0
 floor_snap_length = 0.0
 platform_on_leave = 2
-script = ExtResource("1_xgisy")
+script = ExtResource("1_lk3r2")
 shield_damage = 0.0
 
 [node name="Animator" type="AnimatedSprite2D" parent="." unique_id=298793088]
@@ -91,9 +91,9 @@ collision_mask = 3
 shape = SubResource("CircleShape2D_fdm2o")
 
 [node name="StateMachine" type="Node" parent="." unique_id=974584557]
-script = ExtResource("3_gk30w")
+script = ExtResource("3_pmgt6")
 
 [node name="Behaviours" type="Node" parent="." unique_id=1893733216]
 
 [node name="FlyingMovement" type="Node" parent="Behaviours" unique_id=277933401]
-script = ExtResource("4_x70hl")
+script = ExtResource("4_bpi3x")

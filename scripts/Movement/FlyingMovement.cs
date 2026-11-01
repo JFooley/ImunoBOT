@@ -1,9 +1,7 @@
 using Godot;
 
-public partial class FlyingMovement : Node {
+public partial class FlyingMovement : Movement {
     [Export] public bool gravity_enabled = false;
-
-    private CharacterBody2D body;
 
     public override void _Ready() {
         body = GetParent().GetParent<CharacterBody2D>();
@@ -24,5 +22,8 @@ public partial class FlyingMovement : Node {
     }
     public void Stop() {
         body.Velocity = Vector2.Zero;
+    }
+    public void FrictionStop(float factor = 0.1f, double delta = 1) {
+        body.Velocity = body.Velocity * Mathf.Pow(factor, (float) delta);
     }
 }

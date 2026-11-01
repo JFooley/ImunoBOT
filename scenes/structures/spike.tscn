@@ -2,6 +2,14 @@
 
 [ext_resource type="Script" uid="uid://dr2kybo8f5grc" path="res://scripts/Structures/Spike.cs" id="1_sn4qb"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fdm2o"]
+size = Vector2(24, 12)
+
 [node name="Spike" type="Area2D" unique_id=684563037]
 collision_layer = 4
 script = ExtResource("1_sn4qb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=975675553]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_fdm2o")
+debug_color = Color(1, 0, 0, 0.2)

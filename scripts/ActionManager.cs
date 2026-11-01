@@ -26,19 +26,42 @@ public partial class ActionManager : Node {
         alt_current = FindFirstValidIndex(ActionSlot.Alt);
 
         if (main_current >= 0) EmitSignal(SignalName.MainActionChanged, main_action);
-
         if (alt_current >= 0) EmitSignal(SignalName.AltActionChanged, alt_action);
     }
 
     public bool EquipAction(Action action, ActionSlot slot) {
-        if (action == null || !avaliable.Contains(action) || !CanEquip(action, slot))
-            return false;
-
-        if (GetEquippedAction(slot == ActionSlot.Main ? ActionSlot.Alt : ActionSlot.Main) == action)
+        if (action == null || !avaliable.Contains(action) || !CanEquipInSlot(action, slot))
             return false;
 
         int index = avaliable.IndexOf(action);
+        ActionSlot otherSlot = slot == ActionSlot.Main ? ActionSlot.Alt : ActionSlot.Main;
+        Action otherAction = GetEquippedAction(otherSlot);
 
+        if (otherAction == action) {
+            Action currentAction = GetEquippedAction(slot);
+            if (currentAction == null || !CanEquipInSlot(currentAction, otherSlot))
+                return false;
+
+            int currentIndex = avaliable.IndexOf(currentAction);
+            if (slot == ActionSlot.Main) {
+                main_current = index;
+                alt_current = currentIndex;
+            } else {
+                alt_current = index;
+                main_current = currentIndex;
+            }
+            EmitSignal(SignalName.MainActionChanged, main_action);
+            EmitSignal(SignalName.AltActionChanged, alt_action);
+            return true;
+        }
+
+        if (!CanEquip(action, slot))
+            return false;
+
+        SetEquippedIndex(slot, index);
+        return true;
+    }
+    private void SetEquippedIndex(ActionSlot slot, int index) {
         if (slot == ActionSlot.Main) {
             main_current = index;
             EmitSignal(SignalName.MainActionChanged, main_action);
@@ -46,11 +69,11 @@ public partial class ActionManager : Node {
             alt_current = index;
             EmitSignal(SignalName.AltActionChanged, alt_action);
         }
-
-        return true;
     }
-    private bool CanEquip(Action action, ActionSlot slot) =>
+    private bool CanEquipInSlot(Action action, ActionSlot slot) =>
         slot == ActionSlot.Main ? action.main : action.alt;
+    private bool CanEquip(Action action, ActionSlot slot) =>
+        CanEquipInSlot(action, slot) && GetEquippedAction(slot == ActionSlot.Main ? ActionSlot.Alt : ActionSlot.Main) != action;
     private Action GetEquippedAction(ActionSlot slot) {
         int index = slot == ActionSlot.Main ? main_current : alt_current;
         return index >= 0 && index < avaliable.Count ? avaliable[index] : null;

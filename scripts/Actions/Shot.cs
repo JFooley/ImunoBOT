@@ -12,12 +12,13 @@ public partial class Shot : Action {
 
         for (int i = 0; i < projectile_count; i++) {
             var instance = projectile.Instantiate<Projectile>();
-            GetTree().Root.GetNode("Main/Entity").AddChild(instance);
 
+            instance.SetOwner(owner);
             instance.GlobalPosition = position + aim.Normalized() * (fixed_offset + increasing_offset * i);
             instance.GlobalRotation = aim.Angle();
             instance.SetAim(aim.Normalized());
-            instance.SetOwner(owner);
+
+            GetTree().Root.GetNode("Main/Entity").AddChild(instance); // Isso chama o Ready, por isso deixar por ultimo
         }
     }
 

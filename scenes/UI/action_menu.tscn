@@ -51,7 +51,7 @@ offset_bottom = -65.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 16
-text = "Powers"
+text = "Habilidades"
 label_settings = ExtResource("2_hk778")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -123,9 +123,9 @@ anchors_preset = -1
 anchor_top = 0.33600003
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 3.0
+offset_left = 5.0
 offset_top = 2.9519958
-offset_right = -3.0
+offset_right = -5.0
 offset_bottom = -3.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -136,8 +136,9 @@ theme_override_font_sizes/bold_font_size = 8
 theme_override_font_sizes/bold_italics_font_size = 8
 theme_override_font_sizes/italics_font_size = 8
 theme_override_font_sizes/mono_font_size = 8
-text = "Descrição da action atualmente selecionada"
+text = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa."
 scroll_active = false
+horizontal_alignment = 3
 justification_flags = 107
 
 [node name="Background" type="ColorRect" parent="InfoContainer" unique_id=1639697764]
@@ -146,6 +147,7 @@ offset_left = 133.0
 offset_top = 3.0
 offset_right = 173.0
 offset_bottom = 43.0
+color = Color(0.9098039, 0.9098039, 0.85882354, 1)
 
 [node name="ActionsContainer" type="ColorRect" parent="." unique_id=1882786421]
 layout_mode = 0

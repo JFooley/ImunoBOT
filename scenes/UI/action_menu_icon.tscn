@@ -14,7 +14,7 @@ animations = []
 [sub_resource type="LabelSettings" id="LabelSettings_fdm2o"]
 font = ExtResource("3_n74pj")
 font_size = 8
-font_color = Color(0.9098039, 0.9098039, 0.85882354, 1)
+font_color = Color(1.8247963, 1.8247963, 1.8247963, 1)
 outline_color = Color(0.011764706, 0.011764706, 0.011764706, 1)
 shadow_color = Color(0, 0, 0, 1)
 
@@ -30,7 +30,7 @@ icon = NodePath("Icon")
 status = NodePath("Label")
 
 [node name="Background" type="TextureRect" parent="." unique_id=38206273]
-modulate = Color(1, 1, 1, 0.25)
+modulate = Color(1, 1, 1, 0.5)
 layout_mode = 0
 offset_right = 30.0
 offset_bottom = 30.0
@@ -50,7 +50,7 @@ offset_left = 2.0
 offset_top = 2.0
 offset_right = 28.0
 offset_bottom = 28.0
-text = "A"
+text = "*"
 label_settings = SubResource("LabelSettings_fdm2o")
 horizontal_alignment = 2
 vertical_alignment = 2

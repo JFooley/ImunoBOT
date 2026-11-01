@@ -9,8 +9,8 @@ public partial class Door : Area2D {
 	}
 
 	private void OnBodyEntered(Node2D body) {
-		if (body is ImunoBot && RoomManager.room_change_cooldown <= 0) {
-			CallDeferred(nameof(ChangeRoom), body.GlobalPosition.Y - this.GlobalPosition.Y);
+		if (body is Character character && character.type == Entity.CharacterType.Player && RoomManager.room_change_cooldown <= 0) {
+			CallDeferred(nameof(ChangeRoom), character.GlobalPosition.Y - this.GlobalPosition.Y);
 		}
 	}
 

@@ -17,6 +17,7 @@ public partial class ActionMenu : Control {
     private int action_count = 0;
 
     public override void _Ready() {
+        ProcessMode = ProcessModeEnum.Always;
         Visible = false;
         PopulateInventory();
 
@@ -92,22 +93,21 @@ public partial class ActionMenu : Control {
             UpdateActionInfo();
         }
 
-        if (Input.IsActionJustPressed("UI_Select")) {
-            EquipAction();
+        if (Input.IsActionJustPressed("ActionA")) {
+            EquipAction(1);
+            UpdateSelection();
+        } 
+        if (Input.IsActionJustPressed("ActionB")) {
+            EquipAction(2);
             UpdateSelection();
         }
-
-        if (Input.IsActionJustPressed("UI_Back")) {
-            Visible = false;
-            GetTree().Paused = Visible;
-        }
     }
-    private void EquipAction() {
+    private void EquipAction(int slot = 0) {
         var icon = grid.GetChild<ActionMenuIcon>(selected_action_index);
         
-        if (icon.action.main) {
+        if (icon.action.main && slot == 1) {
             player.action_manager.EquipAction(icon.action, ActionManager.ActionSlot.Main);
-        } else if (icon.action.alt) {
+        } else if (icon.action.alt && slot == 2) {
             player.action_manager.EquipAction(icon.action, ActionManager.ActionSlot.Alt);
         }
     }

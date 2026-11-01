@@ -11,8 +11,8 @@ public partial class ActionMenuIcon : Control {
 		icon.SpriteFrames = action.icon;
 	}
 	public void SetStatus(Action main, Action alt) {
-		if (action == main) status.Text = "A";
-		else if (action == alt) status.Text = "B";
+		if (action == main) status.Text = "X";
+		else if (action == alt) status.Text = "Y";
 		else status.Text = "";
 	}
 	public void SetSelection(bool selected) {

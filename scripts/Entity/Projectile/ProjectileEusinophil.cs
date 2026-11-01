@@ -3,20 +3,23 @@ using Godot;
 
 public partial class ProjectileEusinophil : Projectile {
     [Export] public float damage = 1f;
-    [Export] public float shield_damage = 0f;
     [Export] public float speed = 500f;
+
+    public new FlyingMovement movement;
 
     public override void _Ready() {
         initial_state = "Spawn";
 
+        type = CharacterType.Projectile;
+
         state = GetNode<StateMachine>("StateMachine");
-		animator = GetNode<AnimatedSprite2D>("Animator");
+		sprite = GetNode<AnimatedSprite2D>("Animator");
         movement = GetNode<FlyingMovement>("Behaviours/FlyingMovement");
         hitbox = GetNode<Area2D>("Hitbox");
 
-        animator.Connect(AnimatedSprite2D.SignalName.AnimationFinished, Callable.From(state.OnAnimationFinished));
+        sprite.Connect(AnimatedSprite2D.SignalName.AnimationFinished, Callable.From(state.OnAnimationFinished));
         hitbox.Connect(Area2D.SignalName.AreaEntered, Callable.From<Area2D>(state.OnLogicCollision));
-        hitbox.Connect(Area2D.SignalName.BodyEntered, Callable.From<Node2D>(state.OnBodyCollision));
+        hitbox.Connect(Area2D.SignalName.BodyEntered, Callable.From<Node2D>(state.OnPhysicsCollision));
 
         var states = new Dictionary<string, State>() {
             {"Spawn", new Spawn(this)},
@@ -32,29 +35,25 @@ public partial class ProjectileEusinophil : Projectile {
             projectile = instance;
         }
     }
-
     // States
     private class Spawn : EusinophilPJState {
         public Spawn(ProjectileEusinophil instance) : base(instance) {}
 
         public override void Enter() {
-            projectile.animator.Play("Spawn");
+            projectile.sprite.Play("Spawn");
         }
         public override void OnAnimationFinished() {
             projectile.state.ChangeState("Fly");
         }
         public override void OnLogicCollision(Area2D area) {
-            if (area.GetParent() is Projectile other_projectile) {
-                if (other_projectile.owner != projectile.owner) {
-                    projectile.state.ChangeState("Hit"); 
-                }
-            } else if (area.GetParent() is Character character) {
-                if (character != projectile.owner) {
-                    projectile.state.ChangeState("Hit"); 
+            if (FindCharacter(area) is Character target) {
+                if (target.team != projectile.owner.team && !target.health.invincible) {
+                    projectile.state.ChangeState("Hit");
+                    if (target.type is CharacterType.Parasite) target.health.Damage(projectile.damage);
                 }
             }
         }
-        public override void OnTileCollision(Node2D body) {
+        public override void OnPhysicsCollision(Node2D body) {
             if (body is not Character) {
                 projectile.state.ChangeState("Hit");
             }
@@ -64,24 +63,21 @@ public partial class ProjectileEusinophil : Projectile {
         public Fly(ProjectileEusinophil instance) : base(instance) {}
 
         public override void Enter() {
-            projectile.animator.Play("Fly");
+            projectile.sprite.Play("Fly");
             projectile.movement.SetVelocity(projectile.aim, projectile.speed);
         }
         public override void Exit() {
             projectile.movement.Stop();
         }
         public override void OnLogicCollision(Area2D area) {
-            if (area.GetParent() is Projectile other_projectile) {
-                if (other_projectile.owner != projectile.owner) {
-                    projectile.state.ChangeState("Hit"); 
-                }
-            } else if (area.GetParent() is Character character) {
-                if (character != projectile.owner) {
-                    projectile.state.ChangeState("Hit"); 
+            if (FindCharacter(area) is Character target) {
+                if (target.team != projectile.owner.team && !target.health.invincible) {
+                    projectile.state.ChangeState("Hit");
+                    if (target.type is CharacterType.Parasite) target.health.Damage(projectile.damage);
                 }
             }
         }
-        public override void OnTileCollision(Node2D body) {
+        public override void OnPhysicsCollision(Node2D body) {
             if (body is not Character) {
                 projectile.state.ChangeState("Hit");
             }
@@ -91,7 +87,7 @@ public partial class ProjectileEusinophil : Projectile {
         public Hit(ProjectileEusinophil instance) : base(instance) {}
 
         public override void Enter() {
-            projectile.animator.Play("Hit");
+            projectile.sprite.Play("Hit");
             projectile.movement.Stop();
             projectile.movement.gravity_enabled = true;
         }

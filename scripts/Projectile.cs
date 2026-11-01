@@ -1,9 +1,11 @@
 using Godot;
 
-public partial class Projectile : Character {
+public partial class Projectile : Entity {
     public Area2D hitbox;
-    public FlyingMovement movement;
+    public Area2D hurtbox;
+    public Movement movement;
     public Character owner;
+    public Vector2 aim = new Vector2(1, 0);
     private float max_distance = 1000;
 
     public override void _Process(double delta) {

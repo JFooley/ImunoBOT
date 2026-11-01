@@ -19,11 +19,13 @@ animations = [{
 "speed": 1.0
 }]
 
-[node name="Natural-Killer" type="Node" unique_id=1256295475]
+[node name="Natural-Killer" type="Node2D" unique_id=1657384988]
 script = ExtResource("1_b05bw")
 projectile = ExtResource("2_co0ub")
 name = "Natural-Killer"
-info = "Recharge: 1s (3)"
+info = "Destroi células infectadas
+Recarga: 1s (3s)"
+description = "Leucócitos responsáveis pelo trabalho de vigilância celular. Atuam na defesa contra infecções virais e tumores, destruindo células infectadas ou anormais através da liberação de substâncias citotóxicas."
 icon = SubResource("SpriteFrames_tpqbp")
 resource_cost = 1.0
 max_resource = 3.0

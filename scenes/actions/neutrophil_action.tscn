@@ -19,14 +19,13 @@ animations = [{
 "speed": 1.0
 }]
 
-[node name="Neutrophil" type="Node" unique_id=530035374]
+[node name="Neutrophil" type="Node2D" unique_id=111417239]
 script = ExtResource("1_4klqt")
 projectile = ExtResource("2_grxwm")
 name = "Neutrófilo"
-info = "Damage: 1
-Recharge: 0.15s (0.15)"
-description = "Linha de defesa inicial "
+info = "Dano: 1
+Recarga: 0.15s (0.15s)"
+description = "Leucócitos de defesa rápida do sistema imunológico. Atuam na resposta imunológica contra infecções, atacando os invasores através da fagocitose e com toxinas dos seus granulos."
 icon = SubResource("SpriteFrames_7uroa")
 resource_cost = 0.15
 max_resource = 0.15
-alt = false

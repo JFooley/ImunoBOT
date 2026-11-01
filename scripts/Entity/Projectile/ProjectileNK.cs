@@ -7,17 +7,19 @@ public partial class ProjectileNK : Projectile {
     [Export] public float speed = 100f;
     [Export] public float acceleration = 1000f;
 
+    public new FlyingMovement movement;
+
     public override void _Ready() {
         initial_state = "Spawn";
 
         state = GetNode<StateMachine>("StateMachine");
-		animator = GetNode<AnimatedSprite2D>("Animator");
+		sprite = GetNode<AnimatedSprite2D>("Animator");
         movement = GetNode<FlyingMovement>("Behaviours/FlyingMovement");
         hitbox = GetNode<Area2D>("Hitbox");
 
-        animator.Connect(AnimatedSprite2D.SignalName.AnimationFinished, Callable.From(state.OnAnimationFinished));
+        sprite.Connect(AnimatedSprite2D.SignalName.AnimationFinished, Callable.From(state.OnAnimationFinished));
         hitbox.Connect(Area2D.SignalName.AreaEntered, Callable.From<Area2D>(state.OnLogicCollision));
-        hitbox.Connect(Area2D.SignalName.BodyEntered, Callable.From<Node2D>(state.OnBodyCollision));
+        hitbox.Connect(Area2D.SignalName.BodyEntered, Callable.From<Node2D>(state.OnPhysicsCollision));
 
         var states = new Dictionary<string, State>() {
             {"Spawn", new Spawn(this)},
@@ -61,12 +63,12 @@ public partial class ProjectileNK : Projectile {
         public Spawn(ProjectileNK instance) : base(instance) {}
 
         public override void Enter() {
-            projectile.animator.Play("Spawn");
+            projectile.sprite.Play("Spawn");
         }
         public override void OnAnimationFinished() {
             projectile.state.ChangeState("Fly");
         }
-        public override void OnTileCollision(Node2D body) {
+        public override void OnPhysicsCollision(Node2D body) {
             if (body is TileMapLayer tilemap) {
                 projectile.state.ChangeState("Hit");
                 projectile.RemoveHitTile(tilemap);
@@ -77,7 +79,7 @@ public partial class ProjectileNK : Projectile {
         public Fly(ProjectileNK instance) : base(instance) {}
 
         public override void Enter() {
-            projectile.animator.Play("Fly");
+            projectile.sprite.Play("Fly");
             projectile.movement.SetVelocity(projectile.aim, projectile.speed);
         }
         public override void Update(double delta) {
@@ -86,7 +88,7 @@ public partial class ProjectileNK : Projectile {
         public override void Exit() {
             projectile.movement.Stop();
         }
-        public override void OnTileCollision(Node2D body) {
+        public override void OnPhysicsCollision(Node2D body) {
             if (body is TileMapLayer tilemap) {
                 projectile.state.ChangeState("Hit");
                 projectile.RemoveHitTile(tilemap);
@@ -97,7 +99,7 @@ public partial class ProjectileNK : Projectile {
         public Hit(ProjectileNK instance) : base(instance) {}
 
         public override void Enter() {
-            projectile.animator.Play("Hit");
+            projectile.sprite.Play("Hit");
             projectile.movement.Stop();
         }
         public override void OnAnimationFinished() {

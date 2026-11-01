@@ -34,14 +34,14 @@ public partial class Flagellar : Action {
             }
         } else {
             this.RechargeResource(delta);
-            animator.Scale = player.animator.Scale;
+            animator.Scale = player.sprite.Scale;
 
             if (animator.Animation == "Cooldown" && this.current_resource >= this.max_resource) {
                 animator.Play("Idle");
             }
         } 
 
-        animator.Position = animator.Position.Lerp(player.Position + (position_offset * player.animator.Scale), 0.4f);
+        this.GlobalPosition = this.GlobalPosition.Lerp(player.GlobalPosition + (position_offset * player.sprite.Scale), 0.4f);
     }
 
     public void OnAnimationFinished() {
@@ -70,7 +70,7 @@ public partial class Flagellar : Action {
             fly_time = max_fly_time;
 
             animator.Play("Running");
-            animator.Rotation = direction.Angle() + (Mathf.Pi/4 * animator.Scale.X) + (player.animator.Scale.X < 0 ? Mathf.Pi : 0);
+            animator.Rotation = direction.Angle() + (Mathf.Pi/4 * animator.Scale.X) + (player.sprite.Scale.X < 0 ? Mathf.Pi : 0);
             particles.Emitting = true;
 
             player.UpdateFacing();

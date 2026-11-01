@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://7dcjhvrtxbe" path="res://assets/map/Tilemap.png" id="1_qv07q"]
 [ext_resource type="Texture2D" uid="uid://b237xa3evxebs" path="res://assets/entity/hazards/hazards.png" id="2_2hj43"]
+[ext_resource type="PackedScene" uid="uid://crtm6g80lcx87" path="res://scenes/structures/spike.tscn" id="3_ix43v"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iywne"]
 texture = ExtResource("1_qv07q")
@@ -80,8 +81,12 @@ texture_region_size = Vector2i(30, 30)
 5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12, 6, 12, 6, 12, 12, -12, 12)
 0:0/0 = 0
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_rmtps"]
+scenes/1/scene = ExtResource("3_ix43v")
+
 [resource]
 tile_size = Vector2i(24, 24)
 physics_layer_0/collision_layer = 2
 sources/0 = SubResource("TileSetAtlasSource_iywne")
 sources/1 = SubResource("TileSetAtlasSource_ix43v")
+sources/2 = SubResource("TileSetScenesCollectionSource_rmtps")

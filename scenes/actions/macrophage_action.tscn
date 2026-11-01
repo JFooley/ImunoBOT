@@ -8,24 +8,24 @@
 atlas = ExtResource("2_j7joo")
 region = Rect2(0, 30, 30, 30)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_tpqbp"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_uywi7"]
 animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_uywi7")
 }],
 "loop": 1,
-"name": &"Icon",
+"name": &"default",
 "speed": 5.0
 }]
 
-[node name="Macrophage" type="Node" unique_id=1256295475]
+[node name="Macrophage" type="Node2D" unique_id=1998334921]
 script = ExtResource("1_b1gtn")
 projectile = ExtResource("2_uywi7")
 name = "Macrofago"
-info = "Damage: 5
-Recharge: 1s (1)"
-icon = SubResource("SpriteFrames_tpqbp")
+info = "Dano: 5
+Recarga: 1s (1s)"
+description = "Leucócitos de defesa lenta do sistema imunológico. Atuam na resposta imunológica através da fagocitose e digestão dos invasores. Também são capazes de eliminar células mortas e corpos estranhos."
+icon = SubResource("SpriteFrames_uywi7")
 resource_cost = 1.0
 max_resource = 1.0
-alt = false

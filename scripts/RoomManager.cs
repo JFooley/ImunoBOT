@@ -24,7 +24,6 @@ public partial class RoomManager : Node {
 		}
     }
 
-
 	public static void LoadNextRoom(string next_room, Vector2 spawn_position) {
 		room_change_cooldown = 0.2;
 		

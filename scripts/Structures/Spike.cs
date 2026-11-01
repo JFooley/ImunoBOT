@@ -2,24 +2,22 @@ using Godot;
 
 public partial class Spike : Area2D {
 	[Export] public float damage = 1;
+	[Export] public float pushback = 200f;
 	private bool active = false;
 
 	public override void _Ready() {
-		this.Connect(SignalName.BodyEntered, Callable.From<Node2D>(_ => active = true));
-		this.Connect(SignalName.BodyExited, Callable.From<Node2D>(_ => active = false));
+		Connect(SignalName.AreaEntered, Callable.From<Area2D>(_ => active = true));
+		Connect(SignalName.AreaExited, Callable.From<Area2D>(_ => active = false));
 	}
     public override void _Process(double delta) {
 		if (active) {
-		    foreach (Node2D body in this.GetOverlappingBodies()) {
-				DoDamage(body);
+		    foreach (Node2D obj in GetOverlappingBodies()) {
+				if (obj is Character target && target.team is Entity.CharacterTeam.Ally) {
+					target.health.Damage(damage);
+					target.Velocity = new Vector2(target.Velocity.X, -pushback);
+				}
 			}	
 		}
     }
 
-
-	public void DoDamage(Node2D body) {
-		if (body is Character target) {
-			target.health.Damage(damage);
-		}
-	} 
 }

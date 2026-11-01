@@ -17,6 +17,8 @@ public partial class ActionIcons : Control {
 
         UpdateMainAction(player.action_manager.main_action);
         UpdateAltAction(player.action_manager.alt_action);
+
+        Visible = true;
     }
     public override void _Process(double delta) {
         UpdateResource(player.action_manager, player.action_manager.main_action, main_bar);

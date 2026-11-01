@@ -7,26 +7,31 @@ public partial class ImunoBot : Character {
     public GroundedMovement movement;
     public ActionManager action_manager;
 
-    private static CapsuleShape2D shape_shell = new CapsuleShape2D() {Height=28f, Radius=11f};
-    private static CapsuleShape2D shape_deployed = new CapsuleShape2D() {Height=32f, Radius=11f};
-
     public override void _Ready() {
         player_controll = true;
+
+        team = CharacterTeam.Ally;
+        type = CharacterType.Player;
+        
         initial_state = "Shell";
+        
+		animator = GetNode<AnimationPlayer>("AnimationPlayer");
+        sprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+
+        logic_collider = GetNode<Area2D>("AnimatedSprite2D/LogicCollider");
 
         state = GetNode<StateMachine>("StateMachine");
-		animator = GetNode<AnimatedSprite2D>("Animator");
-        collider = GetNode<CollisionShape2D>("Collider");
-        hurtbox = GetNode<Area2D>("Hurtbox");
+
         movement = GetNode<GroundedMovement>("Behaviours/GroundedMovement");
         health = GetNode<Health>("Behaviours/Health");
         action_manager = GetNode<ActionManager>("Actions");
 
         health.Connect(Health.SignalName.Damaged, Callable.From(state.OnDamage));
         movement.Connect(GroundedMovement.SignalName.OnGround, Callable.From(state.OnGround));
-        animator.Connect(AnimatedSprite2D.SignalName.AnimationFinished, Callable.From(state.OnAnimationFinished));
-        hurtbox.Connect(Area2D.SignalName.AreaEntered, Callable.From<Area2D>(state.OnLogicCollision));
-        hurtbox.Connect(Area2D.SignalName.BodyEntered, Callable.From<Node2D>(state.OnBodyCollision));
+        animator.Connect(AnimationPlayer.SignalName.AnimationFinished, Callable.From<StringName>((_) => state.OnAnimationFinished()));
+        
+        logic_collider.Connect(Area2D.SignalName.AreaEntered, Callable.From<Area2D>(state.OnLogicCollision));
+        logic_collider.Connect(Area2D.SignalName.BodyEntered, Callable.From<Node2D>(state.OnPhysicsCollision));
 
         var states = new Dictionary<string, State>() {
             {"Shell", new Shell(this)},
@@ -78,16 +83,16 @@ public partial class ImunoBot : Character {
         }
 
         if (this.aim.Length() == 0) {
-            this.aim.X = this.animator.Scale.X;
+            this.aim.X = this.sprite.Scale.X;
         }
     }
     public void UpdateFacing() {
-        if (this.aim.X != 0 && this.aim.X != this.animator.Scale.X) {
-            this.animator.Scale = new Vector2(Mathf.Sign(this.aim.X), 1);
+        if (this.aim.X != 0 && this.aim.X != this.sprite.Scale.X) {
+            this.sprite.Scale = new Vector2(Mathf.Sign(this.aim.X), 1);
         }
     }
     public void InvertFacing() {
-        this.animator.Scale = new Vector2(-this.animator.Scale.X, 1);
+        this.sprite.Scale = new Vector2(-this.sprite.Scale.X, 1);
     }
     public void Move(double delta = 1, bool stop = true) {
         if (Input.IsActionPressed("Left") && !Input.IsActionPressed("Right")) {
@@ -144,7 +149,7 @@ public partial class ImunoBot : Character {
     }
 
     public class ImunoBotState : State {
-        public ImunoBot character;
+        public static ImunoBot character;
         public ImunoBotState(ImunoBot instance) {
             character = instance;
         }
@@ -158,9 +163,6 @@ public partial class ImunoBot : Character {
 
         public override void Enter() {
             character.animator.Play("Shell");
-
-            character.collider.Shape = ImunoBot.shape_shell;
-            character.collider.Position = new Vector2(0, 0);
 
             character.health.invincible = true;
             character.movement.gravity = false;
@@ -209,11 +211,10 @@ public partial class ImunoBot : Character {
         public override void Enter() {
             character.animator.Play("Idle");
             character.movement.Stop();
-            character.collider.Shape = shape_deployed;
-            character.collider.Position = new Vector2(0, 3);
         }
         public override void Update(double delta) {
             character.UpdateAim();
+            character.Brake(delta);
 
             if (Input.IsActionPressed("Left") || Input.IsActionPressed("Right")) {
                 character.state.ChangeState("Walk");
@@ -246,8 +247,6 @@ public partial class ImunoBot : Character {
 
         public override void Enter() {
             character.animator.Play("Aim");
-            character.collider.Shape = ImunoBot.shape_shell;;
-            character.collider.Position = new Vector2(0, 0);
         }
         public override void Update(double delta) {
             character.UpdateAim(absolute: true);
@@ -270,8 +269,6 @@ public partial class ImunoBot : Character {
         public override void Enter() {
             character.animator.Play("Jump");
             character.movement.Jump();
-
-            character.collider.Position = new Vector2(0, 0);
         }
         public override void Update(double delta) {
             character.UpdateAim();
@@ -309,8 +306,6 @@ public partial class ImunoBot : Character {
         public override void Enter() {
             character.animator.Play("Jump");
             character.movement.ForwardJump(character.facing);
-
-            character.collider.Position = new Vector2(0, 0);
         }
         public override void Update(double delta) {
             character.UpdateAim();
@@ -344,8 +339,6 @@ public partial class ImunoBot : Character {
 
             character.InvertFacing();
             character.movement.gravity_scaling = 0.3f;
-
-            character.collider.Position = new Vector2(0, 0);
         }
         public override void Update(double delta) {
             character.UpdateAim();
@@ -382,9 +375,6 @@ public partial class ImunoBot : Character {
 
         public override void Enter() {
             character.animator.Play("Fall");
-
-            character.collider.Shape = shape_deployed;
-            character.collider.Position = new Vector2(0, 3);
         }
         public override void Update(double delta) {
             character.UpdateAim();
@@ -459,9 +449,6 @@ public partial class ImunoBot : Character {
 
         public override void Enter() {
             character.animator.Play("Dash");
-            
-            character.collider.Shape = ImunoBot.shape_shell;
-            character.collider.Position = new Vector2(0, 3);
 
             character.movement.gravity = false;
             character.movement.Stop(true);
@@ -488,9 +475,7 @@ public partial class ImunoBot : Character {
 
         public override void Enter() {
             character.animator.Play("Hit");
-
             character.health.invincible = true;
-            character.Velocity = new Vector2(-200 * character.animator.Scale.X, -200);
         }
         public override void Update(double delta) {
             character.Brake(delta);

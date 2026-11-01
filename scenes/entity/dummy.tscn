@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://be512ykffdb7l"]
+
+[ext_resource type="Script" uid="uid://dujo2o0rhs31w" path="res://scripts/Entity/Dummy.cs" id="1_xcylj"]
+[ext_resource type="Texture2D" uid="uid://mw1168h6qd5t" path="res://assets/entity/dummy/dummy.png" id="2_xcylj"]
+[ext_resource type="Script" uid="uid://didas1ja1blfr" path="res://scripts/StateMachine.cs" id="3_aavk1"]
+[ext_resource type="Script" uid="uid://h53fluuxmotx" path="res://scripts/Movement/FlyingMovement.cs" id="4_xcylj"]
+[ext_resource type="Script" uid="uid://6rlngufam5xt" path="res://scripts/Behaviours/Health.cs" id="5_kjo3d"]
+
+[sub_resource type="Animation" id="Animation_xcylj"]
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Hit"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_7qg3h"]
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3hwxb"]
+_data = {
+&"Hit": SubResource("Animation_xcylj"),
+&"Idle": SubResource("Animation_7qg3h")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hwxb"]
+atlas = ExtResource("2_xcylj")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ub6al"]
+atlas = ExtResource("2_xcylj")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bweoj"]
+atlas = ExtResource("2_xcylj")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qg3h"]
+atlas = ExtResource("2_xcylj")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcylj"]
+atlas = ExtResource("2_xcylj")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ix43v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hwxb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ub6al")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hwxb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ub6al")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hwxb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ub6al")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bweoj")
+}],
+"loop": 0,
+"name": &"Hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7qg3h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xcylj")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rmtps"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0556h"]
+radius = 15.0
+
+[node name="Dummy" type="CharacterBody2D" unique_id=322451645]
+process_mode = 1
+visibility_layer = 4
+z_index = 1
+collision_mask = 2
+floor_constant_speed = true
+floor_snap_length = 3.0
+safe_margin = 0.05
+script = ExtResource("1_xcylj")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=676993531]
+libraries/ = SubResource("AnimationLibrary_3hwxb")
+autoplay = &"Idle"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=157847909]
+texture_filter = 1
+texture_repeat = 1
+sprite_frames = SubResource("SpriteFrames_ix43v")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="LogicCollider" type="Area2D" parent="AnimatedSprite2D" unique_id=1701680091]
+collision_mask = 13
+
+[node name="LogicCollider" type="CollisionShape2D" parent="AnimatedSprite2D/LogicCollider" unique_id=1578283713]
+shape = SubResource("CircleShape2D_rmtps")
+debug_color = Color(0, 1, 0, 0.39215687)
+
+[node name="PhysicsCollider" type="CollisionShape2D" parent="." unique_id=935264972]
+shape = SubResource("CircleShape2D_0556h")
+debug_color = Color(0, 0, 1, 0.39215687)
+
+[node name="StateMachine" type="Node" parent="." unique_id=1095153570]
+script = ExtResource("3_aavk1")
+
+[node name="Behaviours" type="Node" parent="." unique_id=1355044022]
+
+[node name="FlyingMovement" type="Node" parent="Behaviours" unique_id=243052297]
+script = ExtResource("4_xcylj")
+
+[node name="Health" type="Node" parent="Behaviours" unique_id=1835883548]
+script = ExtResource("5_kjo3d")
+max_life_points = 5
+life_points = 5

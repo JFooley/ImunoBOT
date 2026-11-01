@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://diy2pkvid4ems"]
 
 [ext_resource type="PackedScene" uid="uid://cruyr2ienr55q" path="res://scenes/entity/imunobot.tscn" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://be512ykffdb7l" path="res://scenes/entity/dummy.tscn" id="2_gee14"]
 [ext_resource type="PackedScene" uid="uid://cd10uhvya3apf" path="res://scenes/map/BaseRoom.tscn" id="2_iywne"]
 [ext_resource type="Script" uid="uid://d3aqfqlbj7bc0" path="res://scripts/RoomManager.cs" id="2_p57ef"]
 [ext_resource type="PackedScene" uid="uid://dqe0tggrgfo0l" path="res://scenes/UI/lifebar.tscn" id="5_iywne"]
@@ -9,8 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://damcswedw8a43" path="res://scenes/UI/action_menu.tscn" id="7_u5sy4"]
 
 [node name="Main" type="Node2D" unique_id=995213702]
-metadata/_edit_vertical_guides_ = [960.0]
-metadata/_edit_horizontal_guides_ = [540.0]
 
 [node name="Entity" type="Node" parent="." unique_id=695101850]
 process_mode = 1
@@ -18,6 +17,9 @@ process_mode = 1
 [node name="ImunoBot" parent="Entity" unique_id=322451645 instance=ExtResource("1_yqjtg")]
 position = Vector2(202, -11)
 floor_snap_length = 5.0
+
+[node name="Dummy" parent="Entity" unique_id=885908589 instance=ExtResource("2_gee14")]
+position = Vector2(24, 26)
 
 [node name="Map" type="Node" parent="." unique_id=1765739398 node_paths=PackedStringArray("player_reference", "camera_reference", "starting_room")]
 process_mode = 1
@@ -45,6 +47,7 @@ transform = Transform2D(4, 0, 0, 4, 0, 0)
 
 [node name="ActionMenu" parent="UI" unique_id=2077642486 node_paths=PackedStringArray("player") instance=ExtResource("7_u5sy4")]
 process_mode = 3
+visible = false
 offset_left = 240.0
 offset_top = 135.0
 offset_right = 240.0
@@ -53,6 +56,7 @@ player = NodePath("../../Entity/ImunoBot")
 
 [node name="Lifebar" parent="UI" unique_id=1068504159 node_paths=PackedStringArray("player") instance=ExtResource("5_iywne")]
 process_mode = 3
+visible = false
 texture_filter = 1
 anchors_preset = 0
 anchor_right = 0.0
@@ -64,6 +68,7 @@ player = NodePath("../../Entity/ImunoBot")
 
 [node name="ActionManager" parent="UI" unique_id=1429812134 node_paths=PackedStringArray("player") instance=ExtResource("7_0tnpc")]
 process_mode = 3
+visible = false
 texture_filter = 1
 anchors_preset = 1
 anchor_left = 1.0

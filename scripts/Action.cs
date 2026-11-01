@@ -1,6 +1,6 @@
 using Godot;
 
-public partial class Action : Node {
+public partial class Action : Node2D {
     [Export] public string name;
     [Export(PropertyHint.MultilineText)] public string info;
     [Export(PropertyHint.MultilineText)] public string description;
