@@ -40,17 +40,15 @@ public partial class ProjectileMacrophage : Projectile {
 
         public override void Enter() {
             projectile.sprite.Play("Spawn");
-            projectile.owner.Velocity = projectile.push_force / projectile.owner.weight * -projectile.aim.Normalized();
+            projectile.owner.Velocity = projectile.speed / projectile.owner.weight * -projectile.aim.Normalized();
         }
         public override void OnAnimationFinished() {
             projectile.state.ChangeState("Fly");
         }
         public override void OnLogicCollision(Area2D area) {
-            if (FindCharacter(area) is Character target) {
-                if (target.team != projectile.owner.team && !target.health.invincible) {
-                    if (target.type is CharacterType.Fungi or CharacterType.BacteriaPlus or CharacterType.BacteriaMinus or CharacterType.VirusEnv or CharacterType.Virus) target.health.Damage(projectile.damage);
-                    target.Velocity += projectile.push_force / target.weight * (target.GlobalPosition - projectile.GlobalPosition).Normalized();
-                }
+            if (FindCharacter(area) is Character target && target.team != projectile.owner.team && !target.health.invincible) {
+                if (target.type is CharacterType.Fungi or CharacterType.BacteriaPlus or CharacterType.BacteriaMinus or CharacterType.VirusEnv or CharacterType.Virus) target.health.Damage(projectile.damage);
+                target.Velocity += projectile.push_force / target.weight * (target.GlobalPosition - projectile.GlobalPosition).Normalized();
             }
         }
         public override void OnPhysicsCollision(Node2D body) {
@@ -70,11 +68,9 @@ public partial class ProjectileMacrophage : Projectile {
             projectile.movement.Stop();
         }
         public override void OnLogicCollision(Area2D area) {
-            if (FindCharacter(area) is Character target) {
-                if (target.team != projectile.owner.team && !target.health.invincible) {
-                    if (target.type is CharacterType.Fungi or CharacterType.BacteriaPlus or CharacterType.BacteriaMinus or CharacterType.VirusEnv or CharacterType.Virus) target.health.Damage(projectile.damage);
-                    target.Velocity += projectile.push_force / target.weight * (target.GlobalPosition - projectile.GlobalPosition).Normalized();
-                }
+            if (FindCharacter(area) is Character target && target.team != projectile.owner.team && !target.health.invincible) {
+                if (target.type is CharacterType.Fungi or CharacterType.BacteriaPlus or CharacterType.BacteriaMinus or CharacterType.VirusEnv or CharacterType.Virus) target.health.Damage(projectile.damage);
+                target.Velocity += projectile.push_force / target.weight * (target.GlobalPosition - projectile.GlobalPosition).Normalized();
             }
         }
         public override void OnPhysicsCollision(Node2D body) {

@@ -24,10 +24,10 @@ script = ExtResource("1_f0bff")
 projectile = ExtResource("2_f0bff")
 name = "Eosinófilos"
 info = "Dano: 1 (Parasitas)
-Recarga: 0.5s (0.5s)"
+Recarga: 0.3s (0.3s)"
 description = "Leucócitos responsáveis por combater parasitas e participar de reações alérgicas. Utilizam degranulação para atacar os parasitas com as toxinas que ficam armazenadas nos seus grânulos."
 icon = SubResource("SpriteFrames_tpqbp")
-resource_cost = 0.5
-max_resource = 0.5
+resource_cost = 0.3
+max_resource = 0.3
 on_activation = false
 on_hold = true

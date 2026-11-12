@@ -3,7 +3,6 @@ using Godot;
 
 public partial class ProjectileAntibody : Projectile {
     [Export] public float speed = 300f;
-    [Export] public float extra_damage_scale = 3f;
     public Character target;
 
     public new FlyingMovement movement;
@@ -31,6 +30,7 @@ public partial class ProjectileAntibody : Projectile {
 
     public void UpdateAngle(double delta) {
         this.Rotation = Mathf.LerpAngle(this.Rotation, this.aim.Angle(), 1f - Mathf.Exp(-5 * (float) delta));
+        this.SetAimRotation(this, Vector2.FromAngle(this.Rotation));
         this.Velocity = this.Velocity.Length() * Vector2.FromAngle(this.Rotation);
     }
 
@@ -55,8 +55,8 @@ public partial class ProjectileAntibody : Projectile {
             projectile.movement.Stop();
         }
         public override void OnLogicCollision(Area2D area) {
-            if (FindCharacter(area) is Character target) {
-                if (target.team != projectile.owner.team  && !target.health.invincible && target.type is CharacterType.Fungi or CharacterType.BacteriaPlus or CharacterType.BacteriaMinus or CharacterType.VirusEnv or CharacterType.Virus or CharacterType.Parasite) {
+            if (FindCharacter(area) is Character target && target.team != projectile.owner.team  && !target.health.invincible) {
+                if (target.type is CharacterType.Fungi or CharacterType.BacteriaPlus or CharacterType.BacteriaMinus or CharacterType.VirusEnv or CharacterType.Virus or CharacterType.Parasite) {
                     projectile.target = target;
                     projectile.CallDeferred(Node.MethodName.Reparent, target);
                     projectile.state.ChangeState("Hit");
@@ -69,7 +69,7 @@ public partial class ProjectileAntibody : Projectile {
 
         public override void Enter() {
             projectile.movement.Stop();
-            projectile.target.health.damage_scale = projectile.extra_damage_scale;
+            projectile.target.health.damage_scale = Antibody.GetAntigenCount(projectile.target.type);
             projectile.target.health.Connect(Health.SignalName.Damaged, Callable.From(Finish));
         }
         public override void Finish() {

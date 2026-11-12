@@ -2,7 +2,7 @@ using Godot;
 
 public partial class Spike : Area2D {
 	[Export] public float damage = 1;
-	[Export] public float pushback = 200f;
+	[Export] public float pushback = 250f;
 	private bool active = false;
 
 	public override void _Ready() {

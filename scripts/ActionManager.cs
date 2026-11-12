@@ -22,13 +22,37 @@ public partial class ActionManager : Node {
         owner = GetParent<Character>();
         avaliable = GetChildren().OfType<Action>().ToList();
 
-        main_current = FindFirstValidIndex(ActionSlot.Main);
         alt_current = FindFirstValidIndex(ActionSlot.Alt);
+        main_current = FindFirstValidIndex(ActionSlot.Main);
 
         if (main_current >= 0) EmitSignal(SignalName.MainActionChanged, main_action);
         if (alt_current >= 0) EmitSignal(SignalName.AltActionChanged, alt_action);
+
+        SetupActions();
     }
 
+    private void SetupActions() {
+       foreach (Action action in avaliable) {
+            action.Setup(owner);
+        } 
+    }
+    public void AddAction(Action action) {
+        if (action == null || avaliable.Contains(action)) return;
+
+        avaliable.Add(action);
+        AddChild(action);
+
+        if (main_current < 0 && CanEquipInSlot(action, ActionSlot.Main)) {
+            main_current = avaliable.IndexOf(action);
+            EmitSignal(SignalName.MainActionChanged, main_action);
+            
+        } else if (alt_current < 0 && CanEquipInSlot(action, ActionSlot.Alt)) {
+            alt_current = avaliable.IndexOf(action);
+            EmitSignal(SignalName.AltActionChanged, alt_action);
+        }
+
+        EmitSignal(SignalName.ActionListChanged);
+    }
     public bool EquipAction(Action action, ActionSlot slot) {
         if (action == null || !avaliable.Contains(action) || !CanEquipInSlot(action, slot))
             return false;

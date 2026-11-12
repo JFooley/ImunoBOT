@@ -3,11 +3,14 @@
 [ext_resource type="Script" uid="uid://bmsmonm4x2nhk" path="res://scripts/Structures/Door.cs" id="1_ukliv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fdm2o"]
-size = Vector2(4, 72)
+resource_local_to_scene = true
+size = Vector2(10, 72)
 
-[node name="Door" type="Area2D" unique_id=776257206]
+[node name="Door" type="Area2D" unique_id=776257206 node_paths=PackedStringArray("collision_shape")]
 collision_layer = 8
 script = ExtResource("1_ukliv")
+spawn_offset = Vector2(30, 0)
+collision_shape = NodePath("CollisionShape2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=855341001]
 shape = SubResource("RectangleShape2D_fdm2o")

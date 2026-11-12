@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Godot;
 
 public partial class ProjectileNeutrophil : Projectile {
-    [Export] public float damage = 1f;
+    [Export] public float damage = 99f;
     [Export] public float speed = 500f;
 
     public new FlyingMovement movement;
@@ -45,13 +45,11 @@ public partial class ProjectileNeutrophil : Projectile {
             projectile.state.ChangeState("Fly");
         }
         public override void OnLogicCollision(Area2D area) {
-            if (FindCharacter(area) is Character target) {
-                if (target.team != projectile.owner.team && !target.health.invincible) {
-                    projectile.state.ChangeState("Hit"); 
+            if (FindCharacter(area) is Character target && target.team != projectile.owner.team && !target.health.invincible) {
+                projectile.state.ChangeState("Hit"); 
 
-                    if (target.type is CharacterType.Fungi or CharacterType.BacteriaPlus or CharacterType.BacteriaMinus or CharacterType.VirusEnv or CharacterType.Virus) {
-                        target.health.Damage(projectile.damage);
-                    }
+                if (target.type is CharacterType.Fungi or CharacterType.BacteriaPlus or CharacterType.BacteriaMinus or CharacterType.VirusEnv or CharacterType.Virus) {
+                    target.health.Damage(projectile.damage);
                 }
             }
         }
@@ -72,13 +70,11 @@ public partial class ProjectileNeutrophil : Projectile {
             projectile.movement.Stop();
         }
         public override void OnLogicCollision(Area2D area) {
-            if (FindCharacter(area) is Character target) {
-                if (target.team != projectile.owner.team && !target.health.invincible) {
-                    projectile.state.ChangeState("Hit"); 
+            if (FindCharacter(area) is Character target && target.team != projectile.owner.team && !target.health.invincible) {
+                projectile.state.ChangeState("Hit"); 
 
-                    if (target.type is CharacterType.Fungi or CharacterType.BacteriaPlus or CharacterType.BacteriaMinus or CharacterType.VirusEnv or CharacterType.Virus) {
-                        target.health.Damage(projectile.damage);
-                    }
+                if (target.type is CharacterType.Fungi or CharacterType.BacteriaPlus or CharacterType.BacteriaMinus or CharacterType.VirusEnv or CharacterType.Virus) {
+                    target.health.Damage(projectile.damage);
                 }
             }
         }

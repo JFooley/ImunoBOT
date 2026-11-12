@@ -29,4 +29,3 @@ description = "Leucócitos responsáveis pelo trabalho de vigilância celular. A
 icon = SubResource("SpriteFrames_tpqbp")
 resource_cost = 1.0
 max_resource = 3.0
-main = false

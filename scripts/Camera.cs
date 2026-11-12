@@ -35,7 +35,14 @@ public partial class Camera : Camera2D {
 		Vector2 map_position = used_rect.Position * tile_size;
 		Vector2 map_size = used_rect.Size * tile_size;
 
-		map_rect = new Rect2(map_position, map_size);
+		Vector2 top_left = terrain.ToGlobal(map_position);
+		Vector2 top_right = terrain.ToGlobal(map_position + new Vector2(map_size.X, 0));
+		Vector2 bottom_left = terrain.ToGlobal(map_position + new Vector2(0, map_size.Y));
+		Vector2 bottom_right = terrain.ToGlobal(map_position + map_size);
+		Vector2 min = top_left.Min(top_right).Min(bottom_left).Min(bottom_right);
+		Vector2 max = top_left.Max(top_right).Max(bottom_left).Max(bottom_right);
+
+		map_rect = new Rect2(min, max - min);
 	}
 	public void FollowTarget() {
 		this.Position = new Vector2(

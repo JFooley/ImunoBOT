@@ -11,7 +11,7 @@ public partial class ActionIcons : Control {
     [Export] public TextureProgressBar alt_bar;
     [Export] public AnimatedSprite2D alt_action_icon;
 
-    public override void _Ready() {
+    public override void _Ready() {        
         player.action_manager.Connect(ActionManager.SignalName.MainActionChanged, Callable.From<Action>(UpdateMainAction));
         player.action_manager.Connect(ActionManager.SignalName.AltActionChanged, Callable.From<Action>(UpdateAltAction));
 
@@ -29,6 +29,10 @@ public partial class ActionIcons : Control {
 		}
     }
 
+    public void SetPlayer(ImunoBot player) {
+        this.player = player;
+        this._Ready();
+    }
     private void UpdateMainAction(Action action) {
         UpdateActionGroup(action, main_action_icon);
     }

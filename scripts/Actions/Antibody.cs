@@ -1,8 +1,18 @@
+using System.Collections.Generic;
 using Godot;
 
 public partial class Antibody : Action {
     [Export] public PackedScene projectile;
     [Export] public int projectile_count = 10;
+
+    public static Dictionary<Entity.CharacterType, int> antigen_count = new Dictionary<Entity.CharacterType, int>();
+
+    public static void AddAntigen(Entity.CharacterType type) {
+        antigen_count[type] = antigen_count.GetValueOrDefault(type, 1) + 1;
+    }
+    public static int GetAntigenCount(Entity.CharacterType type) {
+        return antigen_count.GetValueOrDefault(type, 1);
+    }
 
     private void SpawnProjectile(Character owner, Vector2 aim) {
         float angle_step = 2*Mathf.Pi / projectile_count;
@@ -12,8 +22,8 @@ public partial class Antibody : Action {
 
             instance.SetOwner(owner);
             instance.Position = owner.Position;
-            instance.Rotation = angle_step * i;
             instance.SetAim(aim.Normalized());
+            instance.SetAimRotation(instance, Vector2.FromAngle(angle_step * i));
 
             GetTree().Root.GetNode("Main/Entity").AddChild(instance); // Isso chama o Ready
         }

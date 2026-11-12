@@ -22,6 +22,10 @@ public partial class Action : Node2D {
         this.RechargeResource(delta);
     }
 
+    public virtual void Setup(Character owner) {
+        this.current_resource = this.max_resource;
+    }
+
     public virtual void OnActivation(Character owner, Vector2 aim, Vector2 position) {}
     public virtual void OnHold(Character owner, Vector2 aim, Vector2 position) {}
     public virtual void OnRelease(Character owner, Vector2 aim, Vector2 position) {}

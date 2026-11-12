@@ -68,10 +68,15 @@ public partial class ProjectileNK : Projectile {
         public override void OnAnimationFinished() {
             projectile.state.ChangeState("Fly");
         }
-        public override void OnPhysicsCollision(Node2D body) {
-            if (body is TileMapLayer tilemap) {
+        public override void OnLogicCollision(Area2D area) {
+            if (FindCharacter(area) is Character target && target.team != projectile.owner.team && !target.health.invincible) {
                 projectile.state.ChangeState("Hit");
-                projectile.RemoveHitTile(tilemap);
+                if (target.type is CharacterType.InfectedCell) target.health.Damage(projectile.damage);
+            }
+        }
+        public override void OnPhysicsCollision(Node2D body) {
+            if (body is not Character) {
+                projectile.state.ChangeState("Hit");
             }
         }
     }
@@ -88,10 +93,15 @@ public partial class ProjectileNK : Projectile {
         public override void Exit() {
             projectile.movement.Stop();
         }
-        public override void OnPhysicsCollision(Node2D body) {
-            if (body is TileMapLayer tilemap) {
+        public override void OnLogicCollision(Area2D area) {
+            if (FindCharacter(area) is Character target && target.team != projectile.owner.team && !target.health.invincible) {
                 projectile.state.ChangeState("Hit");
-                projectile.RemoveHitTile(tilemap);
+                if (target.type is CharacterType.InfectedCell) target.health.Damage(projectile.damage);
+            }
+        }
+        public override void OnPhysicsCollision(Node2D body) {
+            if (body is not Character) {
+                projectile.state.ChangeState("Hit");
             }
         }
     }

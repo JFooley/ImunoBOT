@@ -53,9 +53,6 @@ public partial class ImunoBot : Character {
         UpdateActions();
         
         // DEBUG
-        if (Input.IsActionJustPressed("Jump") && this.state.current_state is ImunoBot.Shell) {
-            this.movement.gravity = true;
-        }
         if (Input.IsActionJustPressed("Interact")) {
             this.health.Damage(1);
         }
@@ -154,7 +151,6 @@ public partial class ImunoBot : Character {
             character = instance;
         }
     }
-
     // States
     public class Shell : ImunoBotState {
         public Shell(ImunoBot instance) : base(instance) {
@@ -166,6 +162,12 @@ public partial class ImunoBot : Character {
 
             character.health.invincible = true;
             character.movement.gravity = false;
+        }
+        public override void Update(double delta) {
+            if (Input.IsActionJustPressed("Jump")) {
+                character.state.ChangeState("Spawn");
+                return; 
+            }
         }
         public override void Exit() {
             character.health.invincible = false;
@@ -332,23 +334,25 @@ public partial class ImunoBot : Character {
     }
     public class OnWall : ImunoBotState {
         public OnWall(ImunoBot instance) : base(instance) {}
+        private float terminal_speed_stored;
 
         public override void Enter() {
             character.animator.Play("OnWall");
             character.movement.Stop(true);
 
-            character.InvertFacing();
-            character.movement.gravity_scaling = 0.3f;
+            character.SetFacing(character.GetWallNormal());
+            terminal_speed_stored = character.movement.air_terminal_speed;
+            character.movement.air_terminal_speed = terminal_speed_stored * 0.25f;
         }
         public override void Update(double delta) {
             character.UpdateAim();
 
-            if (!character.IsOnWallOnly()) {
+            if (!character.IsOnWall()) {
                 character.state.ChangeState("Fall");
                 return;
             }
 
-            if (Input.IsActionJustPressed("Jump") && character.GetInputDirection().X != -character.GetWallNormal().X) {
+            if (Input.IsActionJustPressed("Jump") && character.GetInputDirection().X != -character.facing) {
                 character.state.ChangeState("WallJump");
                 return;
             }
@@ -361,7 +365,7 @@ public partial class ImunoBot : Character {
             character.Actions();
         }
         public override void Exit() {
-            character.movement.gravity_scaling = 1f;
+            character.movement.air_terminal_speed = terminal_speed_stored;
         }
         public override void OnDamage() {
             character.state.ChangeState("Hit");

@@ -1,10 +1,10 @@
 using Godot;
 
 public partial class GroundedMovement : Movement {
-    [Export] public float speed = 150;
+    [Export] public float speed = 140;
     [Export] public float vertical_jump_speed = 400f;
-    [Export] public float horizontal_jump_speed = 150f;
-    [Export] public float terminal_speed = 430f;
+    [Export] public float horizontal_jump_speed = 200f;
+    [Export] public float air_terminal_speed = 430f;
     [Export] public bool gravity = true;
     public float gravity_scaling = 1f;
     
@@ -16,13 +16,15 @@ public partial class GroundedMovement : Movement {
         body = GetParent().GetParent<CharacterBody2D>();
     }
     public override void _PhysicsProcess(double delta) {
-        was_on_floor = body.IsOnFloor();
+        was_on_floor = body.IsOnFloor();        
 
-        if (!body.IsOnFloor() && gravity) {
-            body.Velocity += body.GetGravity() * (float) delta * gravity_scaling;
-            
-            if (body.Velocity.Length() > this.terminal_speed) {
-                body.Velocity = body.Velocity.Normalized() * this.terminal_speed * gravity_scaling;
+        if (!body.IsOnFloor()) {
+            if (gravity) {
+                body.Velocity += body.GetGravity() * (float) delta * gravity_scaling;
+            }
+
+            if (body.Velocity.Length() > this.air_terminal_speed) {
+                body.Velocity = body.Velocity.Normalized() * this.air_terminal_speed;
             }
         }
 

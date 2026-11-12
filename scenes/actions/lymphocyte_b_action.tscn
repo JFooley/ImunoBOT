@@ -22,10 +22,10 @@ animations = [{
 [node name="Lymphocyte B" type="Node2D" unique_id=1143802699]
 script = ExtResource("1_b05bw")
 projectile = ExtResource("2_0kdd1")
-name = "Anticorpo"
-info = "Especial
+name = "Linfócito B"
+info = "Fragiliza inimigos
 Recarga: 5s (5s)"
+description = "Leucócitos responsáveis por parte da imunidade adaptativa. Reconhecem antígenos livres, diferenciam-se em plasmócitos que liberam anticorpos e também em células de memória para respostas futuras. São um dos principais tipos de linfócitos."
 icon = SubResource("SpriteFrames_u5sy4")
 resource_cost = 5.0
 max_resource = 5.0
-main = false

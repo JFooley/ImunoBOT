@@ -27,15 +27,16 @@ public partial class Flagellar : Action {
 
             if (fly_time <= 0 || player.state.current_state is ImunoBot.Hit) {
                 animator.Play("Cooldown");
-                animator.RotationDegrees = 0;
+                animator.Rotation = 0;
+                this.Rotation = 0;
                 particles.Emitting = false;
 
                 if (player.state.current_state is ImunoBot.Dash) player.state.current_state.Finish();
             }
         } else {
             this.RechargeResource(delta);
-            animator.Scale = player.sprite.Scale;
 
+            this.Scale = player.sprite.Scale;
             if (animator.Animation == "Cooldown" && this.current_resource >= this.max_resource) {
                 animator.Play("Idle");
             }
@@ -70,7 +71,9 @@ public partial class Flagellar : Action {
             fly_time = max_fly_time;
 
             animator.Play("Running");
-            animator.Rotation = direction.Angle() + (Mathf.Pi/4 * animator.Scale.X) + (player.sprite.Scale.X < 0 ? Mathf.Pi : 0);
+            animator.Rotation = Mathf.Pi/4;
+            player.SetAimRotation(this, direction);
+
             particles.Emitting = true;
 
             player.UpdateFacing();

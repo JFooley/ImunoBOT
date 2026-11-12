@@ -46,11 +46,9 @@ public partial class ProjectileEusinophil : Projectile {
             projectile.state.ChangeState("Fly");
         }
         public override void OnLogicCollision(Area2D area) {
-            if (FindCharacter(area) is Character target) {
-                if (target.team != projectile.owner.team && !target.health.invincible) {
-                    projectile.state.ChangeState("Hit");
-                    if (target.type is CharacterType.Parasite) target.health.Damage(projectile.damage);
-                }
+            if (FindCharacter(area) is Character target && target.team != projectile.owner.team && !target.health.invincible) {
+                projectile.state.ChangeState("Hit");
+                if (target.type is CharacterType.Parasite) target.health.Damage(projectile.damage);
             }
         }
         public override void OnPhysicsCollision(Node2D body) {
@@ -64,17 +62,19 @@ public partial class ProjectileEusinophil : Projectile {
 
         public override void Enter() {
             projectile.sprite.Play("Fly");
+            projectile.movement.gravity_enabled = true;
             projectile.movement.SetVelocity(projectile.aim, projectile.speed);
+        }
+        public override void Update(double delta) {
+            projectile.SetAimRotation(projectile, projectile.aim);
         }
         public override void Exit() {
             projectile.movement.Stop();
         }
         public override void OnLogicCollision(Area2D area) {
-            if (FindCharacter(area) is Character target) {
-                if (target.team != projectile.owner.team && !target.health.invincible) {
-                    projectile.state.ChangeState("Hit");
-                    if (target.type is CharacterType.Parasite) target.health.Damage(projectile.damage);
-                }
+            if (FindCharacter(area) is Character target && target.team != projectile.owner.team && !target.health.invincible) {
+                projectile.state.ChangeState("Hit");
+                if (target.type is CharacterType.Parasite) target.health.Damage(projectile.damage);
             }
         }
         public override void OnPhysicsCollision(Node2D body) {

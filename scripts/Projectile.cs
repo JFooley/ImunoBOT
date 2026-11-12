@@ -15,6 +15,7 @@ public partial class Projectile : Entity {
     }
     public virtual void SetAim(Vector2 aim) {
         this.aim = aim;
+        this.SetAimRotation(this, aim);
     }
     public void SetOwner(Character character) {
         this.owner = character;

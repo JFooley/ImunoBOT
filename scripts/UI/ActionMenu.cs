@@ -6,6 +6,17 @@ public partial class ActionMenu : Control {
     [Export] public PackedScene action_icon_scene;
     [Export] private GridContainer grid;
 
+
+    [ExportGroup("Main")]
+    [Export] public TextureProgressBar main_bar;
+    [Export] public AnimatedSprite2D main_action_icon;
+
+    [ExportGroup("Alt")]
+    [Export] public TextureProgressBar alt_bar;
+    [Export] public AnimatedSprite2D alt_action_icon;
+
+
+    [ExportGroup("Action Info")]
     [Export] private AnimatedSprite2D icon;
     [Export] private Label title;
     [Export] private Label info;
@@ -19,6 +30,7 @@ public partial class ActionMenu : Control {
     public override void _Ready() {
         ProcessMode = ProcessModeEnum.Always;
         Visible = false;
+
         PopulateInventory();
 
         player.action_manager.Connect(ActionManager.SignalName.ActionListChanged, Callable.From(UpdateInventoryPopulation));
@@ -31,6 +43,7 @@ public partial class ActionMenu : Control {
             if (Visible) {
                 UpdateActionInfo();
                 UpdateSelection();
+                UpdateBars();
             }
         }
 
@@ -46,7 +59,6 @@ public partial class ActionMenu : Control {
         foreach (Action action in player.action_manager.avaliable) {
             var new_icon = action_icon_scene.Instantiate<ActionMenuIcon>();
             new_icon.SetAction(action);
-            new_icon.SetStatus(player.action_manager.main_action, player.action_manager.alt_action);
             grid.AddChild(new_icon);
             action_count += 1;
         }  
@@ -55,6 +67,7 @@ public partial class ActionMenu : Control {
             selected_action_index = 0;
             UpdateSelection();
             UpdateActionInfo();
+            UpdateBars();
         }
     }
     public void UpdateInventoryPopulation() {
@@ -72,7 +85,17 @@ public partial class ActionMenu : Control {
     private void UpdateSelection() {
         foreach (ActionMenuIcon icon in grid.GetChildren()) {
             icon.SetSelection(icon.GetIndex() == selected_action_index);
-            icon.SetStatus(player.action_manager.main_action, player.action_manager.alt_action);
+        }
+    }
+    private void UpdateBars() {
+        if (player.action_manager.main_action != null) {
+            main_action_icon.SpriteFrames = player.action_manager.main_action.icon;
+            main_bar.Value = player.action_manager.main_action.current_resource / player.action_manager.main_action.max_resource * 100f;    
+        }
+
+        if (player.action_manager.alt_action != null) {
+            alt_action_icon.SpriteFrames = player.action_manager.alt_action.icon;
+            alt_bar.Value = player.action_manager.alt_action.current_resource / player.action_manager.alt_action.max_resource * 100f;
         }
     }
     private void Navigate() {
@@ -95,11 +118,8 @@ public partial class ActionMenu : Control {
 
         if (Input.IsActionJustPressed("ActionA")) {
             EquipAction(1);
-            UpdateSelection();
-        } 
-        if (Input.IsActionJustPressed("ActionB")) {
+        } else if (Input.IsActionJustPressed("ActionB")) {
             EquipAction(2);
-            UpdateSelection();
         }
     }
     private void EquipAction(int slot = 0) {
@@ -110,5 +130,7 @@ public partial class ActionMenu : Control {
         } else if (icon.action.alt && slot == 2) {
             player.action_manager.EquipAction(icon.action, ActionManager.ActionSlot.Alt);
         }
+
+        UpdateBars();
     }
 }
