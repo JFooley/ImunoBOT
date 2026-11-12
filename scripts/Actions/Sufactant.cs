@@ -89,9 +89,6 @@ public partial class Sufactant : Action {
                     case "Swing2":
                         obj.animator.Play("Swing3");
                         break;
-                    case "Swing3":
-                        obj.animator.Play("SwingThrust");
-                        break;
                     default:
                         obj.animator.Play("Swing1");
                         break;
