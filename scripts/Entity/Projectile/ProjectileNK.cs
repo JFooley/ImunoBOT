@@ -51,15 +51,15 @@ public partial class ProjectileNK : Projectile {
         }
     }
 
-    private class LymphocyteTPJState : State {
+    private class NKState : State {
         public ProjectileNK projectile;
-        public LymphocyteTPJState(ProjectileNK instance) {
+        public NKState(ProjectileNK instance) {
             projectile = instance;
         }
     }
 
     // States
-    private class Spawn : LymphocyteTPJState {
+    private class Spawn : NKState {
         public Spawn(ProjectileNK instance) : base(instance) {}
 
         public override void Enter() {
@@ -80,7 +80,7 @@ public partial class ProjectileNK : Projectile {
             }
         }
     }
-    private class Fly : LymphocyteTPJState {
+    private class Fly : NKState {
         public Fly(ProjectileNK instance) : base(instance) {}
 
         public override void Enter() {
@@ -105,7 +105,7 @@ public partial class ProjectileNK : Projectile {
             }
         }
     }
-    private class Hit : LymphocyteTPJState {
+    private class Hit : NKState {
         public Hit(ProjectileNK instance) : base(instance) {}
 
         public override void Enter() {

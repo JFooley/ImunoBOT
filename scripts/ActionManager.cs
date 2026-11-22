@@ -1,32 +1,31 @@
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
+using GodotPlugins.Game;
 
 public partial class ActionManager : Node {
     public Character owner;
     public List<Action> avaliable;
 
-    public Action main_action => avaliable[main_current];
-    public Action alt_action => avaliable[alt_current];
+    public Action main_action => GetEquippedAction(main_current);
+    public Action alt_action => GetEquippedAction(alt_current);
+    public Action move_action => GetEquippedAction(move_current);
 
-    public int main_current;
-    public int alt_current;
+    public int main_current = -1;
+    public int alt_current = -1;
+    public int move_current = -1;
 
     [Signal] public delegate void MainActionChangedEventHandler(Action action);
     [Signal] public delegate void AltActionChangedEventHandler(Action action);
+    [Signal] public delegate void MoveActionChangedEventHandler(Action action);
+    [Signal] public delegate void ActionChangedEventHandler();
     [Signal] public delegate void ActionListChangedEventHandler();
 
-    public enum ActionSlot {Main, Alt}
+    public enum ActionSlot {Main, Alt, Move}
 
     public override void _Ready() {
         owner = GetParent<Character>();
         avaliable = GetChildren().OfType<Action>().ToList();
-
-        alt_current = FindFirstValidIndex(ActionSlot.Alt);
-        main_current = FindFirstValidIndex(ActionSlot.Main);
-
-        if (main_current >= 0) EmitSignal(SignalName.MainActionChanged, main_action);
-        if (alt_current >= 0) EmitSignal(SignalName.AltActionChanged, alt_action);
 
         SetupActions();
     }
@@ -42,116 +41,112 @@ public partial class ActionManager : Node {
         avaliable.Add(action);
         AddChild(action);
 
-        if (main_current < 0 && CanEquipInSlot(action, ActionSlot.Main)) {
-            main_current = avaliable.IndexOf(action);
-            EmitSignal(SignalName.MainActionChanged, main_action);
-            
-        } else if (alt_current < 0 && CanEquipInSlot(action, ActionSlot.Alt)) {
-            alt_current = avaliable.IndexOf(action);
-            EmitSignal(SignalName.AltActionChanged, alt_action);
-        }
-
         EmitSignal(SignalName.ActionListChanged);
     }
     public bool EquipAction(Action action, ActionSlot slot) {
-        if (action == null || !avaliable.Contains(action) || !CanEquipInSlot(action, slot))
-            return false;
+        if (action == null || !avaliable.Contains(action) || !CanEquipInSlot(action, slot)) return false;
 
-        int index = avaliable.IndexOf(action);
-        ActionSlot otherSlot = slot == ActionSlot.Main ? ActionSlot.Alt : ActionSlot.Main;
-        Action otherAction = GetEquippedAction(otherSlot);
+        SetEquippedIndex(slot, avaliable.IndexOf(action));
 
-        if (otherAction == action) {
-            Action currentAction = GetEquippedAction(slot);
-            if (currentAction == null || !CanEquipInSlot(currentAction, otherSlot))
-                return false;
-
-            int currentIndex = avaliable.IndexOf(currentAction);
-            if (slot == ActionSlot.Main) {
-                main_current = index;
-                alt_current = currentIndex;
-            } else {
-                alt_current = index;
-                main_current = currentIndex;
-            }
-            EmitSignal(SignalName.MainActionChanged, main_action);
-            EmitSignal(SignalName.AltActionChanged, alt_action);
-            return true;
-        }
-
-        if (!CanEquip(action, slot))
-            return false;
-
-        SetEquippedIndex(slot, index);
         return true;
     }
-    private void SetEquippedIndex(ActionSlot slot, int index) {
-        if (slot == ActionSlot.Main) {
-            main_current = index;
-            EmitSignal(SignalName.MainActionChanged, main_action);
-        } else {
-            alt_current = index;
-            EmitSignal(SignalName.AltActionChanged, alt_action);
-        }
-    }
-    private bool CanEquipInSlot(Action action, ActionSlot slot) =>
-        slot == ActionSlot.Main ? action.main : action.alt;
-    private bool CanEquip(Action action, ActionSlot slot) =>
-        CanEquipInSlot(action, slot) && GetEquippedAction(slot == ActionSlot.Main ? ActionSlot.Alt : ActionSlot.Main) != action;
-    private Action GetEquippedAction(ActionSlot slot) {
-        int index = slot == ActionSlot.Main ? main_current : alt_current;
+    private Action GetEquippedAction(int index) {
         return index >= 0 && index < avaliable.Count ? avaliable[index] : null;
     }
-    public void ChangeAction(ActionSlot slot, int increment = 1) {
-        List<Action> valid = avaliable.Where(a => CanEquip(a, slot)).ToList();
-        if (!valid.Any()) return;
+    private void SetEquippedIndex(ActionSlot slot, int index) {
+        int previousMain = main_current;
+        int previousAlt = alt_current;
+        int previousMove = move_current;
 
-        Action current = GetEquippedAction(slot);
-        int index = valid.IndexOf(current);
-        index = (index < 0 ? 0 : index + increment) % valid.Count;
-        if (index < 0) index += valid.Count;
+        switch (slot) {
+            case ActionSlot.Main:
+                if (main_current == index) main_current = -1;
+                else main_current = index;
+                
+                if (alt_current == index) alt_current = -1;
+                if (move_current == index) move_current = -1;
+                break;
 
-        Action next = valid[index];
-        Action other = GetEquippedAction(slot == ActionSlot.Main ? ActionSlot.Alt : ActionSlot.Main);
+            case ActionSlot.Alt:
+                if (alt_current == index) alt_current = -1;
+                else alt_current = index;
 
-        if (next == other) {
-            int start = index;
+                if (main_current == index) main_current = -1;
+                if (move_current == index) move_current = -1;
+                break;
 
-            do {
-                index = (index + increment) % valid.Count;
-                if (index < 0) index += valid.Count;
-                next = valid[index];
-            } while (next == other && index != start);
+            case ActionSlot.Move:
+                if (move_current == index) move_current = -1;
+                else move_current = index;
 
-            if (next == other) return;
+                if (main_current == index) main_current = -1;
+                if (alt_current == index) alt_current = -1;
+                break;
         }
 
-        EquipAction(next, slot);
+        if (previousMain != main_current) EmitSignal(SignalName.MainActionChanged, main_action);
+        if (previousAlt != alt_current) EmitSignal(SignalName.AltActionChanged, alt_action);
+        if (previousMove != move_current) EmitSignal(SignalName.MoveActionChanged, move_action);
     }
-    private int FindFirstValidIndex(ActionSlot slot) {
-        return avaliable.FindIndex(a => CanEquip(a, slot));
+    private bool CanEquipInSlot(Action action, ActionSlot slot) {
+        switch (slot) {
+            case ActionSlot.Main:
+                return action.main;
+            case ActionSlot.Alt:
+                return action.alt;
+            case ActionSlot.Move:
+                return action.move;
+            default:
+                return false;
+        }
     }
 
-    public void OnActivation(Vector2 aim, Vector2 position, bool main = true) {
+    public void OnActivation(Vector2 aim, Vector2 position, ActionSlot slot) {
         if (!avaliable.Any()) return;
-        if (main && main_current >= 0) main_action.OnActivation(owner, aim, position);
-        else if (!main && alt_current >= 0) alt_action.OnActivation(owner, aim, position);
+
+        switch (slot) {
+            case ActionSlot.Main:
+                if (main_current >= 0) main_action.OnActivation(owner, aim, position);
+                break;
+            case ActionSlot.Alt:
+                if (alt_current >= 0) alt_action.OnActivation(owner, aim, position);
+                break;
+            case ActionSlot.Move:
+                if (move_current >= 0) move_action.OnActivation(owner, aim, position);
+                break;
+        }
     }
-    public void OnHold(Vector2 aim, Vector2 position, bool main = true) {
+    public void OnHold(Vector2 aim, Vector2 position, ActionSlot slot) {
         if (!avaliable.Any()) return;
-        if (main && main_current >= 0) main_action.OnHold(owner, aim, position);
-        else if (!main && alt_current >= 0) alt_action.OnHold(owner, aim, position);
+
+        switch (slot) {
+            case ActionSlot.Main:
+                if (main_current >= 0) main_action.OnHold(owner, aim, position);
+                break;
+            case ActionSlot.Alt:
+                if (alt_current >= 0) alt_action.OnHold(owner, aim, position);
+                break;
+            case ActionSlot.Move:
+                if (move_current >= 0) move_action.OnHold(owner, aim, position);
+                break;
+        }
     }
-    public void OnRelease(Vector2 aim, Vector2 position, bool main = true) {
+    public void OnRelease(Vector2 aim, Vector2 position, ActionSlot slot) {
         if (!avaliable.Any()) return;
-        if (main && main_current >= 0) main_action.OnRelease(owner, aim, position);
-        else if (!main && alt_current >= 0) alt_action.OnRelease(owner, aim, position);
+
+        switch (slot) {
+            case ActionSlot.Main:
+                if (main_current >= 0) main_action.OnRelease(owner, aim, position);
+                break;
+            case ActionSlot.Alt:
+                if (alt_current >= 0) alt_action.OnRelease(owner, aim, position);
+                break;
+            case ActionSlot.Move:
+                if (move_current >= 0) move_action.OnRelease(owner, aim, position);
+                break;
+        }
     }
-    public void Passive(Vector2 aim, Vector2 position, bool main = true) {
-        if (!avaliable.Any()) return;
-        if (main && main_current >= 0) main_action.Passive(owner, aim, position);
-        else if (!main && alt_current >= 0) alt_action.Passive(owner, aim, position);
-    }
+
     public void PassiveAll(Vector2 aim, Vector2 position) {
         foreach (Action skill in avaliable) {
             if (skill.passive) {

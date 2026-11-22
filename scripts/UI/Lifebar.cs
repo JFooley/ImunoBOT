@@ -5,6 +5,9 @@ public partial class Lifebar : Control {
 	[Export] public ImunoBot player;
 	public List<AnimatedSprite2D> points;
 	public Health info => player.health;
+	private int previous_life = -1;
+	private int previous_shield = -1;
+	private int previous_max = -1;
 
 	public override void _Ready() {
 		points = new List<AnimatedSprite2D>();
@@ -36,22 +39,36 @@ public partial class Lifebar : Control {
 		int max = info.max_life_points;
 
 		for (int i = 0; i < points.Count; i++) {
-			if (i >= max) {
-				points[i].Play("Disabled");
-				continue;
-			}
-
-			points[i].Visible = true;
-
-			if (i < life) {
-				points[i].Play("Full");
-			}
-			else if (i < life + shield) {
-				points[i].Play("Shield");
+			if (previous_life < 0 || previous_shield < 0 || previous_max < 0) {
+				SetPoint(i, life, shield, max);
 			}
 			else {
-				points[i].Play("Empty");
+				string previous_state = GetPointState(i, previous_life, previous_shield, previous_max);
+				string state = GetPointState(i, life, shield, max);
+
+				if (state != previous_state) {
+					SetPoint(i, life, shield, max);
+				}
 			}
 		}
+
+		previous_life = life;
+		previous_shield = shield;
+		previous_max = max;
+	}
+	private string GetPointState(int index, int life, int shield, int max) {
+		if (index >= max) return "Disabled";
+		if (index < life) return "Full";
+		if (index < life + shield) return "Shield";
+		return "Empty";
+	}
+	private void SetPoint(int index, int life, int shield, int max) {
+		if (index >= max) {
+			points[index].Play("Disabled");
+			return;
+		}
+
+		points[index].Visible = true;
+		points[index].Play(GetPointState(index, life, shield, max));
 	}
 }

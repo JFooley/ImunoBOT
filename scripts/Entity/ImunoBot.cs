@@ -49,9 +49,7 @@ public partial class ImunoBot : Character {
         };
         state.SetStates(initial_state, states);
     }
-    public override void _Process(double delta) {
-        UpdateActions();
-        
+    public override void _Process(double delta) {        
         // DEBUG
         if (Input.IsActionJustPressed("Interact")) {
             this.health.Damage(1);
@@ -105,24 +103,35 @@ public partial class ImunoBot : Character {
     }
     public void MainAction() {
         if (Input.IsActionJustPressed("ActionA")) {
-            this.action_manager.OnActivation(this.aim, this.Position);
+            this.action_manager.OnActivation(this.aim, this.Position, ActionManager.ActionSlot.Main);
         }
         if (Input.IsActionPressed("ActionA")) {
-            this.action_manager.OnHold(this.aim, this.Position);
+            this.action_manager.OnHold(this.aim, this.Position, ActionManager.ActionSlot.Main);
         }
         if (Input.IsActionJustReleased("ActionA")) {
-            this.action_manager.OnRelease(this.aim, this.Position);
+            this.action_manager.OnRelease(this.aim, this.Position, ActionManager.ActionSlot.Main);
         }
     }
     public void AltAction() {
         if (Input.IsActionJustPressed("ActionB")) {
-            this.action_manager.OnActivation(this.aim, this.Position, main: false);
+            this.action_manager.OnActivation(this.aim, this.Position, ActionManager.ActionSlot.Alt);
         }
         if (Input.IsActionPressed("ActionB")) {
-            this.action_manager.OnHold(this.aim, this.Position, main: false);
+            this.action_manager.OnHold(this.aim, this.Position, ActionManager.ActionSlot.Alt);
         }
         if (Input.IsActionJustReleased("ActionB")) {
-            this.action_manager.OnRelease(this.aim, this.Position, main: false);
+            this.action_manager.OnRelease(this.aim, this.Position, ActionManager.ActionSlot.Alt);
+        }
+    }
+    public void MoveAction() {
+        if (Input.IsActionJustPressed("Dash")) {
+            this.action_manager.OnActivation(this.aim, this.Position, ActionManager.ActionSlot.Move);
+        }
+        if (Input.IsActionPressed("Dash")) {
+            this.action_manager.OnHold(this.aim, this.Position, ActionManager.ActionSlot.Move);
+        }
+        if (Input.IsActionJustReleased("Dash")) {
+            this.action_manager.OnRelease(this.aim, this.Position, ActionManager.ActionSlot.Move);
         }
     }
     public void PassiveAction() {
@@ -131,15 +140,8 @@ public partial class ImunoBot : Character {
     public void Actions() {
         MainAction();
         AltAction();
+        MoveAction();
         PassiveAction();
-    }
-    public void UpdateActions() {
-        if (Input.IsActionJustPressed("ChangeA")) {
-            this.action_manager.ChangeAction(ActionManager.ActionSlot.Main);
-        }
-        if (Input.IsActionJustPressed("ChangeB")) {
-            this.action_manager.ChangeAction(ActionManager.ActionSlot.Alt);
-        }
     }
     public Vector2 GetInputDirection() {
         return Input.GetVector("Left", "Right", "Up", "Down").Normalized().Sign();
@@ -452,10 +454,13 @@ public partial class ImunoBot : Character {
         }
 
         public override void Enter() {
-            character.animator.Play("Dash");
+            if (character.state.last_state is Steady || character.aim.X == 0) {
+                character.animator.Play("DashVertical");
+            } else {
+                character.animator.Play("Dash");
+            }
 
             character.movement.gravity = false;
-            character.movement.Stop(true);
         }
         public override void Exit() {
             character.movement.gravity = true;

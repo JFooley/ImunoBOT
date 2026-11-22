@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dwqlmslrmtp4x"]
+
+[ext_resource type="Script" uid="uid://di4ch2ni4j4lo" path="res://scripts/Action.cs" id="1_jatw5"]
+[ext_resource type="Texture2D" uid="uid://clllwlq6nengf" path="res://assets/actions/actions.png" id="2_p6rke"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jatw5"]
+atlas = ExtResource("2_p6rke")
+region = Rect2(60, 90, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tpqbp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jatw5")
+}],
+"loop": 1,
+"name": &"Icon",
+"speed": 5.0
+}]
+
+[node name="Myeloid" type="Node2D" unique_id=1188291660]
+script = ExtResource("1_jatw5")
+name = "Progenitória Miéloide"
+id = 1
+info = "Célula progenitória"
+description = "INSERIR TEXTO"
+icon = SubResource("SpriteFrames_tpqbp")
+on_activation = false
+main = false
+alt = false
+move = false

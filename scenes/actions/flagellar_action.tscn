@@ -218,16 +218,18 @@ position_offset = Vector2(-10, -3)
 speed = 400.0
 max_fly_time = 0.3
 name = "Motor Flagelar"
+id = 11
 info = "Voa em uma direção
 Recarga: 1.5s (1.5s)"
-description = "Mecanismo molecular capaz de gerar um movimento de rotação. É utilizado por bactérias para girar seus flagelos e impulsionar o corpo do organismo."
+description = "Mecanismo molecular capaz de gerar um movimento de rotação. 
+É utilizado por bactérias para girar seus flagelos e impulsionar o corpo do organismo."
 icon = SubResource("SpriteFrames_vwm45")
 resource_cost = 1.5
 max_resource = 1.5
 on_activation = false
-passive = true
 main = false
 alt = false
+move = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=329682535]
 z_index = 1

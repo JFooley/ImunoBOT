@@ -23,9 +23,11 @@ animations = [{
 script = ExtResource("1_f0bff")
 projectile = ExtResource("2_f0bff")
 name = "Eosinófilos"
+id = 5
 info = "Dano: 1 (Parasitas)
 Recarga: 0.3s (0.3s)"
-description = "Leucócitos responsáveis por combater parasitas e participar de reações alérgicas. Utilizam degranulação para atacar os parasitas com as toxinas que ficam armazenadas nos seus grânulos."
+description = "Leucócitos responsáveis por combater parasitas e participar de reações alérgicas. 
+Utilizam degranulação para atacar os parasitas com as toxinas que ficam armazenadas nos seus grânulos."
 icon = SubResource("SpriteFrames_tpqbp")
 resource_cost = 0.3
 max_resource = 0.3

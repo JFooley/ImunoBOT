@@ -23,9 +23,11 @@ animations = [{
 script = ExtResource("1_b05bw")
 projectile = ExtResource("2_co0ub")
 name = "Natural-Killer"
+id = 7
 info = "Destroi células infectadas
 Recarga: 1s (3s)"
-description = "Leucócitos responsáveis pelo trabalho de vigilância celular. Atuam na defesa contra infecções virais e tumores, destruindo células infectadas ou anormais através da liberação de substâncias citotóxicas."
+description = "Leucócitos responsáveis pelo trabalho de vigilância celular. 
+Atuam na defesa contra infecções virais e tumores, destruindo células infectadas ou anormais através da liberação de substâncias citotóxicas."
 icon = SubResource("SpriteFrames_tpqbp")
 resource_cost = 1.0
 max_resource = 3.0

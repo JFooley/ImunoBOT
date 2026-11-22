@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://kqcsl6u6wu0f"]
+
+[ext_resource type="Script" uid="uid://w2tfe2qwst5j" path="res://scripts/Actions/LimpT.cs" id="1_h7rb0"]
+[ext_resource type="PackedScene" uid="uid://dybwl6dhci1lp" path="res://scenes/entity/projectiles/T_projectile.tscn" id="2_h7rb0"]
+[ext_resource type="Texture2D" uid="uid://clllwlq6nengf" path="res://assets/actions/actions.png" id="3_m43km"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7rb0"]
+atlas = ExtResource("3_m43km")
+region = Rect2(0, 240, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u5sy4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h7rb0")
+}],
+"loop": 0,
+"name": &"Icon",
+"speed": 5.0
+}]
+
+[node name="Lymphocyte T" type="Node2D" unique_id=1143802699]
+script = ExtResource("1_h7rb0")
+projectile = ExtResource("2_h7rb0")
+projectile_count = 1
+name = "Linfócito T"
+id = 6
+info = "Dano: 1
+Recarga: 5s (5s)"
+description = "INSERIR O TEXTO"
+icon = SubResource("SpriteFrames_u5sy4")
+resource_cost = 5.0
+max_resource = 5.0

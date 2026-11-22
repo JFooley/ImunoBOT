@@ -1,19 +1,14 @@
 using System;
+using System.Collections.Generic;
 using Godot;
 
 public partial class ActionMenu : Control {
     [Export] public ImunoBot player;
-    [Export] public PackedScene action_icon_scene;
-    [Export] private GridContainer grid;
 
-
-    [ExportGroup("Main")]
-    [Export] public TextureProgressBar main_bar;
+    [ExportGroup("Icons")]
     [Export] public AnimatedSprite2D main_action_icon;
-
-    [ExportGroup("Alt")]
-    [Export] public TextureProgressBar alt_bar;
     [Export] public AnimatedSprite2D alt_action_icon;
+    [Export] public AnimatedSprite2D move_action_icon;
 
 
     [ExportGroup("Action Info")]
@@ -22,18 +17,39 @@ public partial class ActionMenu : Control {
     [Export] private Label info;
     [Export] private RichTextLabel description;
 
-    private Action selected_action => player.action_manager.avaliable[selected_action_index];
-    private int last_selected_action_index = 0;
-    private int selected_action_index = 0;
-    private int action_count = 0;
+
+    [ExportGroup("Action Icons")]
+    [Export] private ActionMenuIcon stem0;
+    [Export] private ActionMenuIcon stem1;
+    [Export] private ActionMenuIcon stem2;
+    [Export] private ActionMenuIcon mie0;
+    [Export] private ActionMenuIcon mie1;
+    [Export] private ActionMenuIcon mie2;
+    [Export] private ActionMenuIcon lymp0;
+    [Export] private ActionMenuIcon lymp1;
+    [Export] private ActionMenuIcon lymp2;
+    [Export] private ActionMenuIcon other0;
+    [Export] private ActionMenuIcon other1;
+    [Export] private ActionMenuIcon other2;
+    [Export] private ActionMenuIcon other3;
+    private List<List<ActionMenuIcon>> actions;
+    
+    private Vector2I cursor = new Vector2I(0, 0);
+    public Action selected_action;
 
     public override void _Ready() {
         ProcessMode = ProcessModeEnum.Always;
         Visible = false;
 
+        actions = new List<List<ActionMenuIcon>> {
+            new List<ActionMenuIcon> {stem1, stem0, stem2},
+            new List<ActionMenuIcon> {mie0, mie1, mie2, lymp0, lymp1, lymp2},
+            new List<ActionMenuIcon> {other0, other1, other2, other3}
+        };
+
         PopulateInventory();
 
-        player.action_manager.Connect(ActionManager.SignalName.ActionListChanged, Callable.From(UpdateInventoryPopulation));
+        player.action_manager.Connect(ActionManager.SignalName.ActionListChanged, Callable.From(PopulateInventory));
     }
     public override void _Process(double delta) {
         if (Input.IsActionJustPressed("Pause")) {
@@ -41,9 +57,9 @@ public partial class ActionMenu : Control {
             GetTree().Paused = Visible;
 
             if (Visible) {
+                UpdateIcons();
                 UpdateActionInfo();
-                UpdateSelection();
-                UpdateBars();
+                UpdateEquiped();
             }
         }
 
@@ -52,29 +68,52 @@ public partial class ActionMenu : Control {
         }
     }
 
-    private void ClearInventory() {
-        foreach (Node child in grid.GetChildren()) child.QueueFree();
-    }
     private void PopulateInventory() {
-        foreach (Action action in player.action_manager.avaliable) {
-            var new_icon = action_icon_scene.Instantiate<ActionMenuIcon>();
-            new_icon.SetAction(action);
-            grid.AddChild(new_icon);
-            action_count += 1;
-        }  
+        foreach (List<ActionMenuIcon> actionRow in actions) {
+            foreach (ActionMenuIcon icon in actionRow) {
+                icon.FindAction(player.action_manager.avaliable);
+            }
+        }
 
-        if (action_count > 0) {
-            selected_action_index = 0;
-            UpdateSelection();
-            UpdateActionInfo();
-            UpdateBars();
+        UpdateIcons();
+        UpdateActionInfo();
+        UpdateEquiped();
+    }
+    private bool UpdateCursor() {
+        if (Input.IsActionJustPressed("Left")) {
+            cursor.X = Mathf.PosMod(cursor.X - 1, actions[cursor.Y].Count);
+            selected_action = actions[cursor.Y][cursor.X].action;
+            return true;
+
+        } else if (Input.IsActionJustPressed("Right")) {
+            cursor.X = Mathf.PosMod(cursor.X + 1, actions[cursor.Y].Count);
+            selected_action = actions[cursor.Y][cursor.X].action;
+            return true;
+
+        } else if (Input.IsActionJustPressed("Up")) {
+            cursor.Y = Mathf.PosMod(cursor.Y - 1, actions.Count);
+            cursor.X = Mathf.Clamp(cursor.X, 0, actions[cursor.Y].Count - 1);
+            selected_action = actions[cursor.Y][cursor.X].action;
+            return true;
+
+        } else if (Input.IsActionJustPressed("Down")) {
+            cursor.Y = Mathf.PosMod(cursor.Y + 1, actions.Count);
+            cursor.X = Mathf.Clamp(cursor.X, 0, actions[cursor.Y].Count - 1);
+            selected_action = actions[cursor.Y][cursor.X].action;
+            return true;
+        }
+
+        return false;
+    }
+    private void UpdateIcons() {
+        for (int row = 0; row < actions.Count; row++) {
+            for (int column = 0; column < actions[row].Count; column++) {
+                actions[row][column].UpdateSelection(cursor.Y == row && cursor.X == column);
+            }
         }
     }
-    public void UpdateInventoryPopulation() {
-        ClearInventory();
-        PopulateInventory();
-    }
-    public void UpdateActionInfo() {
+    private void UpdateActionInfo() {
+        if (selected_action == null) return;
         var action = selected_action;
 
         icon.SpriteFrames = action?.icon;
@@ -82,55 +121,41 @@ public partial class ActionMenu : Control {
         info.Text = action?.info;
         description.Text = action?.description;
     }
-    private void UpdateSelection() {
-        foreach (ActionMenuIcon icon in grid.GetChildren()) {
-            icon.SetSelection(icon.GetIndex() == selected_action_index);
-        }
-    }
-    private void UpdateBars() {
-        if (player.action_manager.main_action != null) {
-            main_action_icon.SpriteFrames = player.action_manager.main_action.icon;
-            main_bar.Value = player.action_manager.main_action.current_resource / player.action_manager.main_action.max_resource * 100f;    
-        }
-
-        if (player.action_manager.alt_action != null) {
-            alt_action_icon.SpriteFrames = player.action_manager.alt_action.icon;
-            alt_bar.Value = player.action_manager.alt_action.current_resource / player.action_manager.alt_action.max_resource * 100f;
-        }
+    private void UpdateEquiped() {
+        main_action_icon.SpriteFrames = player.action_manager.main_action?.icon;
+        alt_action_icon.SpriteFrames = player.action_manager.alt_action?.icon;
+        move_action_icon.SpriteFrames = player.action_manager.move_action?.icon;
     }
     private void Navigate() {
-        last_selected_action_index = selected_action_index;
-        
-        if (Input.IsActionJustPressed("Left")) {
-            selected_action_index = Math.Max(0, selected_action_index - 1);
-        } else if (Input.IsActionJustPressed("Right")) {
-            selected_action_index = Math.Min(action_count-1, selected_action_index + 1);
-        } else if (Input.IsActionJustPressed("Up")) {
-            selected_action_index = Math.Max(0, selected_action_index - 4);
-        } else if (Input.IsActionJustPressed("Down")) {
-            selected_action_index = Math.Min(action_count-1, selected_action_index + 4);
-        }
+        var cursor_changed = UpdateCursor();
 
-        if (selected_action_index != last_selected_action_index) {
-            UpdateSelection();
+        if (cursor_changed) {
+            UpdateIcons();
             UpdateActionInfo();
         }
 
         if (Input.IsActionJustPressed("ActionA")) {
-            EquipAction(1);
+            EquipAction(ActionManager.ActionSlot.Main);
         } else if (Input.IsActionJustPressed("ActionB")) {
-            EquipAction(2);
+            EquipAction(ActionManager.ActionSlot.Alt);
+        } else if (Input.IsActionJustPressed("UI_Select")) {
+            EquipAction(ActionManager.ActionSlot.Move);
         }
     }
-    private void EquipAction(int slot = 0) {
-        var icon = grid.GetChild<ActionMenuIcon>(selected_action_index);
+    private void EquipAction(ActionManager.ActionSlot slot) {
+        if (selected_action == null) return;
+        var action = selected_action;
         
-        if (icon.action.main && slot == 1) {
-            player.action_manager.EquipAction(icon.action, ActionManager.ActionSlot.Main);
-        } else if (icon.action.alt && slot == 2) {
-            player.action_manager.EquipAction(icon.action, ActionManager.ActionSlot.Alt);
-        }
+        if (action.main && slot == ActionManager.ActionSlot.Main) {
+            player.action_manager.EquipAction(action, ActionManager.ActionSlot.Main);
 
-        UpdateBars();
+        } else if (action.alt && slot == ActionManager.ActionSlot.Alt) {
+            player.action_manager.EquipAction(action, ActionManager.ActionSlot.Alt);
+
+        } else if (action.move && slot == ActionManager.ActionSlot.Move) {
+            player.action_manager.EquipAction(action, ActionManager.ActionSlot.Move);
+        }
+        
+        UpdateEquiped();
     }
 }

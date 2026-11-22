@@ -3,33 +3,155 @@
 [ext_resource type="Texture2D" uid="uid://bv0475xjxjdyv" path="res://assets/UI/UI.png" id="1_35qv3"]
 [ext_resource type="Script" uid="uid://c8eo8ppwjcoax" path="res://scripts/UI/ActionMenuIcon.cs" id="1_n74pj"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fdm2o"]
-atlas = ExtResource("1_35qv3")
-region = Rect2(180, 0, 30, 30)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_u840f"]
-animations = []
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
-[node name="Action" type="Control" unique_id=1015271402 node_paths=PackedStringArray("background", "icon")]
-custom_minimum_size = Vector2(30, 30)
+[sub_resource type="AtlasTexture" id="AtlasTexture_3f1tx"]
+atlas = ExtResource("1_35qv3")
+region = Rect2(176, 82, 34, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n74pj"]
+atlas = ExtResource("1_35qv3")
+region = Rect2(176, 116, 34, 34)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_osrbl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3f1tx")
+}],
+"loop": 0,
+"name": &"SelectedA",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n74pj")
+}],
+"loop": 0,
+"name": &"SelectedB",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"default",
+"speed": 1.0
+}]
+
+[sub_resource type="Animation" id="Animation_n74pj"]
+resource_name = "Hover"
+length = 0.5000033594105393
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.735357, 0.735357, 0.735357, 1), Color(1.353256, 1.353256, 1.353256, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cursor:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_3f1tx"]
+resource_name = "Idle"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cursor:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_yx5xy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cursor:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yx5xy"]
+_data = {
+&"Hover": SubResource("Animation_n74pj"),
+&"Idle": SubResource("Animation_3f1tx"),
+&"RESET": SubResource("Animation_yx5xy")
+}
+
+[node name="Action" type="Control" unique_id=1015271402 node_paths=PackedStringArray("icon", "cursor", "animator")]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 30.0
-offset_bottom = 30.0
+offset_right = 32.0
+offset_bottom = 32.0
 script = ExtResource("1_n74pj")
-background = NodePath("Background")
 icon = NodePath("Icon")
-
-[node name="Background" type="TextureRect" parent="." unique_id=38206273]
-modulate = Color(1, 1, 1, 0.25)
-layout_mode = 0
-offset_right = 30.0
-offset_bottom = 30.0
-texture = SubResource("AtlasTexture_fdm2o")
-stretch_mode = 3
+cursor = NodePath("Cursor")
+animator = NodePath("Animator")
 
 [node name="Icon" type="AnimatedSprite2D" parent="." unique_id=118542045]
 z_index = 1
+position = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_u840f")
-animation = &""
 centered = false
+
+[node name="Cursor" type="AnimatedSprite2D" parent="." unique_id=1450151598]
+self_modulate = Color(1, 1, 1, 0)
+sprite_frames = SubResource("SpriteFrames_osrbl")
+animation = &"SelectedB"
+autoplay = "default"
+centered = false
+
+[node name="Animator" type="AnimationPlayer" parent="." unique_id=2091775473]
+libraries/ = SubResource("AnimationLibrary_yx5xy")
+autoplay = &"Idle"

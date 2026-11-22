@@ -119,6 +119,18 @@ tracks/7/keys = {
 "update": 1,
 "values": [&"Swing"]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Visual/AnimatedSprite2D:self_modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_6hsl8"]
 resource_name = "Swing1"
@@ -155,10 +167,10 @@ tracks/2/path = NodePath("Visual/AnimatedSprite2D:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.018000001, 0.040000003, 0.060000002, 0.3, 0.32000002, 0.34, 0.36),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.060000002, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3, 3, 2, 1, 0]
+"values": [1, 3, 3]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -220,6 +232,18 @@ tracks/7/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Visual/AnimatedSprite2D:self_modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.3, 0.36666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_em8f8"]
 resource_name = "Swing2"
@@ -256,10 +280,10 @@ tracks/2/path = NodePath("Visual/AnimatedSprite2D:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.018000001, 0.040000003, 0.060000002, 0.3, 0.32000002, 0.34, 0.36),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [0, 1, 2, 3, 3, 2, 1, 0]
+"values": [0]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -321,6 +345,18 @@ tracks/7/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Visual/AnimatedSprite2D:self_modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.28333333, 0.36666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_d2dut"]
 resource_name = "Swing3"
@@ -357,10 +393,10 @@ tracks/2/path = NodePath("Visual/AnimatedSprite2D:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.020000001, 0.040000003, 0.060000002, 0.40666667, 0.42666665, 0.4466667, 0.46666667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [0, 1, 2, 3, 3, 2, 1, 0]
+"values": [0]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -422,6 +458,18 @@ tracks/7/keys = {
 "update": 0,
 "values": [-4.5700564, -3.83257, -3.176193, -1.9792033717615696, -0.6492624817418904, -0.27855542, -0.01483401, 0.08382874]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Visual/AnimatedSprite2D:self_modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.4, 0.46666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_b5hx3"]
 resource_name = "SwingThrust"
@@ -458,10 +506,10 @@ tracks/2/path = NodePath("Visual/AnimatedSprite2D:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.35, 0.38333333, 0.41666666, 0.45),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [0, 1, 2, 3, 3, 2, 1, 0]
+"values": [0]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -523,6 +571,18 @@ tracks/7/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Visual/AnimatedSprite2D:self_modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.36666667, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_m6joc"]
 _data = {
@@ -537,13 +597,17 @@ _data = {
 atlas = ExtResource("3_d2dut")
 region = Rect2(0, 8, 31, 39)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ypxst"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_em8f8"]
+atlas = ExtResource("3_em8f8")
+region = Rect2(60, 120, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2dut"]
 atlas = ExtResource("3_em8f8")
 region = Rect2(90, 120, 30, 30)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_bukus"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_3jipm"]
 atlas = ExtResource("3_em8f8")
-region = Rect2(60, 120, 30, 30)
+region = Rect2(30, 120, 30, 30)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rduny"]
 atlas = ExtResource("3_em8f8")
@@ -553,14 +617,31 @@ region = Rect2(30, 120, 30, 30)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": null
+"texture": SubResource("AtlasTexture_em8f8")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ypxst")
+"texture": SubResource("AtlasTexture_d2dut")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bukus")
+"texture": SubResource("AtlasTexture_em8f8")
 }, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2dut")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_em8f8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2dut")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3jipm")
+}],
+"loop": 0,
+"name": &"Hit",
+"speed": 10.0
+}, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rduny")
 }],
@@ -588,8 +669,11 @@ particles = NodePath("Visual/Particles")
 visual = NodePath("Visual")
 logic_collider = NodePath("Visual/LogicCollider")
 name = "Tensoativo"
+id = 10
 info = "Dano: 1"
-description = "Sabão. Moléculas anfifílicas, com uma parte polar e outra apolar. Interagem com os lipídios da membrana celular desorganizando sua estrutura, podendo romper a célula. Ligam moléluculas polares (água) a apolares (óleo).
+description = "Detergentes e sabãos. 
+São moléculas anfifílicas, ou seja, com uma parte polar e outra apolar. Realizam o processo de emulsificação: misturar liquidos polares (água) com liquidos apolares (óleo).
+Interagem com os lipídios da membrana celular desorganizando sua estrutura, podendo romper a célula e matar o organismo. Por isso, são usados para desinfecção.
 "
 icon = SubResource("SpriteFrames_d6024")
 resource_cost = 0.5
@@ -609,6 +693,7 @@ texture = SubResource("AtlasTexture_b5hx3")
 visible = false
 sprite_frames = SubResource("SpriteFrames_fdm2o")
 animation = &"Swing"
+autoplay = "Swing"
 
 [node name="LogicCollider" type="Area2D" parent="Visual" unique_id=1337340132]
 visible = false

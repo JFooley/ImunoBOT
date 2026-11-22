@@ -21,8 +21,8 @@ public partial class ActionIcons : Control {
         Visible = true;
     }
     public override void _Process(double delta) {
-        UpdateResource(player.action_manager, player.action_manager.main_action, main_bar);
-        UpdateResource(player.action_manager, player.action_manager.alt_action, alt_bar);
+        UpdateResource(player.action_manager.main_action, main_bar);
+        UpdateResource(player.action_manager.alt_action, alt_bar);
 
         if (Input.IsActionJustPressed("Pause")) {
 			this.Visible = !this.Visible;
@@ -40,10 +40,10 @@ public partial class ActionIcons : Control {
         UpdateActionGroup(action, alt_action_icon);
     }
     private void UpdateActionGroup(Action action, AnimatedSprite2D action_icon) {
-        action_icon.SpriteFrames = action.icon;
+        action_icon.SpriteFrames = action?.icon;
     }
-    private void UpdateResource(ActionManager manager, Action action, TextureProgressBar bar) {
-        if (manager.avaliable.Count == 0) {
+    private void UpdateResource(Action action, TextureProgressBar bar) {
+        if (action == null) {
             bar.Value = 0;
             return;
         }

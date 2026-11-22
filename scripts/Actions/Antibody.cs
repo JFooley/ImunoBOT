@@ -4,6 +4,7 @@ using Godot;
 public partial class Antibody : Action {
     [Export] public PackedScene projectile;
     [Export] public int projectile_count = 10;
+    public List<ProjectileAntibody> active_projectiles = new List<ProjectileAntibody>{};
 
     public static Dictionary<Entity.CharacterType, int> antigen_count = new Dictionary<Entity.CharacterType, int>();
 
@@ -24,6 +25,8 @@ public partial class Antibody : Action {
             instance.Position = owner.Position;
             instance.SetAim(aim.Normalized());
             instance.SetAimRotation(instance, Vector2.FromAngle(angle_step * i));
+
+            active_projectiles.Add(instance);
 
             GetTree().Root.GetNode("Main/Entity").AddChild(instance); // Isso chama o Ready
         }

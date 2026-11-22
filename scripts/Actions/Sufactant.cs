@@ -112,6 +112,7 @@ public partial class Sufactant : Action {
                         target.health.Damage(obj.damage, shield_scale: obj.shield_damage_scale);
                     }
                     target.Velocity += obj.push_force / target.weight * (target.GlobalPosition - obj.sprite.GlobalPosition + (target.GlobalPosition - obj.bot.GlobalPosition)).Normalized();
+                    obj.sprite.Play("Hit");
                 }
             }
         }
@@ -134,6 +135,7 @@ public partial class Sufactant : Action {
                         target.health.Damage(obj.damage, shield_scale: obj.shield_damage_scale);
                     }
                     target.Velocity += obj.push_force * 2 / target.weight * (target.GlobalPosition - obj.sprite.GlobalPosition + (target.GlobalPosition - obj.bot.GlobalPosition)).Normalized();
+                    obj.sprite.Play("Hit");
                 }
             }
         }

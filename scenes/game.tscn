@@ -50,6 +50,7 @@ offset_top = 135.0
 offset_right = 240.0
 offset_bottom = 135.0
 player = NodePath("../../Entity/ImunoBot")
+metadata/_edit_horizontal_guides_ = [-79.0]
 
 [node name="Lifebar" parent="UI" unique_id=1068504159 node_paths=PackedStringArray("player") instance=ExtResource("5_iywne")]
 process_mode = 3

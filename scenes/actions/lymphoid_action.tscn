@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bvyrv4pon5ta"]
+
+[ext_resource type="Script" uid="uid://di4ch2ni4j4lo" path="res://scripts/Action.cs" id="1_hn5s7"]
+[ext_resource type="Texture2D" uid="uid://clllwlq6nengf" path="res://assets/actions/actions.png" id="2_m573d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hn5s7"]
+atlas = ExtResource("2_m573d")
+region = Rect2(30, 90, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tpqbp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hn5s7")
+}],
+"loop": 1,
+"name": &"Icon",
+"speed": 5.0
+}]
+
+[node name="Lymphoid" type="Node2D" unique_id=1188291660]
+script = ExtResource("1_hn5s7")
+name = "Progenitória Linfóide"
+id = 2
+info = "Célula progenitória"
+description = "INSERIR TEXTO"
+icon = SubResource("SpriteFrames_tpqbp")
+on_activation = false
+main = false
+alt = false
+move = false

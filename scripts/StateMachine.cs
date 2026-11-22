@@ -4,6 +4,7 @@ using Godot;
 public partial class StateMachine : Node {
     private Dictionary<string, State> states = new();
     public State current_state;
+    public State last_state;
 
     [Signal] public delegate void StateChangedEventHandler();
 
@@ -37,6 +38,7 @@ public partial class StateMachine : Node {
     public void ChangeState(string state) {
         if (!states.ContainsKey(state)) return;
         current_state?.Exit();
+        last_state = current_state;
         current_state = states[state];
         current_state.Enter();
 

@@ -2,6 +2,7 @@ using Godot;
 
 public partial class Action : Node2D {
     [Export] public string name;
+    [Export] public int id;
     [Export(PropertyHint.MultilineText)] public string info;
     [Export(PropertyHint.MultilineText)] public string description;
     [Export] public SpriteFrames icon;
@@ -17,6 +18,7 @@ public partial class Action : Node2D {
 
     [Export] public bool main = true;
     [Export] public bool alt = true;
+    [Export] public bool move = false;
 
     public override void _Process(double delta) {
         this.RechargeResource(delta);

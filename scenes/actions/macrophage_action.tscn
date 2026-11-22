@@ -23,9 +23,12 @@ animations = [{
 script = ExtResource("1_b1gtn")
 projectile = ExtResource("2_uywi7")
 name = "Macrofago"
+id = 4
 info = "Dano: 5
 Recarga: 1s (1s)"
-description = "Leucócitos de defesa lenta do sistema imunológico. Atuam na resposta imunológica através da fagocitose e digestão dos invasores. Também são capazes de eliminar células mortas e corpos estranhos."
+description = "Leucócitos de defesa lenta do sistema imunológico. 
+Atuam na resposta imunológica através da fagocitose e digestão dos invasores. 
+Também são capazes de eliminar células mortas e corpos estranhos."
 icon = SubResource("SpriteFrames_uywi7")
 resource_cost = 1.0
 max_resource = 1.0

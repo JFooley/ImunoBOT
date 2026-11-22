@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://ca44sf4qnhtse"]
+
+[ext_resource type="Script" uid="uid://di4ch2ni4j4lo" path="res://scripts/Action.cs" id="1_3o7ae"]
+[ext_resource type="Texture2D" uid="uid://clllwlq6nengf" path="res://assets/actions/actions.png" id="3_72isg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wavla"]
+atlas = ExtResource("3_72isg")
+region = Rect2(0, 90, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tpqbp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wavla")
+}],
+"loop": 1,
+"name": &"Icon",
+"speed": 5.0
+}]
+
+[node name="Stem" type="Node2D" unique_id=1188291660]
+script = ExtResource("1_3o7ae")
+name = "Célula-tronco"
+info = "Célula coringa"
+description = "INSERIR TEXTO"
+icon = SubResource("SpriteFrames_tpqbp")
+on_activation = false
+main = false
+alt = false
+move = false

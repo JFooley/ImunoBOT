@@ -41,6 +41,7 @@ public partial class ProjectileEusinophil : Projectile {
 
         public override void Enter() {
             projectile.sprite.Play("Spawn");
+            projectile.movement.gravity_scaling = 0.8f;
         }
         public override void OnAnimationFinished() {
             projectile.state.ChangeState("Fly");

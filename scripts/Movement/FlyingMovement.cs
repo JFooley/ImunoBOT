@@ -2,13 +2,14 @@ using Godot;
 
 public partial class FlyingMovement : Movement {
     [Export] public bool gravity_enabled = false;
+    public float gravity_scaling = 1f;
 
     public override void _Ready() {
         body = GetParent().GetParent<CharacterBody2D>();
     }
     public override void _PhysicsProcess(double delta) {
         if (gravity_enabled) {
-            body.Velocity += body.GetGravity() * (float)delta;
+            body.Velocity += body.GetGravity() * (float)delta * gravity_scaling;
         }
 
         body.MoveAndSlide();

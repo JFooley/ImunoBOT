@@ -53,18 +53,13 @@ public partial class Flagellar : Action {
         }
     }
     public void TurnOnAndOff() {
-        if (player.state.current_state is ImunoBot.Idle && this.animator.Animation == "Off") {
+        if (player.state.current_state is ImunoBot.Idle && player.action_manager.move_action == this && this.animator.Animation == "Off") {
             this.animator.Play("On");
-        } else if (player.state.current_state is ImunoBot.Death && this.animator.Animation != "Off") {
+        } else if ((player.action_manager.move_action != this || player.state.current_state is ImunoBot.Death) && this.animator.Animation != "Off") {
             this.animator.Play("Off");
         }
     }
 
-    public override void Passive(Character owner, Vector2 aim, Vector2 position) {
-        if (Input.IsActionJustPressed("Dash") && player.state.current_state.free) {
-            OnActivation(owner, aim, position);
-        }
-    }
     public override void OnActivation(Character owner, Vector2 aim, Vector2 position) {
         if (animator.Animation == "Idle" && UseIfAvaliable()) {
             direction = aim;
