@@ -1,0 +1,337 @@
+[gd_scene format=3 uid="uid://c71bu4t2735aj"]
+
+[ext_resource type="Script" uid="uid://bw3yksd5j60u2" path="res://scripts/UI/PauseMenu.cs" id="1_feath"]
+[ext_resource type="Texture2D" uid="uid://df5lq24hoxwc3" path="res://assets/UI/pause_bg.png" id="1_fsae6"]
+[ext_resource type="LabelSettings" uid="uid://c7s4d3cotpo1j" path="res://assets/fonts/Titles.tres" id="2_6q0ex"]
+[ext_resource type="LabelSettings" uid="uid://cqk26qjsdaxa0" path="res://assets/fonts/SubTitle.tres" id="3_4r2wj"]
+[ext_resource type="FontFile" uid="uid://dlxfqkefdlca6" path="res://assets/fonts/Text.fnt" id="3_w67w4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_sipkl"]
+line_spacing = 1.0
+font = ExtResource("3_w67w4")
+font_size = 8
+shadow_color = Color(0.16470589, 0.16078432, 0.27450982, 1)
+
+[sub_resource type="Animation" id="Animation_xovtl"]
+resource_name = "GameSaved"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Info:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Info:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 2.75, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Info:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": ["Não pode salvar nesse momento", ""]
+}
+
+[sub_resource type="Animation" id="Animation_w67w4"]
+resource_name = "Open"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Info:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_eir0s"]
+resource_name = "GameSaved"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Info:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Info:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 2.75, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Info:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": ["Carregando ultimo jogo salvo", ""]
+}
+
+[sub_resource type="Animation" id="Animation_sipkl"]
+resource_name = "GameSaved"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Info:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Info:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 2.75, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Info:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": ["Jogo salvo", ""]
+}
+
+[sub_resource type="Animation" id="Animation_feath"]
+resource_name = "Open"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Info:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_3pfkw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Info:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sipkl"]
+_data = {
+&"CantSave": SubResource("Animation_xovtl"),
+&"Close": SubResource("Animation_w67w4"),
+&"GameLoading": SubResource("Animation_eir0s"),
+&"GameSaved": SubResource("Animation_sipkl"),
+&"Open": SubResource("Animation_feath"),
+&"RESET": SubResource("Animation_3pfkw")
+}
+
+[node name="PauseMenu" type="Control" unique_id=2010024850 node_paths=PackedStringArray("animator", "resume", "save", "load", "exit")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+offset_left = 240.0
+offset_top = 135.0
+offset_right = 240.0
+offset_bottom = 135.0
+script = ExtResource("1_feath")
+animator = NodePath("Animator")
+resume = NodePath("Options/Resume")
+save = NodePath("Options/Save")
+load = NodePath("Options/Load")
+exit = NodePath("Options/Exit")
+metadata/_edit_vertical_guides_ = [148.0, 332.0]
+
+[node name="Title" type="Label" parent="." unique_id=810366031]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.042000003
+anchor_top = -0.033
+anchor_right = 0.042000003
+anchor_bottom = -0.017
+offset_left = -92.0
+offset_top = -33.0
+offset_right = 92.0
+offset_bottom = -15.0
+text = "Pausa"
+label_settings = ExtResource("2_6q0ex")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Info" type="Label" parent="." unique_id=906618678]
+self_modulate = Color(0, 0, 0, 0)
+layout_mode = 0
+offset_left = -92.0
+offset_top = 54.0
+offset_right = 92.0
+offset_bottom = 65.00003
+label_settings = SubResource("LabelSettings_sipkl")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Options" type="Control" parent="." unique_id=1843679476]
+anchors_preset = 0
+
+[node name="Resume" type="Label" parent="Options" unique_id=1505585450]
+self_modulate = Color(0.16470589, 0.16078432, 0.27450982, 1)
+layout_mode = 0
+offset_left = -92.0
+offset_top = -11.0
+offset_right = 92.0
+text = "Resumir"
+label_settings = ExtResource("3_4r2wj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Save" type="Label" parent="Options" unique_id=167978193]
+self_modulate = Color(0.16470589, 0.16078432, 0.27450982, 1)
+layout_mode = 0
+offset_left = -92.0
+offset_right = 92.0
+offset_bottom = 11.0
+text = "Salvar"
+label_settings = ExtResource("3_4r2wj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Load" type="Label" parent="Options" unique_id=1943192233]
+self_modulate = Color(0.16470589, 0.16078432, 0.27450982, 1)
+layout_mode = 0
+offset_left = -92.0
+offset_top = 11.0
+offset_right = 92.0
+offset_bottom = 22.0
+text = "Carregar ultimo salvamento"
+label_settings = ExtResource("3_4r2wj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Exit" type="Label" parent="Options" unique_id=654216266]
+self_modulate = Color(0.16470589, 0.16078432, 0.27450982, 1)
+layout_mode = 0
+offset_left = -92.0
+offset_top = 22.0
+offset_right = 92.0
+offset_bottom = 33.0
+text = "Menu principal"
+label_settings = ExtResource("3_4r2wj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1003754274]
+z_index = -1
+texture = ExtResource("1_fsae6")
+
+[node name="Animator" type="AnimationPlayer" parent="." unique_id=1449287502]
+libraries/ = SubResource("AnimationLibrary_sipkl")

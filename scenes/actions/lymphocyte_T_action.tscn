@@ -26,8 +26,8 @@ projectile_count = 1
 name = "Linfócito T"
 id = 6
 info = "Dano: 1
-Recarga: 5s (5s)"
+Recarga: 1s (1s)"
 description = "INSERIR O TEXTO"
 icon = SubResource("SpriteFrames_u5sy4")
-resource_cost = 5.0
-max_resource = 5.0
+resource_cost = 1.0
+max_resource = 1.0

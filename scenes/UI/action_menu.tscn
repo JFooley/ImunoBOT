@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dokeu8703k0et" path="res://scripts/UI/ActionMenu.cs" id="1_lcg35"]
 [ext_resource type="Texture2D" uid="uid://du6ne8enu8tro" path="res://assets/UI/inventory_bg.png" id="1_qqoll"]
 [ext_resource type="LabelSettings" uid="uid://c7s4d3cotpo1j" path="res://assets/fonts/Titles.tres" id="2_hk778"]
-[ext_resource type="LabelSettings" uid="uid://cqk26qjsdaxa0" path="res://assets/fonts/SubTitle.tres" id="4_r5wb2"]
 [ext_resource type="FontFile" uid="uid://g5ldoxuj30kt" path="res://assets/fonts/Title.fnt" id="5_8nahc"]
 [ext_resource type="FontFile" uid="uid://dlxfqkefdlca6" path="res://assets/fonts/Text.fnt" id="5_r5wb2"]
 [ext_resource type="PackedScene" uid="uid://dll0fqal5rm3f" path="res://scenes/UI/action_menu_icon.tscn" id="6_r5wb2"]
@@ -25,6 +24,11 @@ animations = [{
 font = ExtResource("5_8nahc")
 font_color = Color(0.9098039, 0.9098039, 0.85882354, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_ioq0r"]
+font = ExtResource("5_r5wb2")
+font_size = 8
+font_color = Color(0.8627451, 1, 0, 1)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_osrbl"]
 animations = [{
 "frames": [{
@@ -36,26 +40,103 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Animation" id="Animation_ioq0r"]
+resource_name = "Idle"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(240, 135), Vector2(240, -365)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
 [sub_resource type="Animation" id="Animation_osrbl"]
 resource_name = "Idle"
-length = 0.66667003476955
-loop_mode = 2
-
-[sub_resource type="Animation" id="Animation_8nahc"]
-length = 0.001
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(240, -365), Vector2(240, 135)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0vb1n"]
 _data = {
-&"Idle": SubResource("Animation_osrbl"),
-&"RESET": SubResource("Animation_8nahc")
+&"Close": SubResource("Animation_ioq0r"),
+&"Open": SubResource("Animation_osrbl")
 }
 
-[node name="ActionMenu" type="Control" unique_id=2077642486 node_paths=PackedStringArray("main_action_icon", "alt_action_icon", "move_action_icon", "icon", "title", "info", "description", "stem0", "stem1", "stem2", "mie0", "mie1", "mie2", "lymp0", "lymp1", "lymp2", "other0", "other1", "other2", "other3")]
+[node name="ActionMenu" type="Control" unique_id=2077642486 node_paths=PackedStringArray("animator", "main_action_icon", "alt_action_icon", "move_action_icon", "icon", "title", "info", "description", "stem0", "stem1", "stem2", "mie0", "mie1", "mie2", "lymp0", "lymp1", "lymp2", "other0", "other1", "other2", "other3")]
 texture_filter = 1
 texture_repeat = 1
 layout_mode = 3
 anchors_preset = 0
+offset_left = 240.0
+offset_top = 135.0
+offset_right = 240.0
+offset_bottom = 135.0
 script = ExtResource("1_lcg35")
+animator = NodePath("Animator")
 main_action_icon = NodePath("Character/IconMain")
 alt_action_icon = NodePath("Character/IconAlt")
 move_action_icon = NodePath("Character/IconPass")
@@ -86,9 +167,9 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -156.0
-offset_top = -111.0
+offset_top = -114.0
 offset_right = 156.0
-offset_bottom = -93.0
+offset_bottom = -96.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 16
@@ -101,13 +182,13 @@ text_overrun_behavior = 3
 
 [node name="InfoContainer" type="Control" parent="." unique_id=457848695]
 anchors_preset = 0
-offset_top = -79.0
+offset_top = -96.0
 offset_right = 209.0
-offset_bottom = 101.0
+offset_bottom = 109.0
 
 [node name="Icon" type="AnimatedSprite2D" parent="InfoContainer" unique_id=101653996]
 z_index = 1
-position = Vector2(28, 14)
+position = Vector2(28, 28)
 sprite_frames = SubResource("SpriteFrames_fdm2o")
 animation = &"new_animation"
 
@@ -121,9 +202,9 @@ anchor_top = -0.039
 anchor_right = 0.98
 anchor_bottom = 0.061000004
 offset_left = -0.04100418
-offset_top = 0.01999998
+offset_top = 14.02
 offset_right = 0.3039856
-offset_bottom = 0.019999504
+offset_bottom = 14.019999
 theme_override_font_sizes/font_size = 16
 text = "Name"
 label_settings = SubResource("LabelSettings_osrbl")
@@ -141,13 +222,13 @@ anchor_top = 0.056
 anchor_right = 0.98
 anchor_bottom = 0.194
 offset_left = -0.04100418
-offset_top = -0.07999992
+offset_top = 13.920001
 offset_right = 0.3039856
-offset_bottom = 0.07999802
+offset_bottom = 14.079998
 theme_override_font_sizes/font_size = 16
 text = "Damage: +1
 Cost: 1.5s (3s)"
-label_settings = ExtResource("4_r5wb2")
+label_settings = SubResource("LabelSettings_ioq0r")
 vertical_alignment = 2
 clip_text = true
 text_overrun_behavior = 3
@@ -158,13 +239,13 @@ texture_repeat = 1
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.025
-anchor_top = 0.23900001
+anchor_top = 0.273
 anchor_right = 0.98100007
-anchor_bottom = 1.033
+anchor_bottom = 0.9850001
 offset_left = -0.05000019
-offset_top = -0.020000458
+offset_top = 0.0099983215
 offset_right = -0.09899902
-offset_bottom = 0.05999756
+offset_bottom = 0.07498169
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/default_color = Color(0.9098039, 0.9098039, 0.85882354, 1)
@@ -182,199 +263,186 @@ justification_flags = 107
 [node name="ActionsContainer" type="Control" parent="." unique_id=1889305880]
 anchors_preset = 0
 offset_left = -209.0
-offset_top = -14.0
+offset_top = -17.0
 offset_right = -6.0
-offset_bottom = 112.0
+offset_bottom = 109.0
 
 [node name="Stem0" parent="ActionsContainer" unique_id=1015271402 instance=ExtResource("6_r5wb2")]
-custom_minimum_size = Vector2(34, 34)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.41900003
 anchor_right = 0.57600003
 anchor_bottom = 0.254
-offset_left = -1.0570068
-offset_top = -1.0
-offset_right = 1.071991
-offset_bottom = 0.9959984
+offset_left = 15.942993
+offset_top = 16.0
+offset_right = -15.928009
+offset_bottom = -16.004002
 
 [node name="Stem1" parent="ActionsContainer" unique_id=64123227 instance=ExtResource("6_r5wb2")]
-custom_minimum_size = Vector2(34, 34)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.16700001
 anchor_top = 0.056
 anchor_right = 0.32500002
 anchor_bottom = 0.31
-offset_left = -0.901001
-offset_top = -1.0560002
-offset_right = 1.0249939
-offset_bottom = 0.9399986
+offset_left = 16.098999
+offset_top = 15.944
+offset_right = -15.975006
+offset_bottom = -16.060001
 action_id = 1
 
 [node name="Stem2" parent="ActionsContainer" unique_id=220114295 instance=ExtResource("6_r5wb2")]
-custom_minimum_size = Vector2(34, 34)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.67
 anchor_top = 0.056
 anchor_right = 0.82800007
 anchor_bottom = 0.31
-offset_left = -1.0100098
-offset_top = -1.0560002
-offset_right = 0.9159851
-offset_bottom = 0.9399986
+offset_left = 15.98999
+offset_top = 15.944
+offset_right = -16.084015
+offset_bottom = -16.060001
 action_id = 2
 
 [node name="mie0" parent="ActionsContainer" unique_id=972088619 instance=ExtResource("6_r5wb2")]
-custom_minimum_size = Vector2(34, 34)
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.38900003
 anchor_right = 0.158
 anchor_bottom = 0.643
-offset_left = -1.0
-offset_top = -1.0140038
-offset_right = 0.9259987
-offset_bottom = 0.98200226
+offset_left = 16.0
+offset_top = 15.985996
+offset_right = -16.074001
+offset_bottom = -16.017998
 action_id = 3
 
 [node name="mie1" parent="ActionsContainer" unique_id=961724040 instance=ExtResource("6_r5wb2")]
-custom_minimum_size = Vector2(34, 34)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.16700001
 anchor_top = 0.38900003
 anchor_right = 0.32500002
 anchor_bottom = 0.643
-offset_left = -0.901001
-offset_top = -1.0140038
-offset_right = 1.0249939
-offset_bottom = 0.98200226
+offset_left = 16.098999
+offset_top = 15.985996
+offset_right = -15.975006
+offset_bottom = -16.017998
 action_id = 4
 
 [node name="mie2" parent="ActionsContainer" unique_id=1826166945 instance=ExtResource("6_r5wb2")]
-custom_minimum_size = Vector2(34, 34)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.335
 anchor_top = 0.38900003
 anchor_right = 0.49300003
 anchor_bottom = 0.643
-offset_left = -1.0050049
-offset_top = -1.0140038
-offset_right = 0.92099
-offset_bottom = 0.98200226
+offset_left = 15.994995
+offset_top = 15.985996
+offset_right = -16.07901
+offset_bottom = -16.017998
 action_id = 5
 
 [node name="lymp0" parent="ActionsContainer" unique_id=1503322100 instance=ExtResource("6_r5wb2")]
-custom_minimum_size = Vector2(34, 34)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.50200003
 anchor_top = 0.38900003
 anchor_right = 0.66
 anchor_bottom = 0.643
-offset_left = -0.90600586
-offset_top = -1.0140038
-offset_right = 1.019989
-offset_bottom = 0.98200226
+offset_left = 16.093994
+offset_top = 15.985996
+offset_right = -15.980011
+offset_bottom = -16.017998
 action_id = 6
 
 [node name="lymp1" parent="ActionsContainer" unique_id=72324812 instance=ExtResource("6_r5wb2")]
-custom_minimum_size = Vector2(34, 34)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.67
 anchor_top = 0.38900003
 anchor_right = 0.82800007
 anchor_bottom = 0.643
-offset_left = -1.0100098
-offset_top = -1.0140038
-offset_right = 0.9159851
-offset_bottom = 0.98200226
+offset_left = 15.98999
+offset_top = 15.985996
+offset_right = -16.084015
+offset_bottom = -16.017998
 action_id = 7
 
 [node name="lymp2" parent="ActionsContainer" unique_id=871547790 instance=ExtResource("6_r5wb2")]
-custom_minimum_size = Vector2(34, 34)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.837
 anchor_top = 0.38900003
 anchor_right = 0.99500006
 anchor_bottom = 0.643
-offset_left = -0.9109955
-offset_top = -1.0140038
-offset_right = 1.0149841
-offset_bottom = 0.98200226
+offset_left = 16.089005
+offset_top = 15.985996
+offset_right = -15.985016
+offset_bottom = -16.017998
 action_id = 8
 
 [node name="other0" parent="ActionsContainer" unique_id=808419728 instance=ExtResource("6_r5wb2")]
-custom_minimum_size = Vector2(34, 34)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.13800001
 anchor_top = 0.72200006
 anchor_right = 0.296
 anchor_bottom = 0.9760001
-offset_left = -1.0140018
-offset_top = -0.97200775
-offset_right = 0.91199875
-offset_bottom = 1.0239944
+offset_left = 15.985998
+offset_top = 16.027992
+offset_right = -16.088001
+offset_bottom = -15.976006
 action_id = 9
 A_type = false
 
 [node name="other1" parent="ActionsContainer" unique_id=1672719101 instance=ExtResource("6_r5wb2")]
-custom_minimum_size = Vector2(34, 34)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.32500002
 anchor_top = 0.72200006
 anchor_right = 0.483
 anchor_bottom = 0.9760001
-offset_left = -0.9750061
-offset_top = -0.97200775
-offset_right = 0.9509964
-offset_bottom = 1.0239944
+offset_left = 16.024994
+offset_top = 16.027992
+offset_right = -16.049004
+offset_bottom = -15.976006
 action_id = 10
 A_type = false
 
 [node name="other2" parent="ActionsContainer" unique_id=612798221 instance=ExtResource("6_r5wb2")]
-custom_minimum_size = Vector2(34, 34)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.512
 anchor_top = 0.72200006
 anchor_right = 0.67
 anchor_bottom = 0.9760001
-offset_left = -0.93600464
-offset_top = -0.97200775
-offset_right = 0.98999023
-offset_bottom = 1.0239944
+offset_left = 16.063995
+offset_top = 16.027992
+offset_right = -16.01001
+offset_bottom = -15.976006
 action_id = 11
 A_type = false
 
 [node name="other3" parent="ActionsContainer" unique_id=2045292783 instance=ExtResource("6_r5wb2")]
-custom_minimum_size = Vector2(34, 34)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.70000005
 anchor_top = 0.72200006
 anchor_right = 0.85700005
 anchor_bottom = 0.9760001
-offset_left = -1.1000061
-offset_top = -0.97200775
-offset_right = 1.0289917
-offset_bottom = 1.0239944
+offset_left = 15.899994
+offset_top = 16.027992
+offset_right = -15.971008
+offset_bottom = -15.976006
 action_id = 12
 A_type = false
 
 [node name="Character" type="Control" parent="." unique_id=2143531916]
 anchors_preset = 0
 offset_left = -209.0
-offset_top = -93.0
+offset_top = -96.0
 offset_right = -6.0
-offset_bottom = -17.0
+offset_bottom = -20.0
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Character" unique_id=657836719]
 position = Vector2(101, 34)
@@ -448,13 +516,13 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -220.0
-offset_top = -105.5
+offset_top = -120.0
 offset_right = 220.0
-offset_bottom = 111.5
+offset_bottom = 120.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_qqoll")
-metadata/_edit_lock_ = true
 
 [node name="Animator" type="AnimationPlayer" parent="." unique_id=1139735157]
+root_motion_local = true
 libraries/ = SubResource("AnimationLibrary_0vb1n")

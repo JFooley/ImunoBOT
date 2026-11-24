@@ -20,7 +20,7 @@ animations = [{
 
 [node name="Myeloid" type="Node2D" unique_id=1188291660]
 script = ExtResource("1_jatw5")
-name = "Progenitória Miéloide"
+name = "Progenitória Mielóide"
 id = 1
 info = "Célula progenitória"
 description = "INSERIR TEXTO"
@@ -28,4 +28,3 @@ icon = SubResource("SpriteFrames_tpqbp")
 on_activation = false
 main = false
 alt = false
-move = false

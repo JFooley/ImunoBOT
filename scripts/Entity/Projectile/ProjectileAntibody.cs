@@ -55,7 +55,7 @@ public partial class ProjectileAntibody : Projectile {
             projectile.movement.Stop();
         }
         public override void OnLogicCollision(Area2D area) {
-            if (FindCharacter(area) is Character target && target.team != projectile.owner.team  && !target.health.invincible) {
+            if (FindCharacter(area) is Character target && target.team != projectile.owner.team) {
                 if (target.type is CharacterType.Fungi or CharacterType.BacteriaPlus or CharacterType.BacteriaMinus or CharacterType.VirusEnv or CharacterType.Virus or CharacterType.Parasite) {
                     projectile.target = target;
                     projectile.CallDeferred(Node.MethodName.Reparent, target);

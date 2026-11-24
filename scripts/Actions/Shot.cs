@@ -11,14 +11,14 @@ public partial class Shot : Action {
         aim.Y *= Y_axis_bias;
 
         for (int i = 0; i < projectile_count; i++) {
-            var instance = projectile.Instantiate<Projectile>();
-
-            instance.SetOwner(owner);
-            instance.GlobalPosition = position + aim.Normalized() * (fixed_offset + increasing_offset * i);
-            instance.GlobalRotation = aim.Angle();
-            instance.SetAim(aim.Normalized());
-
-            GetTree().Root.GetNode("Main/Entity").AddChild(instance); // Isso chama o Ready, por isso deixar por ultimo
+            SceneManager.InstantiateEntity<Projectile>(
+                projectile,
+                instance => {
+                    instance.SetOwner(owner);
+                    instance.GlobalPosition = position + aim.Normalized() * (fixed_offset + increasing_offset * i);
+                    instance.GlobalRotation = aim.Angle();
+                    instance.SetAim(aim.Normalized());
+                });
         }
     }
 

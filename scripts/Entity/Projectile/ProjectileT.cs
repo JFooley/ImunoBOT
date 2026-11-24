@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using Godot;
 
 public partial class ProjectileT : Projectile {
-    [Export] public float damage = 0f;
-    [Export] public float shield_damage = 5f;
+    [Export] public float damage = 1f;
+    [Export] public float shield_damage = 1f;
     [Export] public float speed = 100f;
     [Export] public float acceleration = 1000f;
 
@@ -47,7 +47,7 @@ public partial class ProjectileT : Projectile {
             projectile.state.ChangeState("Fly");
         }
         public override void OnLogicCollision(Area2D area) {
-            if (FindCharacter(area) is Character target && target.team != projectile.owner.team && !target.health.invincible) {
+            if (FindCharacter(area) is Character target && target.team != projectile.owner.team) {
                 projectile.state.ChangeState("Hit");
                 if (target.type is CharacterType.InfectedCell) target.health.Damage(projectile.damage);
             }
@@ -72,9 +72,12 @@ public partial class ProjectileT : Projectile {
             projectile.movement.Stop();
         }
         public override void OnLogicCollision(Area2D area) {
-            if (FindCharacter(area) is Character target && target.team != projectile.owner.team && !target.health.invincible) {
+            if (FindCharacter(area) is Character target && target.team != projectile.owner.team) {
                 projectile.state.ChangeState("Hit");
-                target.health.Damage(projectile.damage);
+
+                if (target.type is CharacterType.Fungi or CharacterType.BacteriaPlus or CharacterType.BacteriaMinus or CharacterType.VirusEnv or CharacterType.Virus) {
+                    target.health.Damage(projectile.damage);
+                }
             }
         }
         public override void OnPhysicsCollision(Node2D body) {

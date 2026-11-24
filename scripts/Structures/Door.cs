@@ -39,7 +39,6 @@ public partial class Door : Area2D {
 
 		this.Connect(Door.SignalName.BodyEntered, Callable.From<Node2D>(OnBodyEntered));
 	}
-
 	public override void _Draw() {
 		if (!Engine.IsEditorHint()) return;
 
@@ -99,5 +98,7 @@ public partial class Door : Area2D {
 			: -Mathf.Sign(player_x_offset) * Mathf.Abs(spawn_offset.X);
 		Vector2 player_offset = new(spawn_x_offset, player_y_offset);
 		RoomManager.LoadNextRoom(next_room, player_offset, next_door_id);
+
+		DataManager.UpdateMap(next_room, next_door_id, player_offset);
 	}
 }

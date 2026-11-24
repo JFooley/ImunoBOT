@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 public partial class Lifebar : Control {
 	[Export] public ImunoBot player;
+	[Export] public AnimationPlayer animator;
+
 	public List<AnimatedSprite2D> points;
 	public Health info => player.health;
 	private int previous_life = -1;
@@ -10,6 +12,8 @@ public partial class Lifebar : Control {
 	private int previous_max = -1;
 
 	public override void _Ready() {
+		ProcessMode = ProcessModeEnum.Always;
+		Visible = true;
 		points = new List<AnimatedSprite2D>();
 
 		foreach (Node child in GetNode<Node2D>("Points").GetChildren()) {
@@ -25,14 +29,6 @@ public partial class Lifebar : Control {
 
 		Visible = true;
 	}
-
-    public override void _Process(double delta) {
-        if (Input.IsActionJustPressed("Pause")) {
-			this.Visible = !this.Visible;
-		}
-    }
-
-
 	public void UpdateValue() {
 		int life = info.life_points;
 		int shield = info.shield;
@@ -55,6 +51,9 @@ public partial class Lifebar : Control {
 		previous_life = life;
 		previous_shield = shield;
 		previous_max = max;
+	}
+	public void SetHudVisible(bool visible) {
+		animator.Play(visible ? "Open" : "Close");
 	}
 	private string GetPointState(int index, int life, int shield, int max) {
 		if (index >= max) return "Disabled";

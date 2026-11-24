@@ -6,6 +6,11 @@ using GodotPlugins.Game;
 public partial class ActionManager : Node {
     public Character owner;
     public List<Action> avaliable;
+    public List<int> actions_ids => avaliable.Select(action => action.id).ToList();
+    public List<string> actions_paths => avaliable
+        .Select(action => action.SceneFilePath)
+        .Where(path => !string.IsNullOrEmpty(path))
+        .ToList();
 
     public Action main_action => GetEquippedAction(main_current);
     public Action alt_action => GetEquippedAction(alt_current);
@@ -35,13 +40,47 @@ public partial class ActionManager : Node {
             action.Setup(owner);
         } 
     }
+    public void ResetRuntimeState() {
+        foreach (Action action in avaliable) {
+            action.ResetRuntimeState();
+        }
+    }
     public void AddAction(Action action) {
         if (action == null || avaliable.Contains(action)) return;
 
         avaliable.Add(action);
         AddChild(action);
+        action.Setup(owner);
 
         EmitSignal(SignalName.ActionListChanged);
+    }
+    public Action AddAction(string scenePath) {
+        if (string.IsNullOrEmpty(scenePath)) return null;
+
+        PackedScene packedScene = GD.Load<PackedScene>(scenePath);
+        if (packedScene == null) {
+            GD.PrintErr($"Não foi possível carregar a action: {scenePath}");
+            return null;
+        }
+
+        Action action = packedScene.Instantiate<Action>();
+        if (action == null) {
+            GD.PrintErr($"A packed scene não contém uma Action: {scenePath}");
+            return null;
+        }
+
+        AddAction(action);
+        return action;
+    }
+    public void RestoreActions(List<string> actionPaths) {
+        foreach (Action action in avaliable.ToArray()) {
+            avaliable.Remove(action);
+            action.QueueFree();
+        }
+
+        foreach (string actionPath in actionPaths ?? new List<string>()) {
+            AddAction(actionPath);
+        }
     }
     public bool EquipAction(Action action, ActionSlot slot) {
         if (action == null || !avaliable.Contains(action) || !CanEquipInSlot(action, slot)) return false;
@@ -49,6 +88,15 @@ public partial class ActionManager : Node {
         SetEquippedIndex(slot, avaliable.IndexOf(action));
 
         return true;
+    }
+    public void RestoreEquippedActions(string mainActionPath, string altActionPath, string moveActionPath) {
+        SetEquippedIndex(ActionSlot.Main, -1);
+        SetEquippedIndex(ActionSlot.Alt, -1);
+        SetEquippedIndex(ActionSlot.Move, -1);
+
+        EquipAction(avaliable.FirstOrDefault(action => action.SceneFilePath == mainActionPath), ActionSlot.Main);
+        EquipAction(avaliable.FirstOrDefault(action => action.SceneFilePath == altActionPath), ActionSlot.Alt);
+        EquipAction(avaliable.FirstOrDefault(action => action.SceneFilePath == moveActionPath), ActionSlot.Move);
     }
     private Action GetEquippedAction(int index) {
         return index >= 0 && index < avaliable.Count ? avaliable[index] : null;

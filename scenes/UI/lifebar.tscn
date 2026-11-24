@@ -2,68 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://bv0475xjxjdyv" path="res://assets/UI/UI.png" id="1_txhv6"]
 [ext_resource type="Script" uid="uid://cq3rgeaa1mac1" path="res://scripts/UI/Lifebar.cs" id="1_txi7d"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_txi7d"]
-atlas = ExtResource("1_txhv6")
-region = Rect2(150, 30, 30, 30)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_syemq"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_txi7d")
-}],
-"loop": 0,
-"name": &"default",
-"speed": 1.0
-}]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_te0j1"]
-atlas = ExtResource("1_txhv6")
-region = Rect2(0, 30, 30, 30)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_k7w2f"]
-atlas = ExtResource("1_txhv6")
-region = Rect2(30, 30, 30, 30)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_orbk1"]
-atlas = ExtResource("1_txhv6")
-region = Rect2(60, 30, 30, 30)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h2vl6"]
-atlas = ExtResource("1_txhv6")
-region = Rect2(90, 30, 30, 30)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ee7ln"]
-atlas = ExtResource("1_txhv6")
-region = Rect2(120, 30, 30, 30)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_3c2fn"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_te0j1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_k7w2f")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_orbk1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_h2vl6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ee7ln")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
+[ext_resource type="SpriteFrames" uid="uid://ch525id1iqn7f" path="res://assets/UI/LifeIcon.tres" id="2_te0j1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hbwxu"]
 atlas = ExtResource("1_txhv6")
-region = Rect2(150, 30, 30, 30)
+region = Rect2(150, 0, 30, 30)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vdkud"]
 atlas = ExtResource("1_txhv6")
@@ -168,23 +111,87 @@ animations = [{
 "speed": 1.0
 }]
 
-[node name="Lifebar" type="Control" unique_id=47163052]
+[sub_resource type="Animation" id="Animation_te0j1"]
+resource_name = "Open"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_txi7d"]
+resource_name = "Open"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k7w2f"]
+_data = {
+&"Close": SubResource("Animation_te0j1"),
+&"Open": SubResource("Animation_txi7d")
+}
+
+[node name="Lifebar" type="Control" unique_id=47163052 node_paths=PackedStringArray("animator")]
 z_index = 10
 layout_mode = 3
 anchor_right = 0.15300001
 anchor_bottom = 0.028
 offset_right = -4.76001
 script = ExtResource("1_txi7d")
+animator = NodePath("Animator")
 
 [node name="Portrait" type="AnimatedSprite2D" parent="." unique_id=549240945]
-sprite_frames = SubResource("SpriteFrames_syemq")
-autoplay = "default"
+sprite_frames = ExtResource("2_te0j1")
+animation = &"Background"
+autoplay = "Background"
 centered = false
 
 [node name="Bot" type="AnimatedSprite2D" parent="Portrait" unique_id=1154283883]
-sprite_frames = SubResource("SpriteFrames_3c2fn")
-autoplay = "default"
-frame_progress = 0.0033683456
+sprite_frames = ExtResource("2_te0j1")
+animation = &"Bot"
+autoplay = "Bot"
 centered = false
 
 [node name="Points" type="Node2D" parent="." unique_id=1615850714]
@@ -398,3 +405,6 @@ sprite_frames = SubResource("SpriteFrames_osicj")
 animation = &"Full"
 autoplay = "Full"
 centered = false
+
+[node name="Animator" type="AnimationPlayer" parent="." unique_id=1413521264]
+libraries/ = SubResource("AnimationLibrary_k7w2f")

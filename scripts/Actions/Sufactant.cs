@@ -40,6 +40,14 @@ public partial class Sufactant : Action {
     public override void Setup(Character owner) {
         this.bot = owner as ImunoBot;
     }
+    public override void ResetRuntimeState() {
+        base.ResetRuntimeState();
+        state.ClearState();
+        aim = Vector2.Right;
+        Rotation = 0;
+        Scale = Vector2.One;
+        animator.Play("RESET");
+    }
 
     public void UpdateAim() {
         bot.SetAimRotation(this, aim);
@@ -107,7 +115,7 @@ public partial class Sufactant : Action {
         }
         public override void OnLogicCollision(Area2D area) {
             if (FindCharacter(area) is Character target) {
-                if (target.team != obj.bot.team && !target.health.invincible) {
+                if (target.team != obj.bot.team) {
                     if (target.type is Entity.CharacterType.Fungi or Entity.CharacterType.BacteriaPlus or Entity.CharacterType.BacteriaMinus or Entity.CharacterType.VirusEnv or Entity.CharacterType.Virus) {
                         target.health.Damage(obj.damage, shield_scale: obj.shield_damage_scale);
                     }
@@ -130,7 +138,7 @@ public partial class Sufactant : Action {
         }
         public override void OnLogicCollision(Area2D area) {
             if (FindCharacter(area) is Character target) {
-                if (target.team != obj.bot.team && !target.health.invincible) {
+                if (target.team != obj.bot.team) {
                     if (target.type is Entity.CharacterType.Fungi or Entity.CharacterType.BacteriaPlus or Entity.CharacterType.BacteriaMinus or Entity.CharacterType.VirusEnv or Entity.CharacterType.Virus) {
                         target.health.Damage(obj.damage, shield_scale: obj.shield_damage_scale);
                     }

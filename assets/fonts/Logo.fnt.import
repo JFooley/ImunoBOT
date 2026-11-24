@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://dfnb056ciefcr"
+path="res://.godot/imported/Logo.fnt-3caa207356638cce2e3fa79779a6e443.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/Logo.fnt"
+dest_files=["res://.godot/imported/Logo.fnt-3caa207356638cce2e3fa79779a6e443.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

@@ -6,9 +6,10 @@ public partial class GroundedMovement : Movement {
     [Export] public float horizontal_jump_speed = 200f;
     [Export] public float air_terminal_speed = 430f;
     [Export] public bool gravity = true;
-    public float gravity_scaling = 1f;
+    [Export] public float gravity_scaling = 1f;
     
     public bool was_on_floor;
+    [Export] public Vector2 last_safe_position;
 
     [Signal] public delegate void OnGroundEventHandler();
 
@@ -16,7 +17,7 @@ public partial class GroundedMovement : Movement {
         body = GetParent().GetParent<CharacterBody2D>();
     }
     public override void _PhysicsProcess(double delta) {
-        was_on_floor = body.IsOnFloor();        
+        was_on_floor = body.IsOnFloor();
 
         if (!body.IsOnFloor()) {
             if (gravity) {
@@ -32,7 +33,10 @@ public partial class GroundedMovement : Movement {
 
         if (!was_on_floor && body.IsOnFloor()) {
             EmitSignal(SignalName.OnGround);
+        } else if (was_on_floor && !body.IsOnFloor()) {
+            last_safe_position = body.GlobalPosition;
         }
+
     }
 
     public void Move(float direction = 1) {

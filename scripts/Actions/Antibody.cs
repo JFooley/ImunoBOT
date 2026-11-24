@@ -8,6 +8,9 @@ public partial class Antibody : Action {
 
     public static Dictionary<Entity.CharacterType, int> antigen_count = new Dictionary<Entity.CharacterType, int>();
 
+    public static void SetAntigen(Dictionary<Entity.CharacterType, int> count) {
+        antigen_count = count;
+    }
     public static void AddAntigen(Entity.CharacterType type) {
         antigen_count[type] = antigen_count.GetValueOrDefault(type, 1) + 1;
     }
@@ -15,20 +18,32 @@ public partial class Antibody : Action {
         return antigen_count.GetValueOrDefault(type, 1);
     }
 
+    public override void ResetRuntimeState() {
+        base.ResetRuntimeState();
+        foreach (ProjectileAntibody projectileInstance in active_projectiles) {
+            if (GodotObject.IsInstanceValid(projectileInstance)) {
+                projectileInstance.QueueFree();
+            }
+        }
+        active_projectiles.Clear();
+    }
+
     private void SpawnProjectile(Character owner, Vector2 aim) {
         float angle_step = 2*Mathf.Pi / projectile_count;
 
         for (int i = 1; i <= projectile_count; i++) {
-            var instance = projectile.Instantiate<ProjectileAntibody>();
+            ProjectileAntibody instance = SceneManager.InstantiateEntity<ProjectileAntibody>(
+                projectile,
+                projectileInstance => {
+                    projectileInstance.SetOwner(owner);
+                    projectileInstance.Position = owner.Position;
+                    projectileInstance.SetAim(aim.Normalized());
+                    projectileInstance.SetAimRotation(projectileInstance, Vector2.FromAngle(angle_step * i));
+                });
 
-            instance.SetOwner(owner);
-            instance.Position = owner.Position;
-            instance.SetAim(aim.Normalized());
-            instance.SetAimRotation(instance, Vector2.FromAngle(angle_step * i));
-
-            active_projectiles.Add(instance);
-
-            GetTree().Root.GetNode("Main/Entity").AddChild(instance); // Isso chama o Ready
+            if (instance != null) {
+                active_projectiles.Add(instance);
+            }
         }
     }
 

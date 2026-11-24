@@ -4,6 +4,8 @@ using Godot;
 public partial class ImunoBot : Character {
     [Export] public bool player_controll;
 
+    [Signal] public delegate void GameOverRequestedEventHandler();
+
     public GroundedMovement movement;
     public ActionManager action_manager;
 
@@ -49,14 +51,22 @@ public partial class ImunoBot : Character {
         };
         state.SetStates(initial_state, states);
     }
-    public override void _Process(double delta) {        
-        // DEBUG
-        if (Input.IsActionJustPressed("Interact")) {
-            this.health.Damage(1);
-        }
-        // DEBUG
-    }
 
+    public void ResetRuntimeState() {
+        Velocity = Vector2.Zero;
+        Rotation = 0;
+        sprite.Rotation = 0;
+        sprite.Scale = Vector2.One;
+        aim = Vector2.Right;
+        movement.was_on_floor = false;
+        movement.last_safe_position = GlobalPosition;
+        health.invencibility = 0;
+        action_manager.ResetRuntimeState();
+        state.ChangeState(initial_state);
+    }
+    public void RequestGameOver() {
+        EmitSignal(SignalName.GameOverRequested);
+    }
     public void UpdateAim(bool absolute = false) {
         if (absolute) {
             this.aim = Input.GetVector("Left", "Right", "Up", "Down").Normalized();
@@ -161,15 +171,9 @@ public partial class ImunoBot : Character {
 
         public override void Enter() {
             character.animator.Play("Shell");
-
             character.health.invincible = true;
             character.movement.gravity = false;
-        }
-        public override void Update(double delta) {
-            if (Input.IsActionJustPressed("Jump")) {
-                character.state.ChangeState("Spawn");
-                return; 
-            }
+            character.state.ChangeState("Spawn");
         }
         public override void Exit() {
             character.health.invincible = false;
@@ -220,7 +224,7 @@ public partial class ImunoBot : Character {
             character.UpdateAim();
             character.Brake(delta);
 
-            if (Input.IsActionPressed("Left") || Input.IsActionPressed("Right")) {
+            if ((Input.IsActionPressed("Left") && !Input.IsActionPressed("Right")) || (Input.IsActionPressed("Right") && !Input.IsActionPressed("Left"))) {
                 character.state.ChangeState("Walk");
                 return;
             }

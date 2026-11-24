@@ -22,7 +22,7 @@ animations = [{
 [node name="Macrophage" type="Node2D" unique_id=1998334921]
 script = ExtResource("1_b1gtn")
 projectile = ExtResource("2_uywi7")
-name = "Macrofago"
+name = "Macrófago"
 id = 4
 info = "Dano: 5
 Recarga: 1s (1s)"

@@ -45,6 +45,18 @@ public partial class Flagellar : Action {
         this.GlobalPosition = this.GlobalPosition.Lerp(player.GlobalPosition + (position_offset * player.sprite.Scale), 0.4f);
     }
 
+    public override void ResetRuntimeState() {
+        base.ResetRuntimeState();
+        fly_time = 0;
+        direction = Vector2.Zero;
+        Rotation = 0;
+        Scale = Vector2.One;
+        animator.Rotation = 0;
+        particles.Emitting = false;
+        animator.Animation = "Off";
+        animator.Frame = animator.SpriteFrames.GetFrameCount("Off") - 1;
+    }
+
     public void OnAnimationFinished() {
         switch (animator.Animation) {
             case "On":

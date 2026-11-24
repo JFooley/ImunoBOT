@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://c3uvwl8sescjt"]
+
+[ext_resource type="Texture2D" uid="uid://ng232lhdhi0v" path="res://assets/UI/Logo.png" id="1_lpsjl"]
+[ext_resource type="Script" uid="uid://cc4e1ae07fh4i" path="res://scripts/Scenes/MainMenuScene.cs" id="1_vdrth"]
+[ext_resource type="SpriteFrames" uid="uid://ch525id1iqn7f" path="res://assets/UI/LifeIcon.tres" id="3_m4hm8"]
+[ext_resource type="FontFile" uid="uid://dlxfqkefdlca6" path="res://assets/fonts/Text.fnt" id="4_m4hm8"]
+[ext_resource type="FontFile" uid="uid://g5ldoxuj30kt" path="res://assets/fonts/Title.fnt" id="4_vdrth"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_aicb3"]
+font = ExtResource("4_vdrth")
+font_size = 32
+font_color = Color(0.16470589, 0.16078432, 0.27450982, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_pi2b6"]
+font = ExtResource("4_vdrth")
+font_size = 32
+font_color = Color(0.16470589, 0.16078432, 0.27450982, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fdm2o"]
+font = ExtResource("4_m4hm8")
+font_size = 8
+font_color = Color(0.7490196, 0.7490196, 0.3764706, 1)
+
+[node name="MainMenuScene" type="Node2D" unique_id=777038024 node_paths=PackedStringArray("continue_label", "newgame_label")]
+script = ExtResource("1_vdrth")
+continue_label = NodePath("Options/Continue")
+newgame_label = NodePath("Options/NewGame")
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=1032973799]
+position = Vector2(0, -62)
+texture = ExtResource("1_lpsjl")
+
+[node name="Bot" type="AnimatedSprite2D" parent="Logo" unique_id=1252457631]
+position = Vector2(103, 0)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("3_m4hm8")
+animation = &"Bot"
+autoplay = "Bot"
+frame_progress = 0.49882302
+
+[node name="Options" type="Control" parent="." unique_id=429362045]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Continue" type="Label" parent="Options" unique_id=747701221]
+layout_mode = 0
+offset_left = -240.0
+offset_top = 14.0
+offset_right = 240.0
+offset_bottom = 50.0
+text = "Continuar"
+label_settings = SubResource("LabelSettings_aicb3")
+horizontal_alignment = 1
+
+[node name="NewGame" type="Label" parent="Options" unique_id=1545297418]
+layout_mode = 0
+offset_left = -240.0
+offset_top = 42.0
+offset_right = 240.0
+offset_bottom = 78.0
+text = "Novo jogo"
+label_settings = SubResource("LabelSettings_pi2b6")
+horizontal_alignment = 1
+
+[node name="Author" type="Label" parent="." unique_id=2024024209]
+offset_left = -240.0
+offset_top = 103.0
+offset_right = 240.0
+offset_bottom = 114.0
+text = "v1.0 - by JFooley"
+label_settings = SubResource("LabelSettings_fdm2o")
+horizontal_alignment = 1
+
+[node name="Background" type="ColorRect" parent="." unique_id=1329828296]
+z_index = -1
+offset_left = -240.0
+offset_top = -135.0
+offset_right = 240.0
+offset_bottom = 135.0
+color = Color(1, 1, 0.94, 1)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1972167954]
+zoom = Vector2(4, 4)
+limit_enabled = false
+position_smoothing_speed = 8.0

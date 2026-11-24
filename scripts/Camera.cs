@@ -27,6 +27,17 @@ public partial class Camera : Camera2D {
 	public void SetTarget(Node2D new_target) {
 		this.target = new_target;
 	}
+	public void SnapToTarget() {
+		if (target == null) {
+			GD.PrintErr("Não foi possível posicionar a câmera: alvo não definido.");
+			return;
+		}
+
+		GlobalPosition = target.GlobalPosition + new Vector2(0, offset_Y);
+		LimitCamera();
+		ResetSmoothing();
+		ForceUpdateScroll();
+	}
 	private void CalculateMapLimits() {
 		Rect2I used_rect = terrain.GetUsedRect();
 
@@ -45,9 +56,9 @@ public partial class Camera : Camera2D {
 		map_rect = new Rect2(min, max - min);
 	}
 	public void FollowTarget() {
-		this.Position = new Vector2(
-			Mathf.Lerp(this.Position.X, target.Position.X, lerp_X),
-			Mathf.Lerp(this.Position.Y, target.Position.Y + offset_Y, lerp_Y)
+		GlobalPosition = new Vector2(
+			Mathf.Lerp(GlobalPosition.X, target.GlobalPosition.X, lerp_X),
+			Mathf.Lerp(GlobalPosition.Y, target.GlobalPosition.Y + offset_Y, lerp_Y)
 		);
 	}
 	private void LimitCamera() {
@@ -60,9 +71,16 @@ public partial class Camera : Camera2D {
 		float min_y = map_rect.Position.Y + half_viewport.Y;
 		float max_y = map_rect.End.Y - half_viewport.Y;
 
-		Position = new Vector2(
-			Mathf.Clamp(Position.X, min_x, max_x),
-			Mathf.Clamp(Position.Y, min_y, max_y)
+		float x = min_x <= max_x
+			? Mathf.Clamp(GlobalPosition.X, min_x, max_x)
+			: map_rect.GetCenter().X;
+		float y = min_y <= max_y
+			? Mathf.Clamp(GlobalPosition.Y, min_y, max_y)
+			: map_rect.GetCenter().Y;
+
+		GlobalPosition = new Vector2(
+			x,
+			y
 		);
 	}
 }

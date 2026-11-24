@@ -1,7 +1,8 @@
 using Godot;
 
-public partial class ActionIcons : Control {
+public partial class ActionManagerIcon : Control {
     [Export] public ImunoBot player;
+    [Export] public AnimationPlayer animator;
 
     [ExportGroup("Main")]
     [Export] public TextureProgressBar main_bar;
@@ -11,7 +12,10 @@ public partial class ActionIcons : Control {
     [Export] public TextureProgressBar alt_bar;
     [Export] public AnimatedSprite2D alt_action_icon;
 
-    public override void _Ready() {        
+    public override void _Ready() {       
+        ProcessMode = ProcessModeEnum.Always;
+        Visible = true;
+         
         player.action_manager.Connect(ActionManager.SignalName.MainActionChanged, Callable.From<Action>(UpdateMainAction));
         player.action_manager.Connect(ActionManager.SignalName.AltActionChanged, Callable.From<Action>(UpdateAltAction));
 
@@ -23,10 +27,10 @@ public partial class ActionIcons : Control {
     public override void _Process(double delta) {
         UpdateResource(player.action_manager.main_action, main_bar);
         UpdateResource(player.action_manager.alt_action, alt_bar);
+    }
 
-        if (Input.IsActionJustPressed("Pause")) {
-			this.Visible = !this.Visible;
-		}
+    public void SetHudVisible(bool visible) {
+        animator.Play(visible ? "Open" : "Close");
     }
 
     public void SetPlayer(ImunoBot player) {

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dujo2o0rhs31w" path="res://scripts/Entity/Dummy.cs" id="1_xcylj"]
 [ext_resource type="Texture2D" uid="uid://mw1168h6qd5t" path="res://assets/entity/dummy/dummy.png" id="2_xcylj"]
 [ext_resource type="Script" uid="uid://didas1ja1blfr" path="res://scripts/StateMachine.cs" id="3_aavk1"]
-[ext_resource type="Script" uid="uid://h53fluuxmotx" path="res://scripts/Movement/FlyingMovement.cs" id="4_xcylj"]
+[ext_resource type="Script" uid="uid://h53fluuxmotx" path="res://scripts/Behaviours/Movement/FlyingMovement.cs" id="4_xcylj"]
 [ext_resource type="Script" uid="uid://6rlngufam5xt" path="res://scripts/Behaviours/Health.cs" id="5_kjo3d"]
 
 [sub_resource type="Animation" id="Animation_xcylj"]

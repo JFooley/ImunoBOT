@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://diy2pkvid4ems"]
+
+[ext_resource type="Script" uid="uid://dphkyw7h33q24" path="res://scripts/Scenes/GameScene.cs" id="1_pynjx"]
+[ext_resource type="PackedScene" uid="uid://cruyr2ienr55q" path="res://scenes/entity/imunobot.tscn" id="2_yrli1"]
+[ext_resource type="Script" uid="uid://d3aqfqlbj7bc0" path="res://scripts/RoomManager.cs" id="3_j40tv"]
+[ext_resource type="Script" uid="uid://bqntfmqb8qebk" path="res://scripts/Camera.cs" id="4_6pl24"]
+[ext_resource type="PackedScene" uid="uid://dqe0tggrgfo0l" path="res://scenes/UI/lifebar.tscn" id="6_e8rlm"]
+[ext_resource type="PackedScene" uid="uid://cjix322winbjp" path="res://scenes/UI/action_bar_icon.tscn" id="7_qitmq"]
+[ext_resource type="PackedScene" uid="uid://c71bu4t2735aj" path="res://scenes/UI/pause_menu.tscn" id="8_kxqg4"]
+[ext_resource type="PackedScene" uid="uid://damcswedw8a43" path="res://scenes/UI/action_menu.tscn" id="9_21xg8"]
+[ext_resource type="PackedScene" uid="uid://dlufi01on3gmo" path="res://scenes/UI/game_over_menu.tscn" id="10_gameover"]
+
+[node name="GameScene" type="Node2D" unique_id=995213702 node_paths=PackedStringArray("player", "cutscene_manager", "map_root", "gameOverMenu", "lifebar", "actionManagerIcon")]
+script = ExtResource("1_pynjx")
+player = NodePath("Entity/ImunoBot")
+cutscene_manager = NodePath("CutsceneManager")
+map_root = NodePath("Map")
+gameOverMenu = NodePath("UI/GameOverMenu")
+lifebar = NodePath("UI/Lifebar")
+actionManagerIcon = NodePath("UI/ActionManager")
+
+[node name="Entity" type="Node" parent="." unique_id=695101850]
+process_mode = 1
+
+[node name="ImunoBot" parent="Entity" unique_id=2143104162 instance=ExtResource("2_yrli1")]
+
+[node name="Map" type="Node" parent="." unique_id=1765739398 node_paths=PackedStringArray("map_reference", "entities_reference", "player_reference", "camera_reference")]
+process_mode = 1
+script = ExtResource("3_j40tv")
+map_reference = NodePath(".")
+entities_reference = NodePath("../Entity")
+player_reference = NodePath("../Entity/ImunoBot")
+camera_reference = NodePath("Camera")
+
+[node name="Camera" type="Camera2D" parent="Map" unique_id=503897064 node_paths=PackedStringArray("target")]
+zoom = Vector2(4, 4)
+limit_enabled = false
+position_smoothing_speed = 8.0
+script = ExtResource("4_6pl24")
+target = NodePath("../../Entity/ImunoBot")
+lerp_Y = 0.15
+offset_Y = -20.0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2093292735]
+process_mode = 3
+layer = 10
+scale = Vector2(4, 4)
+transform = Transform2D(4, 0, 0, 4, 0, 0)
+
+[node name="Lifebar" parent="UI" unique_id=1068504159 node_paths=PackedStringArray("player") instance=ExtResource("6_e8rlm")]
+process_mode = 3
+visible = false
+texture_filter = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 17.0
+offset_top = 20.0
+offset_right = 0.0
+player = NodePath("../../Entity/ImunoBot")
+
+[node name="ActionManager" parent="UI" unique_id=1429812134 node_paths=PackedStringArray("player") instance=ExtResource("7_qitmq")]
+process_mode = 3
+visible = false
+texture_filter = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1450.75
+offset_top = 10.75
+offset_right = -1450.75
+offset_bottom = 10.75
+grow_horizontal = 0
+player = NodePath("../../Entity/ImunoBot")
+
+[node name="PauseMenu" parent="UI" unique_id=2010024850 node_paths=PackedStringArray("player") instance=ExtResource("8_kxqg4")]
+visible = false
+z_index = 1
+player = NodePath("../../Entity/ImunoBot")
+
+[node name="ActionMenu" parent="UI" unique_id=2077642486 node_paths=PackedStringArray("player") instance=ExtResource("9_21xg8")]
+process_mode = 3
+visible = false
+z_index = 1
+grow_horizontal = 2
+grow_vertical = 2
+player = NodePath("../../Entity/ImunoBot")
+metadata/_edit_horizontal_guides_ = [-79.0]
+
+[node name="GameOverMenu" parent="UI" unique_id=1908689491 node_paths=PackedStringArray("player") instance=ExtResource("10_gameover")]
+visible = false
+player = NodePath("../../Entity/ImunoBot")
+
+[node name="CutsceneManager" type="AnimationPlayer" parent="." unique_id=176057316]

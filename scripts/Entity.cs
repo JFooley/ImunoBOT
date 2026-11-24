@@ -12,10 +12,28 @@ public partial class Entity : CharacterBody2D {
     public AnimationPlayer animator;
     public float facing => sprite.Scale.X;
 
-    public enum CharacterType {Default, Player, NPC, Projectile, Fungi, BacteriaPlus, BacteriaMinus, VirusEnv, Virus, Parasite, InfectedCell};
+    public enum CharacterType {
+        Default,
+        Player,
+        NPC,
+        Projectile,
+        Fungi, 
+        BacteriaPlus, 
+        BacteriaMinus, 
+        VirusEnv, 
+        Virus,
+        Parasite, 
+        InfectedCell
+    };
+
     public CharacterType type = CharacterType.Default;
 
-    public enum CharacterTeam {Default, Ally, Enemy};
+    public enum CharacterTeam {
+        Default, 
+        Ally, 
+        Enemy
+    };
+    
     public CharacterTeam team = CharacterTeam.Default;
 
     public void SetFacing(Vector2 aim) {

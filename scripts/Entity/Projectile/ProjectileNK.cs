@@ -69,7 +69,7 @@ public partial class ProjectileNK : Projectile {
             projectile.state.ChangeState("Fly");
         }
         public override void OnLogicCollision(Area2D area) {
-            if (FindCharacter(area) is Character target && target.team != projectile.owner.team && !target.health.invincible) {
+            if (FindCharacter(area) is Character target && target.team != projectile.owner.team) {
                 projectile.state.ChangeState("Hit");
                 if (target.type is CharacterType.InfectedCell) target.health.Damage(projectile.damage);
             }
@@ -94,7 +94,7 @@ public partial class ProjectileNK : Projectile {
             projectile.movement.Stop();
         }
         public override void OnLogicCollision(Area2D area) {
-            if (FindCharacter(area) is Character target && target.team != projectile.owner.team && !target.health.invincible) {
+            if (FindCharacter(area) is Character target && target.team != projectile.owner.team) {
                 projectile.state.ChangeState("Hit");
                 if (target.type is CharacterType.InfectedCell) target.health.Damage(projectile.damage);
             }

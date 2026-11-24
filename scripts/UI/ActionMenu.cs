@@ -4,6 +4,7 @@ using Godot;
 
 public partial class ActionMenu : Control {
     [Export] public ImunoBot player;
+    [Export] public AnimationPlayer animator;
 
     [ExportGroup("Icons")]
     [Export] public AnimatedSprite2D main_action_icon;
@@ -33,39 +34,56 @@ public partial class ActionMenu : Control {
     [Export] private ActionMenuIcon other2;
     [Export] private ActionMenuIcon other3;
     private List<List<ActionMenuIcon>> actions;
-    
-    private Vector2I cursor = new Vector2I(0, 0);
+    private Selectable<ActionMenuIcon> selectable;
+
     public Action selected_action;
+    private PauseMenu pauseMenu;
+    private bool active;
+
+    public bool IsActive => active || Visible;
 
     public override void _Ready() {
         ProcessMode = ProcessModeEnum.Always;
         Visible = false;
+        active = false;
+        pauseMenu = GetParent().GetNodeOrNull<PauseMenu>("PauseMenu");
 
         actions = new List<List<ActionMenuIcon>> {
             new List<ActionMenuIcon> {stem1, stem0, stem2},
             new List<ActionMenuIcon> {mie0, mie1, mie2, lymp0, lymp1, lymp2},
             new List<ActionMenuIcon> {other0, other1, other2, other3}
         };
+        selectable = new Selectable<ActionMenuIcon>(actions);
 
         PopulateInventory();
 
         player.action_manager.Connect(ActionManager.SignalName.ActionListChanged, Callable.From(PopulateInventory));
     }
     public override void _Process(double delta) {
-        if (Input.IsActionJustPressed("Pause")) {
-            Visible = !Visible;
-            GetTree().Paused = Visible;
-
-            if (Visible) {
+        if (Input.IsActionJustPressed("Inventory")) {
+            if (active) {
+                GetTree().Paused = false;
+                animator.Play("Close");
+                active = false;
+                SetHudVisible(true);
+            } else if (pauseMenu == null || !pauseMenu.IsActive) {
+                GetTree().Paused = true;
+                animator.Play("Open");
+                active = true;
+                SetHudVisible(false);
                 UpdateIcons();
                 UpdateActionInfo();
                 UpdateEquiped();
             }
         }
 
-        if (Visible) {
+        if (active) {
             Navigate();
         }
+    }
+
+    private void SetHudVisible(bool visible) {
+        GetParent().GetParent<GameScene>().SetHudVisible(visible);
     }
 
     private void PopulateInventory() {
@@ -75,40 +93,33 @@ public partial class ActionMenu : Control {
             }
         }
 
+        selected_action = selectable.Selected.action;
         UpdateIcons();
         UpdateActionInfo();
         UpdateEquiped();
     }
     private bool UpdateCursor() {
+        Vector2 direction;
         if (Input.IsActionJustPressed("Left")) {
-            cursor.X = Mathf.PosMod(cursor.X - 1, actions[cursor.Y].Count);
-            selected_action = actions[cursor.Y][cursor.X].action;
-            return true;
-
+            direction = Vector2.Left;
         } else if (Input.IsActionJustPressed("Right")) {
-            cursor.X = Mathf.PosMod(cursor.X + 1, actions[cursor.Y].Count);
-            selected_action = actions[cursor.Y][cursor.X].action;
-            return true;
-
+            direction = Vector2.Right;
         } else if (Input.IsActionJustPressed("Up")) {
-            cursor.Y = Mathf.PosMod(cursor.Y - 1, actions.Count);
-            cursor.X = Mathf.Clamp(cursor.X, 0, actions[cursor.Y].Count - 1);
-            selected_action = actions[cursor.Y][cursor.X].action;
-            return true;
-
+            direction = Vector2.Up;
         } else if (Input.IsActionJustPressed("Down")) {
-            cursor.Y = Mathf.PosMod(cursor.Y + 1, actions.Count);
-            cursor.X = Mathf.Clamp(cursor.X, 0, actions[cursor.Y].Count - 1);
-            selected_action = actions[cursor.Y][cursor.X].action;
-            return true;
+            direction = Vector2.Down;
+        } else {
+            return false;
         }
 
-        return false;
+        var cursor_changed = selectable.UpdateCursor(direction);
+        selected_action = selectable.Selected.action;
+        return cursor_changed;
     }
     private void UpdateIcons() {
         for (int row = 0; row < actions.Count; row++) {
             for (int column = 0; column < actions[row].Count; column++) {
-                actions[row][column].UpdateSelection(cursor.Y == row && cursor.X == column);
+                actions[row][column].UpdateSelection(selectable.cursor.Y == row && selectable.cursor.X == column);
             }
         }
     }

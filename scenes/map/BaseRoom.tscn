@@ -3,10 +3,12 @@
 [ext_resource type="Script" uid="uid://cghupw5sf4wyt" path="res://scripts/Room.cs" id="1_owsol"]
 [ext_resource type="TileSet" uid="uid://cf2virgtx5mm0" path="res://scenes/map/tileset.tres" id="2_bt7y0"]
 [ext_resource type="PackedScene" uid="uid://d3ob4ssvvgv31" path="res://scenes/structures/door.tscn" id="3_bt7y0"]
+[ext_resource type="PackedScene" uid="uid://be512ykffdb7l" path="res://scenes/entity/dummy.tscn" id="4_jl7pn"]
 
-[node name="Room" type="Node2D" unique_id=1704687195 node_paths=PackedStringArray("terrain")]
+[node name="Room" type="Node2D" unique_id=1704687195 node_paths=PackedStringArray("terrain", "entity_node")]
 script = ExtResource("1_owsol")
 terrain = NodePath("Terrain")
+entity_node = NodePath("Entity")
 
 [node name="Background" type="TileMapLayer" parent="." unique_id=861802786]
 z_index = -1
@@ -33,3 +35,14 @@ door_id = "R0"
 next_room = "res://scenes/map/area1/00.tscn"
 next_door_id = "L0"
 spawn_offset = Vector2(25, 0)
+
+[node name="Entity" type="Node" parent="." unique_id=272538724]
+
+[node name="Dummy" parent="Entity" unique_id=322451645 instance=ExtResource("4_jl7pn")]
+position = Vector2(251, 680)
+
+[node name="Dummy2" parent="Entity" unique_id=1310201993 instance=ExtResource("4_jl7pn")]
+position = Vector2(117, 644)
+
+[node name="Dummy3" parent="Entity" unique_id=1843351282 instance=ExtResource("4_jl7pn")]
+position = Vector2(535, 693)

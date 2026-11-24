@@ -21,10 +21,9 @@ animations = [{
 [node name="Stem" type="Node2D" unique_id=1188291660]
 script = ExtResource("1_3o7ae")
 name = "Célula-tronco"
-info = "Célula coringa"
+info = "Célula progenitora primordial"
 description = "INSERIR TEXTO"
 icon = SubResource("SpriteFrames_tpqbp")
 on_activation = false
 main = false
 alt = false
-move = false

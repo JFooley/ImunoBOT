@@ -7,14 +7,14 @@ public partial class LimpT : Action {
 
     private void SpawnProjectile(Character owner, Vector2 aim) {
         for (int i = 1; i <= projectile_count; i++) {
-            var instance = projectile.Instantiate<ProjectileT>();
-
-            instance.SetOwner(owner);
-            instance.Position = owner.Position;
-            instance.SetAim(aim.Normalized());
-            instance.SetAimRotation(instance, aim);
-
-            GetTree().Root.GetNode("Main/Entity").AddChild(instance); // Isso chama o Ready
+            SceneManager.InstantiateEntity<ProjectileT>(
+                projectile,
+                instance => {
+                    instance.SetOwner(owner);
+                    instance.Position = owner.Position;
+                    instance.SetAim(aim.Normalized());
+                    instance.SetAimRotation(instance, aim);
+                });
         }
     }
 

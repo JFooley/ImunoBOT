@@ -1,8 +1,8 @@
 using Godot;
 
 public partial class Spike : Area2D {
-	[Export] public float damage = 1;
-	[Export] public float pushback = 250f;
+	[Export] public float damage;
+	[Export] public float pushback = 300f;
 	private bool active = false;
 
 	public override void _Ready() {
@@ -12,7 +12,7 @@ public partial class Spike : Area2D {
     public override void _Process(double delta) {
 		if (active) {
 		    foreach (Node2D obj in GetOverlappingBodies()) {
-				if (obj is Character target && target.team is Entity.CharacterTeam.Ally) {
+				if (obj is Character target && target.team is Entity.CharacterTeam.Ally && target.health.can_be_damaged) {
 					target.health.Damage(damage);
 					target.Velocity = new Vector2(target.Velocity.X, -pushback);
 				}

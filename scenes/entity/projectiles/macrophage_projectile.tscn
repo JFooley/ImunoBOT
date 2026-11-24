@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dmsem38d13ite" path="res://scripts/Entity/Projectile/ProjectileMacrophage.cs" id="1_vjl34"]
 [ext_resource type="Texture2D" uid="uid://clllwlq6nengf" path="res://assets/actions/actions.png" id="2_5ktfj"]
 [ext_resource type="Script" uid="uid://didas1ja1blfr" path="res://scripts/StateMachine.cs" id="3_yso1x"]
-[ext_resource type="Script" uid="uid://h53fluuxmotx" path="res://scripts/Movement/FlyingMovement.cs" id="4_1beb0"]
+[ext_resource type="Script" uid="uid://h53fluuxmotx" path="res://scripts/Behaviours/Movement/FlyingMovement.cs" id="4_1beb0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vjl34"]
 atlas = ExtResource("2_5ktfj")

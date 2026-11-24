@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cjix322winbjp"]
 
-[ext_resource type="Script" uid="uid://dodlhhqh2swui" path="res://scripts/UI/ActionIcons.cs" id="1_m5f6m"]
+[ext_resource type="Script" uid="uid://dodlhhqh2swui" path="res://scripts/UI/ActionManagerIcon.cs" id="1_m5f6m"]
 [ext_resource type="Texture2D" uid="uid://bv0475xjxjdyv" path="res://assets/UI/UI.png" id="1_xbsvn"]
 [ext_resource type="FontFile" uid="uid://dlxfqkefdlca6" path="res://assets/fonts/Text.fnt" id="3_pxru3"]
 
@@ -30,10 +30,73 @@ font_size = 8
 font_color = Color(0.9098039, 0.9098039, 0.85882354, 1)
 shadow_color = Color(0.043137256, 0.019607844, 0.22352941, 1)
 
-[node name="ActionManager" type="Control" unique_id=2077642486 node_paths=PackedStringArray("main_bar", "main_action_icon", "alt_bar", "alt_action_icon")]
+[sub_resource type="Animation" id="Animation_te0j1"]
+resource_name = "Open"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_txi7d"]
+resource_name = "Open"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pxru3"]
+_data = {
+&"Close": SubResource("Animation_te0j1"),
+&"Open": SubResource("Animation_txi7d")
+}
+
+[node name="ActionManager" type="Control" unique_id=2077642486 node_paths=PackedStringArray("animator", "main_bar", "main_action_icon", "alt_bar", "alt_action_icon")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_m5f6m")
+animator = NodePath("Animator")
 main_bar = NodePath("Main/Bar")
 main_action_icon = NodePath("Main/Icon")
 alt_bar = NodePath("Alt/Bar")
@@ -130,3 +193,6 @@ horizontal_alignment = 2
 vertical_alignment = 2
 language = "en"
 metadata/_edit_use_anchors_ = true
+
+[node name="Animator" type="AnimationPlayer" parent="." unique_id=436827840]
+libraries/ = SubResource("AnimationLibrary_pxru3")
