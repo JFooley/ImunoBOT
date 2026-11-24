@@ -21,6 +21,8 @@ public partial class GameOverMenu : Control {
 	private Selectable<Label> selectable;
 	private double clickFeedbackTime;
 
+	public bool IsActive => Visible;
+
 	public override void _Ready() {
 		ProcessMode = ProcessModeEnum.Always;
 		Visible = false;

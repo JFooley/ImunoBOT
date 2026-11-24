@@ -11,7 +11,11 @@ public partial class ActionMenuIcon : Control {
 	[Export] public int action_id;
 	[Export] public bool A_type = true;
 	public Action action;
-	
+
+	public override void _Ready() {
+		animator.Connect(AnimationPlayer.SignalName.AnimationFinished, Callable.From<StringName>(OnAnimationFinished));
+	}
+
 	public bool FindAction(List<Action> actions) {
 		foreach (Action avaliable in actions) {
 			if (avaliable.id == action_id) {
@@ -25,6 +29,12 @@ public partial class ActionMenuIcon : Control {
 		if (new_action == null) return;
 		action = new_action;
 		icon.SpriteFrames = action.icon;
+	}
+	public void PlaySpawn() {
+		animator.Play("Spawn");
+	}
+	private void OnAnimationFinished(StringName animationName) {
+		if (animationName == "Spawn") animator.Play("Hover");
 	}
 	public void UpdateSelection(bool on_hover) {
 		if (on_hover) {

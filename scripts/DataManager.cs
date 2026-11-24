@@ -200,6 +200,10 @@ public partial class DataManager : Node {
 	}
 
 	private static string ActionPathForLegacyId(int actionId) {
+		return ActionPathForId(actionId);
+	}
+
+	public static string ActionPathForId(int actionId) {
 		return actionId switch {
 			0 => "res://scenes/actions/stem_action.tscn",
 			1 => "res://scenes/actions/myeloid_action.tscn",

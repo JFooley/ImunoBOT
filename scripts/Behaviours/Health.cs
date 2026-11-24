@@ -2,6 +2,8 @@ using System;
 using Godot;
 
 public partial class Health : Node {
+	public const int MaximumLifePoints = 30;
+
 	[Export] public int max_life_points = 1;
 	[Export] public int life_points = 1;
 	[Export] public int shield = 0;
@@ -36,6 +38,14 @@ public partial class Health : Node {
 	}
 	public void Reset() {
 		Heal(max_life_points);
+	}
+	public bool IncreaseMaxLife() {
+		if (max_life_points >= MaximumLifePoints) return false;
+
+		max_life_points++;
+		life_points = max_life_points;
+		EmitSignal(SignalName.Healed);
+		return true;
 	}
 	public bool Damage(float value, float scale = 1.0f, float shield_scale = 1.0f) {
 		if (!can_be_damaged) return false;

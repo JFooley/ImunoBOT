@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://c3l8ughjgghbn"]
+
+[ext_resource type="Texture2D" uid="uid://clllwlq6nengf" path="res://assets/actions/actions.png" id="1_3hqyb"]
+[ext_resource type="Script" uid="uid://cfmafvnvnm7t7" path="res://scripts/Structures/ActionDrop.cs" id="1_rvoyd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdm2o"]
+atlas = ExtResource("1_3hqyb")
+region = Rect2(90, 90, 30, 30)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3c2fn"]
+radius = 30.0
+
+[sub_resource type="Animation" id="Animation_rvoyd"]
+resource_name = "Idle"
+length = 0.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.5, 0.5, 0.5, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_cf5ws"]
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.5, 2, 2.5000002, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -30), Vector2(0, -25), Vector2(0, -30), Vector2(0, -25), Vector2(0, -30)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dxq8i"]
+_data = {
+&"Idle": SubResource("Animation_rvoyd"),
+&"Pickup": SubResource("Animation_cf5ws")
+}
+
+[node name="ActionDrop" type="Node2D" unique_id=336691277 node_paths=PackedStringArray("trigger", "animator")]
+script = ExtResource("1_rvoyd")
+trigger = NodePath("Area2D")
+animator = NodePath("Animator")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1160342061]
+texture = SubResource("AtlasTexture_fdm2o")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1564919030]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=424014244]
+shape = SubResource("CircleShape2D_3c2fn")
+
+[node name="Animator" type="AnimationPlayer" parent="." unique_id=1831114976]
+libraries/ = SubResource("AnimationLibrary_dxq8i")
+autoplay = &"Idle"

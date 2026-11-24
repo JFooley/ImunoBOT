@@ -22,6 +22,7 @@ public partial class PauseMenu : Control {
 	private List<List<Label>> options;
 	private Selectable<Label> selectable;
 	private ActionMenu actionMenu;
+	private GameOverMenu gameOverMenu;
 	private bool active;
 	private double clickFeedbackTime;
 
@@ -32,6 +33,7 @@ public partial class PauseMenu : Control {
 		Visible = false;
 		active = false;
 		actionMenu = GetParent().GetNodeOrNull<ActionMenu>("ActionMenu");
+		gameOverMenu = GetParent().GetNodeOrNull<GameOverMenu>("GameOverMenu");
 
 		options = new List<List<Label>> {
             new List<Label> {resume},
@@ -43,6 +45,8 @@ public partial class PauseMenu : Control {
 		UpdateSelectionColors();
 	}
 	public override void _Process(double delta) { 
+		if (gameOverMenu != null && gameOverMenu.IsActive) return;
+
 		if (Input.IsActionJustPressed("Pause")) {
 			if (active) {
 				GetTree().Paused = false;

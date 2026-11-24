@@ -16,6 +16,7 @@ public class Selectable<T> {
     public void SetCursor(int X, int Y) {
         cursor.X = X;
         cursor.Y = Y;
+        Selected = options[Y][X];
     }
 	public bool UpdateCursor(Vector2 input) {
         if (input == Vector2.Left) {

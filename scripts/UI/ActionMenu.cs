@@ -38,15 +38,47 @@ public partial class ActionMenu : Control {
 
     public Action selected_action;
     private PauseMenu pauseMenu;
+    private GameOverMenu gameOverMenu;
     private bool active;
 
     public bool IsActive => active || Visible;
+
+    public void OpenForAction(int actionId) {
+        if (gameOverMenu != null && gameOverMenu.IsActive) return;
+
+        PopulateInventory();
+
+        for (int row = 0; row < actions.Count; row++) {
+            for (int column = 0; column < actions[row].Count; column++) {
+                ActionMenuIcon actionIcon = actions[row][column];
+                if (actionIcon.action == null || actionIcon.action.id != actionId) continue;
+
+                if (!active) {
+                    GetTree().Paused = true;
+                    animator.Play("Open");
+                    active = true;
+                    SetHudVisible(false);
+                }
+
+                selectable.SetCursor(column, row);
+                selected_action = selectable.Selected.action;
+                UpdateIcons();
+                UpdateActionInfo();
+                UpdateEquiped();
+                actionIcon.PlaySpawn();
+                return;
+            }
+        }
+
+        GD.PrintErr($"Ícone da action {actionId} não encontrado no inventário.");
+    }
 
     public override void _Ready() {
         ProcessMode = ProcessModeEnum.Always;
         Visible = false;
         active = false;
         pauseMenu = GetParent().GetNodeOrNull<PauseMenu>("PauseMenu");
+        gameOverMenu = GetParent().GetNodeOrNull<GameOverMenu>("GameOverMenu");
 
         actions = new List<List<ActionMenuIcon>> {
             new List<ActionMenuIcon> {stem1, stem0, stem2},
@@ -60,6 +92,8 @@ public partial class ActionMenu : Control {
         player.action_manager.Connect(ActionManager.SignalName.ActionListChanged, Callable.From(PopulateInventory));
     }
     public override void _Process(double delta) {
+        if (gameOverMenu != null && gameOverMenu.IsActive) return;
+
         if (Input.IsActionJustPressed("Inventory")) {
             if (active) {
                 GetTree().Paused = false;
