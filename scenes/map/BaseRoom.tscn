@@ -4,6 +4,8 @@
 [ext_resource type="TileSet" uid="uid://cf2virgtx5mm0" path="res://scenes/map/tileset.tres" id="2_bt7y0"]
 [ext_resource type="PackedScene" uid="uid://d3ob4ssvvgv31" path="res://scenes/structures/door.tscn" id="3_bt7y0"]
 [ext_resource type="PackedScene" uid="uid://be512ykffdb7l" path="res://scenes/entity/dummy.tscn" id="4_jl7pn"]
+[ext_resource type="PackedScene" uid="uid://c3l8ughjgghbn" path="res://scenes/structures/action_drop.tscn" id="5_mwkrk"]
+[ext_resource type="PackedScene" uid="uid://nvx6h778wuqx" path="res://scenes/structures/health_drop.tscn" id="6_k12ss"]
 
 [node name="Room" type="Node2D" unique_id=1704687195 node_paths=PackedStringArray("terrain", "entity_node")]
 script = ExtResource("1_owsol")
@@ -36,13 +38,21 @@ next_room = "res://scenes/map/area1/00.tscn"
 next_door_id = "L0"
 spawn_offset = Vector2(25, 0)
 
+[node name="ActionDrop" parent="." unique_id=336691277 instance=ExtResource("5_mwkrk")]
+position = Vector2(180, 256)
+action_id = 12
+drop_id = 7
+
+[node name="HealthDrop" parent="." unique_id=851191904 instance=ExtResource("6_k12ss")]
+position = Vector2(346, 256)
+
 [node name="Entity" type="Node" parent="." unique_id=272538724]
 
 [node name="Dummy" parent="Entity" unique_id=322451645 instance=ExtResource("4_jl7pn")]
-position = Vector2(251, 680)
+position = Vector2(325, 683)
 
 [node name="Dummy2" parent="Entity" unique_id=1310201993 instance=ExtResource("4_jl7pn")]
-position = Vector2(117, 644)
+position = Vector2(141, 681)
 
 [node name="Dummy3" parent="Entity" unique_id=1843351282 instance=ExtResource("4_jl7pn")]
 position = Vector2(535, 693)

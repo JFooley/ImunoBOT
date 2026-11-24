@@ -214,8 +214,8 @@ public partial class DataManager : Node {
 			6 => "res://scenes/actions/lymphocyte_T_action.tscn",
 			7 => "res://scenes/actions/nk_action.tscn",
 			8 => "res://scenes/actions/lymphocyte_b_action.tscn",
-			10 => "res://scenes/actions/surfactant_action.tscn",
-			11 => "res://scenes/actions/flagellar_action.tscn",
+			11 => "res://scenes/actions/surfactant_action.tscn",
+			12 => "res://scenes/actions/flagellar_action.tscn",
 			_ => ""
 		};
 	}
