@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Godot;
 
 public partial class ProjectileEusinophil : Projectile {
-    [Export] public float damage = 1f;
+    [Export] public int damage = 1;
     [Export] public float speed = 500f;
 
     public new FlyingMovement movement;

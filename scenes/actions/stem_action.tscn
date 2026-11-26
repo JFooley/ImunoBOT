@@ -22,7 +22,8 @@ animations = [{
 script = ExtResource("1_3o7ae")
 name = "Célula-tronco"
 info = "Célula progenitora primordial"
-description = "INSERIR TEXTO"
+description = "Células indiferenciadas, responsáveis por se autorrenovar e dar origem a diferentes tipos celulares.
+Na medula óssea, essas células se comprometem com caminhos específicos conforme os sinais do microambiente. Assim, ramificam-se em linhagens progenitoras que sustentam tanto a defesa quanto o transporte e a coagulação."
 icon = SubResource("SpriteFrames_tpqbp")
 on_activation = false
 main = false

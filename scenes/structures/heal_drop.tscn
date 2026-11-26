@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://p4qyi2gxkud4"]
+
+[ext_resource type="Script" uid="uid://m28sctfs08hr" path="res://scripts/Structures/HealDrop.cs" id="1_heal"]
+[ext_resource type="Texture2D" uid="uid://clllwlq6nengf" path="res://assets/actions/actions.png" id="2_actions"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_heal"]
+atlas = ExtResource("2_actions")
+region = Rect2(120, 90, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle"]
+atlas = ExtResource("2_actions")
+region = Rect2(135, 90, 15, 15)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_heal"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_heal")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_heal"]
+radius = 30.0
+
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "Idle"
+length = 0.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0.19999999, 0.19999999, 1), Color(1.358, 0.367, 0.367, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_pickup"]
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0.19999999, 0.19999999, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -30)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_heal"]
+_data = {
+&"Idle": SubResource("Animation_idle"),
+&"Pickup": SubResource("Animation_pickup")
+}
+
+[node name="HealDrop" type="Node2D" unique_id=1213725859 node_paths=PackedStringArray("trigger", "animator")]
+script = ExtResource("1_heal")
+trigger = NodePath("Area2D")
+animator = NodePath("Animator")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=150481573]
+self_modulate = Color(1.2220767, 0.3035944, 0.3035944, 1)
+sprite_frames = SubResource("SpriteFrames_heal")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=329634851]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1434082825]
+shape = SubResource("CircleShape2D_heal")
+
+[node name="Animator" type="AnimationPlayer" parent="." unique_id=1932370999]
+libraries/ = SubResource("AnimationLibrary_heal")
+autoplay = &"Idle"

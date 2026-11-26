@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using Godot;
 
 public partial class ProjectileNK : Projectile {
-    [Export] public float damage = 0f;
-    [Export] public float shield_damage = 5f;
+    [Export] public int damage = 1;
+    [Export] public int shield_damage = 1;
     [Export] public float speed = 100f;
     [Export] public float acceleration = 1000f;
 

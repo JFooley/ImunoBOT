@@ -212,6 +212,9 @@ public partial class ImunoBot : Character {
             character.animator.Play("Death");
             character.movement.Stop();
         }
+        public override void Update(double delta) {
+            character.Brake(delta);
+        }
     }
     public class Idle : ImunoBotState {
         public Idle(ImunoBot instance) : base(instance) {}
@@ -482,9 +485,7 @@ public partial class ImunoBot : Character {
         }
     }
     public class Hit : ImunoBotState {
-        public Hit(ImunoBot instance) : base(instance) {
-            free = false;
-        }
+        public Hit(ImunoBot instance) : base(instance) {}
 
         public override void Enter() {
             character.animator.Play("Hit");

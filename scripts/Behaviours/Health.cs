@@ -13,10 +13,10 @@ public partial class Health : Node {
 
 	[Export] public bool invincible = false;
 	[Export] public double invencibility_time = 0.5f;
-	public double invencibility = 0f;
+	[Export] public double invencibility = 0f;
 
 	public bool dead => life_points <= 0 && shield <= 0;
-	public bool can_be_damaged => !invincible && invencibility <= 0 && !dead;
+	public bool cant_be_damaged => invincible || invencibility > 0 || dead;
 
 	[Signal] public delegate void DamagedEventHandler();
 	[Signal] public delegate void HealedEventHandler();
@@ -47,8 +47,12 @@ public partial class Health : Node {
 		EmitSignal(SignalName.Healed);
 		return true;
 	}
+	public void HealToMaximum() {
+		life_points = max_life_points;
+		EmitSignal(SignalName.Healed);
+	}
 	public bool Damage(float value, float scale = 1.0f, float shield_scale = 1.0f) {
-		if (!can_be_damaged) return false;
+		if (cant_be_damaged) return false;
 
 		if (this.shield > 0) {
 			value = value * this.shield_damage_scale * shield_scale;
@@ -58,11 +62,10 @@ public partial class Health : Node {
 			this.life_points = (int) Mathf.Max(this.life_points - value, 0);
 		}
 
-		EmitSignal(SignalName.Damaged);
-		if (dead) EmitSignal(SignalName.Dead);
-
 		invencibility = invencibility_time;
 
+		EmitSignal(SignalName.Damaged);
+		if (dead) EmitSignal(SignalName.Dead);
 		return true;
 	}
 	public void Heal(float value = 0, float shield_value = 0) {

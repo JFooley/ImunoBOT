@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Godot;
 
 public partial class ProjectileMacrophage : Projectile {
-    [Export] public float damage = 3f;
+    [Export] public int damage = 3;
     [Export] public float speed = 200f;
     [Export] public float push_force = 100f;
 

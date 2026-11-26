@@ -90,8 +90,10 @@ _data = {
 &"Pickup": SubResource("Animation_cf5ws")
 }
 
-[node name="HealthDrop" type="Node2D" unique_id=336691277]
+[node name="HealthDrop" type="Node2D" unique_id=336691277 node_paths=PackedStringArray("trigger", "animator")]
 script = ExtResource("1_80r8q")
+trigger = NodePath("Area2D")
+animator = NodePath("Animator")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=624130500]
 sprite_frames = SubResource("SpriteFrames_fdm2o")

@@ -2,9 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bw3yksd5j60u2" path="res://scripts/UI/PauseMenu.cs" id="1_feath"]
 [ext_resource type="Texture2D" uid="uid://df5lq24hoxwc3" path="res://assets/UI/pause_bg.png" id="1_fsae6"]
-[ext_resource type="LabelSettings" uid="uid://c7s4d3cotpo1j" path="res://assets/fonts/Titles.tres" id="2_6q0ex"]
+[ext_resource type="FontFile" uid="uid://g5ldoxuj30kt" path="res://assets/fonts/Title.fnt" id="2_w67w4"]
 [ext_resource type="LabelSettings" uid="uid://cqk26qjsdaxa0" path="res://assets/fonts/SubTitle.tres" id="3_4r2wj"]
 [ext_resource type="FontFile" uid="uid://dlxfqkefdlca6" path="res://assets/fonts/Text.fnt" id="3_w67w4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_eir0s"]
+font = ExtResource("2_w67w4")
+font_color = Color(0.16470589, 0.16078432, 0.27450982, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_sipkl"]
 line_spacing = 1.0
@@ -265,7 +269,7 @@ offset_top = -33.0
 offset_right = 92.0
 offset_bottom = -15.0
 text = "Pausa"
-label_settings = ExtResource("2_6q0ex")
+label_settings = SubResource("LabelSettings_eir0s")
 horizontal_alignment = 1
 vertical_alignment = 1
 

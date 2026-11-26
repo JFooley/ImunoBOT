@@ -23,11 +23,13 @@ animations = [{
 script = ExtResource("1_h7rb0")
 projectile = ExtResource("2_h7rb0")
 projectile_count = 1
-name = "Linfócito T"
+name = "Linfócito T (CD8+)"
 id = 6
 info = "Dano: 1
 Recarga: 1s (1s)"
-description = "INSERIR O TEXTO"
+description = "Leucócito do sistema imunológico adaptativo, responsável pela imunidade celular contra patógenos intracelulares, vírus e células alteradas. 
+Ele reconhece antígenos específicos apresentados por outras células e coordena ou executa respostas direcionadas.
+Após originar-se de progenitoras linfoides e maturar no timo, divide-se em subpopulações principais como T auxiliares (CD4+) e T citotóxicos (CD8+)."
 icon = SubResource("SpriteFrames_u5sy4")
 resource_cost = 1.0
 max_resource = 1.0

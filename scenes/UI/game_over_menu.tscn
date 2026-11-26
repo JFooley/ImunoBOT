@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dlufi01on3gmo"]
 
 [ext_resource type="Script" uid="uid://bjkbxwycmgbdl" path="res://scripts/UI/GameOverMenu.cs" id="1_ak6qf"]
-[ext_resource type="FontFile" uid="uid://g5ldoxuj30kt" path="res://assets/fonts/Title.fnt" id="2_voo7t"]
+[ext_resource type="FontFile" uid="uid://bc73dudgr4nse" path="res://assets/fonts/Title_alt.fnt" id="2_voo7t"]
 [ext_resource type="LabelSettings" uid="uid://cqk26qjsdaxa0" path="res://assets/fonts/SubTitle.tres" id="4_ftfj0"]
 [ext_resource type="Texture2D" uid="uid://df5lq24hoxwc3" path="res://assets/UI/pause_bg.png" id="5_x31du"]
 
@@ -73,7 +73,6 @@ _data = {
 
 [node name="GameOverMenu" type="Control" unique_id=2010024850 node_paths=PackedStringArray("yes", "no", "animator")]
 process_mode = 3
-modulate = Color(0, 0, 0, 0)
 layout_mode = 3
 anchors_preset = 0
 offset_left = 240.0

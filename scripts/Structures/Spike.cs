@@ -12,7 +12,7 @@ public partial class Spike : Area2D {
     public override void _Process(double delta) {
 		if (active) {
 		    foreach (Node2D obj in GetOverlappingBodies()) {
-				if (obj is Character target && target.team is Entity.CharacterTeam.Ally && target.health.can_be_damaged) {
+				if (obj is Character target && target.team is Entity.CharacterTeam.Ally) {
 					target.health.Damage(damage);
 					target.Velocity = new Vector2(target.Velocity.X, -pushback);
 				}

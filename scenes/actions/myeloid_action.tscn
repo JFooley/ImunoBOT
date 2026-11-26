@@ -23,7 +23,8 @@ script = ExtResource("1_jatw5")
 name = "Progenitória Mielóide"
 id = 1
 info = "Célula progenitória"
-description = "INSERIR TEXTO"
+description = "Células intermediárias da medula óssea, responsáveis por originar hemácias, plaquetas, monócitos e granulócitos. Elas representam o ponto de partida para componentes essenciais à oxigenação, ao estancamento de sangramentos e à resposta imune inicial. 
+A partir delas surgem neutrófilos, eosinófilos, basófilos e macrófagos, focados no combate rápido a microrganismos e na limpeza tecidual."
 icon = SubResource("SpriteFrames_tpqbp")
 on_activation = false
 main = false

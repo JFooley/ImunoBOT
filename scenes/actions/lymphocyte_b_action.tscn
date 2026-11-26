@@ -26,9 +26,7 @@ name = "Linfócito B"
 id = 8
 info = "Fragiliza inimigos
 Recarga: 5s (5s)"
-description = "Leucócitos responsáveis por parte da imunidade adaptativa. 
-Reconhecem antígenos livres, diferenciam-se em plasmócitos que liberam anticorpos e também em células de memória para respostas futuras. 
-São um dos principais tipos de linfócitos."
+description = "Leucócito do sistema imunológico adaptativo, responsável pela imunidade humoral e pela produção de anticorpos contra antígenos específicos. Reconhece antígenos livres por meio de receptores de superfície, prolifera e se diferencia em plasmócitos, que secretam anticorpos. Também viram linfócitos B de memória, garantindo respostas mais rápidas e eficientes em exposições futuras."
 icon = SubResource("SpriteFrames_u5sy4")
 resource_cost = 5.0
 max_resource = 5.0

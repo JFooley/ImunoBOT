@@ -17,7 +17,6 @@ public partial class Antibody : Action {
     public static int GetAntigenCount(Entity.CharacterType type) {
         return antigen_count.GetValueOrDefault(type, 1);
     }
-
     public override void ResetRuntimeState() {
         base.ResetRuntimeState();
         foreach (ProjectileAntibody projectileInstance in active_projectiles) {
@@ -27,7 +26,6 @@ public partial class Antibody : Action {
         }
         active_projectiles.Clear();
     }
-
     private void SpawnProjectile(Character owner, Vector2 aim) {
         float angle_step = 2*Mathf.Pi / projectile_count;
 
@@ -39,7 +37,8 @@ public partial class Antibody : Action {
                     projectileInstance.Position = owner.Position;
                     projectileInstance.SetAim(aim.Normalized());
                     projectileInstance.SetAimRotation(projectileInstance, Vector2.FromAngle(angle_step * i));
-                });
+                }
+            );
 
             if (instance != null) {
                 active_projectiles.Add(instance);

@@ -137,7 +137,8 @@ radius = 15.0
 process_mode = 1
 visibility_layer = 4
 z_index = 1
-collision_mask = 2
+collision_layer = 4
+collision_mask = 3
 floor_constant_speed = true
 floor_snap_length = 3.0
 safe_margin = 0.05
@@ -155,6 +156,8 @@ animation = &"Idle"
 autoplay = "Idle"
 
 [node name="LogicCollider" type="Area2D" parent="AnimatedSprite2D" unique_id=1701680091]
+visible = false
+collision_layer = 4
 collision_mask = 13
 
 [node name="LogicCollider" type="CollisionShape2D" parent="AnimatedSprite2D/LogicCollider" unique_id=1578283713]
@@ -162,6 +165,7 @@ shape = SubResource("CircleShape2D_rmtps")
 debug_color = Color(0, 1, 0, 0.39215687)
 
 [node name="PhysicsCollider" type="CollisionShape2D" parent="." unique_id=935264972]
+visible = false
 shape = SubResource("CircleShape2D_0556h")
 debug_color = Color(0, 0, 1, 0.39215687)
 

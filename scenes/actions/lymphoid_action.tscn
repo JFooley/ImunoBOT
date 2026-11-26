@@ -23,9 +23,9 @@ script = ExtResource("1_hn5s7")
 name = "Progenitória Linfóide"
 id = 2
 info = "Célula progenitória"
-description = "INSERIR TEXTO"
+description = "Células intermediárias derivadas de células-tronco na medula óssea, responsáveis por originar linfócitos T, linfócitos B e células NK. Elas direcionam a formação das principais populações ligadas à resposta imune adaptativa e à citotoxicidade.
+Durante o desenvolvimento, parte dessas progenitoras permanece na medula para formar linfócitos B e células NK, enquanto outras migram para o timo."
 icon = SubResource("SpriteFrames_tpqbp")
 on_activation = false
 main = false
 alt = false
-move = false

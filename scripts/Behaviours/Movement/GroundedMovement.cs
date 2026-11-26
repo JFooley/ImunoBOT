@@ -8,9 +8,9 @@ public partial class GroundedMovement : Movement {
     [Export] public bool gravity = true;
     [Export] public float gravity_scaling = 1f;
     
-    public bool was_on_floor;
     [Export] public Vector2 last_safe_position;
 
+    public bool was_on_floor;
     [Signal] public delegate void OnGroundEventHandler();
 
     public override void _Ready() {
@@ -33,7 +33,7 @@ public partial class GroundedMovement : Movement {
 
         if (!was_on_floor && body.IsOnFloor()) {
             EmitSignal(SignalName.OnGround);
-        } else if (was_on_floor && !body.IsOnFloor()) {
+        } else if (was_on_floor && !body.IsOnFloor() && body.Velocity == Vector2.Zero) {
             last_safe_position = body.GlobalPosition;
         }
 

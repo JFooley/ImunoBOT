@@ -131,7 +131,7 @@ public partial class PauseMenu : Control {
 		} else if (selectable.Selected == save) {
 			GameScene gameScene = GetParent().GetParent<GameScene>();
 
-			if (!gameScene.can_save || !player.IsOnFloor() || !player.health.can_be_damaged) {
+			if (!gameScene.can_save || !player.IsOnFloor() || player.health.cant_be_damaged) {
 				animator.Play("CantSave");
 				return;
 			}

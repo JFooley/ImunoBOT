@@ -15,9 +15,9 @@ public partial class Sufactant : Action {
 
     [Export] public Area2D logic_collider;
 
-    [Export] public float damage = 2f;
+    [Export] public float damage = 1f;
     [Export] public float shield_damage_scale = 1f;
-    [Export] public float push_force = 100f;
+    [Export] public float push_force;
     
     Vector2 aim;
 
@@ -76,6 +76,18 @@ public partial class Sufactant : Action {
         public SufactantState(Sufactant instance) {
             obj = instance;
         }
+        
+        public override void Update(double delta) {
+            obj.current_resource = 0;
+        }
+        public override void OnLogicCollision(Area2D area) {
+            if (FindCharacter(area) is Character target && target.team != obj.bot.team) {
+                if (target.type is Entity.CharacterType.Fungi or Entity.CharacterType.BacteriaPlus or Entity.CharacterType.BacteriaMinus or Entity.CharacterType.VirusEnv or Entity.CharacterType.Virus) {
+                    target.health.Damage(obj.damage, shield_scale: obj.shield_damage_scale);
+                }
+                target.Velocity += obj.push_force / target.weight * (target.GlobalPosition - obj.sprite.GlobalPosition + (target.GlobalPosition - obj.bot.GlobalPosition)).Normalized();
+            }
+        }
     }
     // States
     private class Swing : SufactantState {
@@ -106,23 +118,9 @@ public partial class Sufactant : Action {
             obj.current_resource = 0;
             last_animation = obj.animator.CurrentAnimation.ToString();
         }
-        public override void Update(double delta) {
-            obj.current_resource = 0;
-        }
         public override void OnAnimationFinished() {
             obj.state.ClearState();
             obj.animator.Play("RESET");
-        }
-        public override void OnLogicCollision(Area2D area) {
-            if (FindCharacter(area) is Character target) {
-                if (target.team != obj.bot.team) {
-                    if (target.type is Entity.CharacterType.Fungi or Entity.CharacterType.BacteriaPlus or Entity.CharacterType.BacteriaMinus or Entity.CharacterType.VirusEnv or Entity.CharacterType.Virus) {
-                        target.health.Damage(obj.damage, shield_scale: obj.shield_damage_scale);
-                    }
-                    target.Velocity += obj.push_force / target.weight * (target.GlobalPosition - obj.sprite.GlobalPosition + (target.GlobalPosition - obj.bot.GlobalPosition)).Normalized();
-                    obj.sprite.Play("Hit");
-                }
-            }
         }
     }
     private class Thrust : SufactantState {
@@ -135,17 +133,6 @@ public partial class Sufactant : Action {
         public override void OnAnimationFinished() {
             obj.state.ClearState();
             obj.animator.Play("RESET");
-        }
-        public override void OnLogicCollision(Area2D area) {
-            if (FindCharacter(area) is Character target) {
-                if (target.team != obj.bot.team) {
-                    if (target.type is Entity.CharacterType.Fungi or Entity.CharacterType.BacteriaPlus or Entity.CharacterType.BacteriaMinus or Entity.CharacterType.VirusEnv or Entity.CharacterType.Virus) {
-                        target.health.Damage(obj.damage, shield_scale: obj.shield_damage_scale);
-                    }
-                    target.Velocity += obj.push_force * 2 / target.weight * (target.GlobalPosition - obj.sprite.GlobalPosition + (target.GlobalPosition - obj.bot.GlobalPosition)).Normalized();
-                    obj.sprite.Play("Hit");
-                }
-            }
         }
     }
 }

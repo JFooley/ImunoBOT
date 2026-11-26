@@ -234,7 +234,7 @@ tracks/5/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_ohann"]
-length = 0.7999999999999999
+length = 1.5
 step = 0.016666668
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -324,8 +324,10 @@ tracks/7/type = "method"
 tracks/7/imported = false
 tracks/7/enabled = true
 tracks/7/path = NodePath(".")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0.8),
+"times": PackedFloat32Array(1.5),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -1239,7 +1241,7 @@ radius = 13.0
 process_mode = 1
 visibility_layer = 4
 z_index = 1
-collision_mask = 2
+collision_mask = 6
 floor_constant_speed = true
 floor_max_angle = 0.87266463
 floor_snap_length = 5.0
@@ -1258,6 +1260,7 @@ sprite_frames = ExtResource("2_tbx8o")
 animation = &"Shell"
 
 [node name="LogicCollider" type="Area2D" parent="AnimatedSprite2D" unique_id=1701680091]
+visible = false
 collision_mask = 13
 
 [node name="LogicCollider" type="CollisionShape2D" parent="AnimatedSprite2D/LogicCollider" unique_id=1578283713]
@@ -1266,6 +1269,7 @@ shape = SubResource("CapsuleShape2D_3c2fn")
 debug_color = Color(0, 1, 0, 0.39215687)
 
 [node name="PhysicsCollider" type="CollisionShape2D" parent="." unique_id=935264972]
+visible = false
 position = Vector2(0, 3)
 shape = SubResource("CapsuleShape2D_h4j0r")
 debug_color = Color(0, 0, 1, 0.39215687)

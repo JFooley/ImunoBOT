@@ -87,6 +87,7 @@ public partial class ActionMenu : Control {
         };
         selectable = new Selectable<ActionMenuIcon>(actions);
 
+        ClearActionInfo();
         PopulateInventory();
 
         player.action_manager.Connect(ActionManager.SignalName.ActionListChanged, Callable.From(PopulateInventory));
@@ -158,13 +159,22 @@ public partial class ActionMenu : Control {
         }
     }
     private void UpdateActionInfo() {
-        if (selected_action == null) return;
+        if (selected_action == null) {
+            ClearActionInfo();
+            return;
+        }
         var action = selected_action;
 
         icon.SpriteFrames = action?.icon;
         title.Text = action?.name;
         info.Text = action?.info;
         description.Text = action?.description;
+    }
+    private void ClearActionInfo() {
+        icon.SpriteFrames = null;
+        title.Text = string.Empty;
+        info.Text = string.Empty;
+        description.Text = string.Empty;
     }
     private void UpdateEquiped() {
         main_action_icon.SpriteFrames = player.action_manager.main_action?.icon;

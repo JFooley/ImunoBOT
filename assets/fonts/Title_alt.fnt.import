@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://bc73dudgr4nse"
+path="res://.godot/imported/Title_alt.fnt-69ca573853c9619892f633e79bd007bd.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/Title_alt.fnt"
+dest_files=["res://.godot/imported/Title_alt.fnt-69ca573853c9619892f633e79bd007bd.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

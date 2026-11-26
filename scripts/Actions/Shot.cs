@@ -18,7 +18,8 @@ public partial class Shot : Action {
                     instance.GlobalPosition = position + aim.Normalized() * (fixed_offset + increasing_offset * i);
                     instance.GlobalRotation = aim.Angle();
                     instance.SetAim(aim.Normalized());
-                });
+                }
+            );
         }
     }
 
